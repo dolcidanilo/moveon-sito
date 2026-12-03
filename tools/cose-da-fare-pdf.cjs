@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
 
 const ROOT = path.join(__dirname, '..');
 const versione = (/Version:\s+([\d.]+)/.exec(fs.readFileSync(path.join(ROOT, 'wordpress/moveon-blocks/moveon-blocks.php'), 'utf8')) || [])[1] || '';
-const DATA = '22 novembre 2026';
+const DATA = '3 dicembre 2026';
 // Passi della parte A già fatti dal cliente (casella spuntata)
 const FATTI = 4;
 
@@ -25,22 +25,28 @@ const parteA = [
     → <b>Salva le impostazioni</b>.`],
   ['Manda un’email di prova', '<b>WP Mail SMTP → Strumenti → Test email</b>: scrivi un tuo indirizzo Gmail → Invia. Deve arrivare in <b>Posta in arrivo</b>, non nello spam. Se compare un errore, mandami uno screenshot.'],
   ['Prova il modulo contatti', 'Apri /nuovo in una <b>finestra in incognito</b>, accetta i cookie e compila il modulo usando come email un tuo indirizzo Gmail. Controlla che: la richiesta arrivi su <b>info@moveonstudio.it</b>; premendo <b>«Rispondi»</b> il destinatario sia l’indirizzo Gmail; la richiesta compaia anche nel pannello in <b>Richieste dal sito</b>.'],
-  ['Scheda Google verificata: completala', `Quando Google ha finito la verifica (fino a 5 giorni; prima <b>non modificare</b> la scheda), da <b>Modifica profilo</b>:
+  ['Scheda Google verificata: completala', `La scheda è verificata: ora completala da <b>Modifica profilo</b>:
     <ul><li><b>Descrizione</b>, pronta da incollare:</li></ul>
     <div class="testo"><i>Grafica, siti web, social e stampa per aziende e professionisti di Pescara e dintorni. Seguo ogni lavoro dall’idea al prodotto finito, con un solo referente e 25 anni di esperienza nella comunicazione: pagine social curate e pubblicità online, siti chiari e veloci che portano contatti, loghi e immagine coordinata, stampa e allestimenti con fornitori scelti. Ti spiego tutto con parole semplici e ti mando un preventivo chiaro, voce per voce, prima di iniziare. Anche lezioni individuali online di Photoshop, Illustrator, InDesign e WordPress.</i></div>
     <ul><li><b>Categorie secondarie</b>: Web designer, Graphic designer</li>
     <li><b>Servizi</b>: Social e pubblicità online, Siti web e negozi online, Grafica e immagine, Stampa e allestimenti, Formazione</li>
     <li><b>Foto</b>: logo quadrato, una copertina, 5–10 lavori (con il permesso dei clienti)</li></ul>`],
-  ['Scrivimi «tutto fatto»', 'Quando la scheda Google è verificata e completata. Poi ti preparo il piano dello spostamento del sito (W4), che faremo quando avrai inserito i contenuti veri della parte B.'],
+  ['Scrivimi «tutto fatto»', 'Quando la scheda Google è completata. Poi ti preparo il piano dello spostamento del sito (W4), che faremo appena è fatta la parte B.'],
 ];
 
 const parteB = [
   ['Testi tra [parentesi quadre]', 'In tutte le pagine (home, Chi sono, Servizi e le 5 pagine dei servizi, Contatti) le parti tra [quadre] sono da controllare: correggile con parole tue e togli le parentesi.'],
-  ['Foto vere', 'Solo JPG o PNG, belle e professionali (es. Adobe Stock): una per ogni settore della hero, la foto che si apre nel Chi sono, Punti di forza, Contatti. Le foto di serie sono di prova.'],
-  ['Recensioni vere (3–5)', `Chiedile ad alcuni clienti con questo messaggio:
+  ['Foto della hero e delle sezioni principali', 'Una per ogni settore della hero (computer <b>1920 × 1080</b> e smartphone <b>1080 × 2340</b>), la foto che si apre nel Chi sono, i Contatti. Le misure giuste sono scritte sotto ogni campo foto. Le foto di serie sono di prova.'],
+  ['2–3 lavori veri, presentati bene', '<b>Progetti portfolio</b>: anche lavori datati o piccoli, ripresentati con mockup nuovi e raccontati con sfida, soluzione e risultato (con il permesso dei clienti). Nascondi gli 8 progetti di esempio. Con pochi lavori ti adatto io il Portfolio della home.'],
+  ['Recensioni: solo vere', `Chiedile subito ad alcuni clienti contenti, sulla <b>scheda Google</b> (dove pesano di più) e per il sito, con questo messaggio:
     <div class="testo"><i>Ciao [nome], spero vada tutto bene! Sto rinnovando il mio sito e vorrei inserire il parere di alcuni clienti con cui ho lavorato bene. Ti andrebbe di scrivermi due o tre righe su com’è andata con [il progetto]? Cosa ti serviva e cosa ti è piaciuto del risultato. Con il tuo permesso pubblicherei il testo con il tuo nome e la tua attività. Grazie mille!</i></div>
-    Poi sostituisci i segnaposto nell’elemento <b>MoveOn · Recensioni</b>: quelli finti <b>non possono andare online</b>. Quando la scheda Google è verificata, chiedi le recensioni anche lì: pesano molto per farti trovare.`],
-  ['Progetti veri', '<b>Progetti portfolio</b>: aggiungi i lavori veri (con il permesso dei clienti) e nascondi o elimina gli 8 progetti di esempio.'],
+    Nel sito sostituisci i segnaposto dell’elemento <b>MoveOn · Recensioni</b>: quelli finti <b>non possono andare online</b>. Se al momento di pubblicare non ne hai almeno 2 vere, togli per ora la sezione Recensioni dalle pagine e la rimettiamo dopo.`],
+];
+
+// Dopo la pubblicazione, con calma (non bloccano lo spostamento del sito)
+const parteC = [
+  ['Concept dichiarati (3–4)', 'Progetti tuoi per i settori che ti mancano (es. il marchio o il sito di un’attività inventata), scritti chiaramente come <b>«progetto personale»</b> o <b>«concept»</b>. Posso prepararti io idea, nome e testi di ognuno: a te resta solo la parte grafica. Ogni progetto aggiunto è anche un contenuto nuovo per Google.'],
+  ['Altri lavori e altre recensioni', 'Aggiungili man mano: il sito resta modificabile come adesso.'],
   ['File per le skill di claude.ai', 'Logo grande in PNG (versione chiara e scura) o PDF, il simbolo da solo, i link ai tuoi profili social e qualche esempio di post.'],
   ['Numero di telefono dedicato (quando arriva la SIM)', 'Cambialo <b>uguale ovunque</b>: scheda Google (telefono e link WhatsApp <b>https://wa.me/39…</b>), <b>MoveOn → Impostazioni</b> (Telefono e Numero WhatsApp), <b>Rank Math → Titoli e Meta → SEO locale</b>. Su quel numero usa <b>WhatsApp Business</b> con logo e nome MoveOn Studio.'],
 ];
@@ -55,7 +61,7 @@ const dopo = [
 // Tutto quello che ci siamo detti e che non va dimenticato: [titolo, dettagli (HTML)]
 const ricordare = [
   ['Demo del pannello clienti (dentista)', 'Resta così com’è, pronta da mostrare: <b>moveonstudio.it/nuovo/gestione/?per=dentista-demo</b>. Nome utente e password sono in <b>MoveOn → Pannello clienti</b>; lì puoi anche cambiare la password e, dopo ogni dimostrazione, premere <b>«Rimetti la demo come nuova»</b>. Lo studio è immaginario e il sito è nascosto a Google.'],
-  ['Scheda Google', 'Finché Google non ha finito la verifica <b>non modificarla</b>. Dopo il passo 5: chiedi le recensioni ai clienti contenti, sono quelle che pesano di più per farti trovare a Pescara.'],
+  ['Scheda Google', 'Verificata. Gli <b>orari non sono obbligatori</b>: lasciali vuoti o scegli «Aperto senza orari principali». Dopo il passo 5 chiedi le recensioni ai clienti contenti: sono quelle che pesano di più per farti trovare a Pescara. Per controllare come ti trovano guarda <b>Rendimento</b> nella scheda, non le ricerche a mano.'],
   ['Rank Math (se non l’hai già fatto)', 'Titolo del sito <b>«MoveOn Studio»</b> (non tutto maiuscolo), titolo e descrizione SEO della home, schema delle pagine = <b>Nessuno</b>, archivi autore spenti. Niente «Legal Name» e niente orari.'],
   ['Email del modulo', 'Le richieste arrivano a info@moveonstudio.it (e alle copie che metti in <b>MoveOn → Impostazioni → Avviso delle richieste anche a</b>) e restano sempre anche in <b>Richieste dal sito</b>. In Gmail tieni il filtro «Non inviare mai a Spam» per gli avvisi da info@moveonstudio.it.'],
   ['Gennaio 2027: iubenda o LegalBlink', 'Il dominio scade il <b>3 febbraio 2027</b>: solo al rinnovo si può acquistare LegalBlink di Aruba. Ti ricordo di confrontare i costi con iubenda (guarda anche quando scade iubenda) e poi decidiamo. Fino ad allora resta iubenda, anche su /nuovo.'],
@@ -100,7 +106,6 @@ const html = `<!doctype html><html lang="it"><head><meta charset="utf-8"><title>
   .testo { margin: 1.4mm 0; padding: 1.8mm 3mm; background: #f4f5f7; border-left: .8mm solid #2563eb; border-radius: 0 1.5mm 1.5mm 0; }
   .dopo { margin: 2mm 0 0; padding: 0 0 0 5mm; color: #334155; }
   .dopo li { margin: .8mm 0; }
-  .nuova-pagina { break-before: page; margin-top: 0; }
   .ricorda { display: flex; gap: 3mm; padding: 2.4mm 0; border-top: .3mm solid #e2e8f0; break-inside: avoid; }
   .segno { flex: none; width: 2.4mm; height: 2.4mm; margin: 1.5mm 1.3mm 0; border-radius: 50%; background: #f59e0b; }
   .dett ol { margin: 1mm 0 0 4.5mm; padding: 0; }
@@ -108,12 +113,15 @@ const html = `<!doctype html><html lang="it"><head><meta charset="utf-8"><title>
   .piede { margin-top: 6mm; padding-top: 3mm; border-top: .3mm solid #e2e8f0; font-size: 8pt; color: #64748b; }
 </style></head><body>
   <h1>Cose da fare</h1>
-  <p class="intro">I primi 4 passi sono fatti, grazie! Tutto quello che ti chiedo, in ordine. Fai i passi della <b>parte A</b> uno dopo l’altro e spunta la casella; poi scrivimi <b>«tutto fatto»</b>. La <b>parte B</b> si fa con calma, ma deve essere finita prima della messa online.</p>
+  <p class="intro">I primi 4 passi sono fatti, grazie! Tutto quello che ti chiedo, in ordine. Fai i passi della <b>parte A</b> uno dopo l’altro e spunta la casella; poi scrivimi <b>«tutto fatto»</b>. La <b>parte B</b> è il minimo per pubblicare il sito nuovo; la <b>parte C</b> si fa con calma, anche dopo.</p>
   <h2><span>A</span>Da fare adesso, in quest’ordine</h2>
   ${passi(parteA)}
-  <h2><span>B</span>Con calma, prima della messa online</h2>
-  <p class="sotto">Non blocca il lavoro: puoi farla mentre io proseguo.</p>
+  <h2><span>B</span>Il minimo per pubblicare il sito</h2>
+  <p class="sotto">Appena sono fatti questi quattro punti spostiamo il sito nuovo al posto di quello attuale. Non serve un portfolio perfetto: il resto si aggiunge dopo.</p>
   ${passi(parteB)}
+  <h2><span>C</span>Dopo la pubblicazione, con calma</h2>
+  <p class="sotto">Non bloccano niente: migliorano il sito nel tempo.</p>
+  ${passi(parteC)}
   <h2>Cosa faccio io dopo il tuo «tutto fatto»</h2>
   <ul class="dopo">${dopo.map((d) => `<li>${d}</li>`).join('')}</ul>
   <h2 class="nuova-pagina">Da ricordare</h2>
