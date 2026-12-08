@@ -9,9 +9,9 @@ const { chromium } = require('playwright');
 
 const ROOT = path.join(__dirname, '..');
 const versione = (/Version:\s+([\d.]+)/.exec(fs.readFileSync(path.join(ROOT, 'wordpress/moveon-blocks/moveon-blocks.php'), 'utf8')) || [])[1] || '';
-const DATA = '3 dicembre 2026';
+const DATA = '8 dicembre 2026';
 // Passi della parte A già fatti dal cliente (casella spuntata)
-const FATTI = 4;
+const FATTI = 6;
 
 // Ogni passo: [titolo, dettagli (HTML)]
 const parteA = [
@@ -52,7 +52,7 @@ const parteC = [
 ];
 
 const dopo = [
-  'Ti preparo il piano dello spostamento (W4): copia di sicurezza, passaggio di /nuovo al posto del sito attuale, indirizzi vecchi che portano alle pagine nuove.',
+  'Il piano dello spostamento (W4) è nel PDF «Spostamento del sito»: lo facciamo insieme appena è fatta la parte B.',
   'Search Console di Google e la mappa del sito, per farti trovare da subito.',
   'Aggiornamento della policy di iubenda (Google Analytics e il modulo nuovo) il giorno dello spostamento.',
   'Controllo finale su computer e telefono, poi via «Scoraggia i motori di ricerca».',
@@ -113,10 +113,10 @@ const html = `<!doctype html><html lang="it"><head><meta charset="utf-8"><title>
   .piede { margin-top: 6mm; padding-top: 3mm; border-top: .3mm solid #e2e8f0; font-size: 8pt; color: #64748b; }
 </style></head><body>
   <h1>Cose da fare</h1>
-  <p class="intro">I primi 4 passi sono fatti, grazie! Tutto quello che ti chiedo, in ordine. Fai i passi della <b>parte A</b> uno dopo l’altro e spunta la casella; poi scrivimi <b>«tutto fatto»</b>. La <b>parte B</b> è il minimo per pubblicare il sito nuovo; la <b>parte C</b> si fa con calma, anche dopo.</p>
+  <p class="intro">La <b>parte A</b> è tutta fatta, grazie! Il piano dello spostamento è nel PDF <b>«Spostamento del sito»</b>. La <b>parte B</b> è il minimo per pubblicare il sito nuovo; la <b>parte C</b> si fa con calma, anche dopo.</p>
   <h2><span>A</span>Da fare adesso, in quest’ordine</h2>
   ${passi(parteA)}
-  <h2><span>B</span>Il minimo per pubblicare il sito</h2>
+  <h2 style="break-before:page;margin-top:0"><span>B</span>Il minimo per pubblicare il sito</h2>
   <p class="sotto">Appena sono fatti questi quattro punti spostiamo il sito nuovo al posto di quello attuale. Non serve un portfolio perfetto: il resto si aggiunge dopo.</p>
   ${passi(parteB)}
   <h2><span>C</span>Dopo la pubblicazione, con calma</h2>
