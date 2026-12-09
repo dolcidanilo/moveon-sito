@@ -3,6 +3,10 @@
 > **Per Claude.** Leggi tutto questo file prima di fare qualsiasi cosa e salvalo come `CLAUDE.md` nel repository del sito.
 > È la memoria del progetto: aggiornala a fine di ogni lavoro importante, con le sezioni «Decisioni prese» e «In sospeso».
 
+## In breve: come si lavora
+
+Claude crea il sito e un plugin per WordPress. Danilo installa il plugin caricando lo zip. Poi si va avanti a modifiche: Danilo chiede, Claude modifica e gli fa scaricare il plugin aggiornato, che Danilo carica sopra quello esistente. Si ripete finché il sito è pronto per andare online, e anche dopo.
+
 ## 1. Con chi lavori
 
 **Danilo** è il responsabile della comunicazione dell'azienda di cui è il sito. In breve:
