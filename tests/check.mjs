@@ -423,7 +423,7 @@ const hzShim = (hz) => `(() => { let q = []; setInterval(() => { const t = perfo
     });
     const rgb = (x) => (x || '').replace(/\s/g, '');
     check('Colore di sfondo della sezione (blu)', rgb(c.coloreLivello) === 'rgb(37,99,235)', c.coloreLivello);
-    check('Testi chiari su sfondo scuro (anche la frase sotto il titolo)', rgb(c.titoloPf) === 'rgb(248,250,252)' && rgb(c.istruzioniPf) === 'rgb(226,232,240)', `${c.titoloPf} ${c.istruzioniPf}`);
+    check('Testi chiari su sfondo scuro (anche la frase sotto il titolo)', rgb(c.titoloPf) === 'rgb(248,250,252)' && rgb(c.istruzioniPf) === 'rgb(248,250,252)', `${c.titoloPf} ${c.istruzioniPf}`);
     const m = await page.evaluate(() => {
       const pf = document.getElementById('pf3'); const st = (sel) => getComputedStyle(pf.querySelector(sel)).color;
       const att = pf.querySelector('.mo-seg button[aria-pressed="true"]'); const cs = getComputedStyle(att);
@@ -729,7 +729,7 @@ const hzShim = (hz) => `(() => { let q = []; setInterval(() => { const t = perfo
     }, sel);
   };
   const a = await passo('.mo-cb'), b = await passo('.mo-car'), c = await passo('.mo-si');
-  check('Sfondo che cambia scorrendo: attivo su tutte le sezioni della pagina', sc0.attivo && sc0.sezioni >= 8, JSON.stringify(sc0));
+  check('Sfondo che cambia scorrendo: attivo su tutte le sezioni della pagina (tranne i Servizi, che tengono i loro colori)', sc0.attivo && sc0.sezioni >= 7, JSON.stringify(sc0));
   check('Sfondo che cambia scorrendo: la pagina prende il colore della sezione a metà schermo', a.fondo === 'rgb(244, 245, 247)' && b.fondo === 'rgb(34, 58, 184)' && c.fondo === 'rgb(248, 250, 252)' && a.sezione === 'rgba(0, 0, 0, 0)', JSON.stringify({ a: a.fondo, b: b.fondo, c: c.fondo, sezione: a.sezione }));
   check('Sfondo che cambia scorrendo: testi leggibili (scuri sul chiaro, chiari sul Portfolio blu)', a.titolo === 'rgb(34, 58, 184)' && b.ink === 'rgb(248, 250, 252)', JSON.stringify({ a: a.titolo, b: b.ink }));
   await page.goto(URL, { waitUntil: 'load' });

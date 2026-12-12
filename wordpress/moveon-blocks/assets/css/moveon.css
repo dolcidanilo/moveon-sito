@@ -615,7 +615,7 @@ img,svg{max-width:100%}
 .mo-car-head{position:relative;z-index:2}
 .mo-car .mo-overline-h2{color:var(--mo-link)} /* come le altre sezioni: segue «colore delle etichette» della scheda Sfondo */
 .mo-car-head .mo-statement{max-width:16ch}
-.mo-car-sub{margin:0 0 28px;max-width:46ch;color:var(--mo-ink)}
+.mo-car-sub{margin:0 0 28px;max-width:46ch;color:var(--mo-car-testo,var(--mo-ink))} /* come i titoli, salvo «colore dei testi» della scheda Sfondo */
 .mo-car-stage{position:relative;z-index:1;margin:40px 0 0}
 .mo-car-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px var(--mo-margin) 28px;scrollbar-width:thin}
 .mo-car-card{position:relative;flex:0 0 auto;display:block;width:var(--mo-car-w);aspect-ratio:3/4;border-radius:18px;overflow:hidden;scroll-snap-align:center;background:var(--mo-surface-alt);box-shadow:0 40px 70px -30px rgba(2,6,23,.75);-webkit-tap-highlight-color:transparent}

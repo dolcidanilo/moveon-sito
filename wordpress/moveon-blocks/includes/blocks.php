@@ -158,7 +158,7 @@ function mo_sfondo_html( array $a ): string {
 	}
 	// Colori dei testi scelti a mano: valgono solo per questa sezione
 	$vars = array();
-	foreach ( array( 'colore_titoli' => array( '--mo-ink' ), 'colore_testi' => array( '--mo-body', '--mo-muted' ), 'colore_etichette' => array( '--mo-link', '--mo-chip-ink' ) ) as $campo => $nomi ) {
+	foreach ( array( 'colore_titoli' => array( '--mo-ink' ), 'colore_testi' => array( '--mo-body', '--mo-muted', '--mo-car-testo' ), 'colore_etichette' => array( '--mo-link', '--mo-chip-ink' ) ) as $campo => $nomi ) {
 		$c = mo_colore( $a[ $campo ] ?? '' );
 		foreach ( $c ? $nomi : array() as $n ) {
 			$vars[] = $n . ':' . $c;
