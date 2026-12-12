@@ -324,8 +324,9 @@ function mo_blocks(): array {
 			),
 		),
 		'pausa'     => array(
-			'name'   => 'MoveOn · Pausa emozionale',
-			'desc'   => 'Foto che si apre da un cerchio a tutto schermo, con pixel e onde. In home ora è dentro «Chi sono (breve)»: questo elemento resta per altre pagine.',
+			'name'   => 'MoveOn · Pausa emozionale (non serve più: è nel Chi sono)',
+			'desc'   => 'Sostituita dalla «Foto che si apre» del Chi sono (breve). Se è nella pagina puoi cancellarla: usa MoveOn → Strumenti → Alleggerisci la home, che sposta foto e frase nel Chi sono.',
+			'vecchio' => true, // nascosta da «Aggiungi elemento» di WPBakery; quelle già nelle pagine restano modificabili
 			'params' => array(
 				mo_p_area( 'frase', 'Frase', 'Massimo 8 parole. Va a capo dove premi Invio (oppure con |).', 'Testi', $d['pausa']['frase'] ),
 				mo_p_img( 'foto', 'Foto', 'Controlla che i bordi non abbiano strisce chiare.', 'Immagini', mo_misure_foto()['pausa'] ),

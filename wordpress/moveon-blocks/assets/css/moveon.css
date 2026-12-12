@@ -264,6 +264,8 @@ img,svg{max-width:100%}
 .mo-t-light{--mo-art:var(--mo-link);--mo-art-soft:var(--mo-brand-tint);--mo-bg-panel:var(--mo-surface);background:var(--mo-surface);color:var(--mo-body);border-color:var(--mo-svc-bordo,var(--mo-border))}
 .mo-t-alt{--mo-art:var(--mo-link);--mo-art-soft:var(--mo-brand-tint);--mo-bg-panel:var(--mo-surface-alt);background:var(--mo-surface-alt);color:var(--mo-body);border-color:var(--mo-svc-bordo,var(--mo-border))}
 .mo-t-light .mo-svc-title,.mo-t-alt .mo-svc-title{color:var(--mo-ink)}
+/* Etichette delle schede chiare: il celeste tenue sul grigio chiaro non si vedeva (1.14.0) */
+.mo-block.mo-block .mo-svc-panel:is(.mo-t-light,.mo-t-alt) .mo-chips li{background:color-mix(in srgb,var(--mo-c1) 12%,transparent);color:var(--mo-c1)}
 .mo-t-blue{--mo-art:var(--mo-c7);--mo-art-soft:rgba(255,255,255,.14);--mo-bg-panel:var(--mo-brand);background:var(--mo-brand);color:var(--mo-c3-tenue)}
 .mo-t-blue .mo-svc-title{color:var(--mo-c7)}
 .mo-t-blue .mo-chips li{background:rgba(15,23,42,.3);color:var(--mo-c7)}
@@ -613,7 +615,7 @@ img,svg{max-width:100%}
 .mo-car-head{position:relative;z-index:2}
 .mo-car .mo-overline-h2{color:var(--mo-link)} /* come le altre sezioni: segue «colore delle etichette» della scheda Sfondo */
 .mo-car-head .mo-statement{max-width:16ch}
-.mo-car-sub{margin:0 0 28px;max-width:46ch;color:var(--mo-muted)}
+.mo-car-sub{margin:0 0 28px;max-width:46ch;color:var(--mo-ink)}
 .mo-car-stage{position:relative;z-index:1;margin:40px 0 0}
 .mo-car-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px var(--mo-margin) 28px;scrollbar-width:thin}
 .mo-car-card{position:relative;flex:0 0 auto;display:block;width:var(--mo-car-w);aspect-ratio:3/4;border-radius:18px;overflow:hidden;scroll-snap-align:center;background:var(--mo-surface-alt);box-shadow:0 40px 70px -30px rgba(2,6,23,.75);-webkit-tap-highlight-color:transparent}
@@ -632,8 +634,8 @@ img,svg{max-width:100%}
 .mo-block .mo-car-name{max-width:100%;font:800 clamp(22px,2.4vw,32px)/1.15 var(--mo-font);letter-spacing:-.02em;color:var(--mo-ink);text-decoration:none}
 .mo-block .mo-car-name:hover{color:var(--mo-link)}
 .mo-car-cat{font:500 14px/20px var(--mo-font);color:var(--mo-muted)}
-.mo-block .mo-car-btn{display:grid;place-items:center;flex:0 0 auto;width:52px;height:52px;min-height:0;padding:0;border:1px solid var(--mo-border);border-radius:50%;background:transparent;color:var(--mo-ink);cursor:pointer;transition:background .2s,border-color .2s}
-.mo-block .mo-car-btn:hover,.mo-block .mo-car-btn:focus-visible{background:rgba(148,163,184,.16);border-color:var(--mo-muted);color:var(--mo-ink)}
+.mo-block .mo-car-btn{display:grid;place-items:center;flex:0 0 auto;width:52px;height:52px;min-height:0;padding:0;border:1px solid var(--mo-ink);border-radius:50%;background:transparent;color:var(--mo-ink);cursor:pointer;transition:background .2s,border-color .2s}
+.mo-block .mo-car-btn:hover,.mo-block .mo-car-btn:focus-visible{background:color-mix(in srgb,var(--mo-ink) 14%,transparent);border-color:var(--mo-ink);color:var(--mo-ink)}
 .mo-car-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mo-car-all{position:relative;z-index:2;margin-top:36px;text-align:center}
 .mo-block .mo-car-allbtn,.mo-block .mo-car-allbtn:is(:link,:visited,:focus,:active){border-color:currentColor;background:transparent;color:var(--mo-ink)}

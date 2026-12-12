@@ -119,7 +119,7 @@ function mo_href( $v ): string {
 	return esc_url_raw( $v );
 }
 
-/** "+39 347 461 6434" → "+393474616434" (prefisso italiano aggiunto se manca). */
+/** "+39 329 038 9954" → "+393290389954" (prefisso italiano aggiunto se manca). */
 function mo_phone( string $raw ): string {
 	$n = preg_replace( '/[^\d+]/', '', $raw );
 	if ( '' === $n ) {

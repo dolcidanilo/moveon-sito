@@ -16,8 +16,8 @@ function mo_defaults(): array {
 		'settings'  => array(
 			'logo_chiaro_id'  => 0,
 			'logo_scuro_id'   => 0,
-			'telefono'        => '+39 347 461 6434',
-			'whatsapp'        => '+39 347 461 6434',
+			'telefono'        => '+39 329 038 9954',
+			'whatsapp'        => '+39 329 038 9954',
 			'email'           => 'info@moveonstudio.it',
 			'email_copia'     => '',
 			'header_cta'      => 'Richiedi Preventivo',

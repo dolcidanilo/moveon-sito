@@ -156,6 +156,14 @@ if ( ! get_page_by_path( "prova-pausa-unita" ) ) {
   echo "· Pagina prova-pausa-unita creata\n";
 }
 ' 2>/dev/null
+# Servizi tra due sezioni scure, per lo sfondo che cambia scorrendo (1.14.0)
+php wpcli.php '
+if ( ! get_page_by_path( "prova-servizi-scorre" ) ) {
+  $id = wp_insert_post( array( "post_type" => "page", "post_status" => "publish", "post_title" => "Prova servizi scorre", "post_name" => "prova-servizi-scorre", "post_content" => mo_riga( "[mo_carosello]" ) . mo_riga( "[mo_servizi]" ) . mo_riga( "[mo_contatti]" ) ) );
+  update_post_meta( $id, "_wp_page_template", "moveon-pagina-intera" );
+  echo "· Pagina prova-servizi-scorre creata\n";
+}
+' 2>/dev/null
 # Foto per smartphone (1.13.0): ogni foto ha la sua versione per il telefono
 php wpcli.php '
 if ( ! get_page_by_path( "prova-foto-telefono" ) ) {

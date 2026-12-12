@@ -48,7 +48,15 @@ const parteC = [
   ['Concept dichiarati (3–4)', 'Progetti tuoi per i settori che ti mancano (es. il marchio o il sito di un’attività inventata), scritti chiaramente come <b>«progetto personale»</b> o <b>«concept»</b>. Posso prepararti io idea, nome e testi di ognuno: a te resta solo la parte grafica. Ogni progetto aggiunto è anche un contenuto nuovo per Google.'],
   ['Altri lavori e altre recensioni', 'Aggiungili man mano: il sito resta modificabile come adesso.'],
   ['File per le skill di claude.ai', 'Logo grande in PNG (versione chiara e scura) o PDF, il simbolo da solo, i link ai tuoi profili social e qualche esempio di post.'],
-  ['Numero di telefono dedicato (quando arriva la SIM)', 'Cambialo <b>uguale ovunque</b>: scheda Google (telefono e link WhatsApp <b>https://wa.me/39…</b>), <b>MoveOn → Impostazioni</b> (Telefono e Numero WhatsApp), <b>Rank Math → Titoli e Meta → SEO locale</b>. Su quel numero usa <b>WhatsApp Business</b> con logo e nome MoveOn Studio.'],
+  ['Numero nuovo 329 038 9954 ovunque', `Sostituisci il vecchio numero in tutti questi posti:
+    <ul><li><b>MoveOn → Impostazioni</b>: Telefono e Numero WhatsApp (fatto)</li>
+    <li><b>Scheda Google</b>: Modifica profilo → Contatti → telefono; e la chat WhatsApp con il link <b>https://wa.me/393290389954</b></li>
+    <li><b>Rank Math → Titoli e Meta → SEO locale</b>: telefono</li>
+    <li>Testi scritti a mano nelle pagine: <b>Pagine</b> → cerca <b>6434</b> (trova il vecchio numero dentro i testi)</li>
+    <li><b>WhatsApp Business</b> sul numero nuovo: nome MoveOn Studio, logo, descrizione, link al sito</li>
+    <li>Policy di <b>iubenda</b>, se tra i dati del titolare c’è il telefono</li>
+    <li>Firma delle email, profili social, biglietti da visita, modelli di preventivo</li>
+    <li>La skill «moveon-studio» di claude.ai: ricarica il nuovo zip</li></ul>`],
 ];
 
 const dopo = [

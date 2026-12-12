@@ -964,6 +964,32 @@ const hzShim = (hz) => `(() => { let q = []; setInterval(() => { const t = perfo
   await ctx.close();
 }
 
+/* ---------------- 1.14.0: Servizi con lo sfondo che cambia scorrendo, testi del Portfolio ---------------- */
+{
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  await page.goto(URL + 'prova-servizi-scorre/?mo_scorre=1', { waitUntil: 'load' });
+  await page.waitForTimeout(1200);
+  const colori = () => page.evaluate(() => [...document.querySelectorAll('.mo-svc-panel[data-name]')].map((el) => getComputedStyle(el).backgroundColor).join(' '));
+  const scorri = async (verso, passi) => { for (let k = 0; k < passi; k++) { await page.mouse.wheel(0, verso * 400); await page.waitForTimeout(120); } await page.waitForTimeout(1200); };
+  const top = await page.evaluate(() => document.querySelector('[data-mo-block="servizi"]').getBoundingClientRect().top + scrollY);
+  await page.evaluate((y) => window.scrollTo(0, y - 1500), top);
+  await page.waitForTimeout(800);
+  await scorri(1, 8);
+  const giu = await colori();
+  await scorri(1, 30);
+  await scorri(-1, 30);
+  const su = await colori();
+  check('Servizi con lo sfondo che cambia scorrendo: le schede hanno lo stesso colore scendendo e risalendo', giu === su && /rgb\(244, 245, 247\)/.test(su), JSON.stringify({ giu, su }));
+  await page.goto(URL, { waitUntil: 'load' });
+  await page.evaluate(() => document.querySelector('.mo-car-foot').scrollIntoView({ block: 'center' }));
+  await page.waitForTimeout(800);
+  const car = await page.evaluate(() => ({ titolo: getComputedStyle(document.querySelector('.mo-car .mo-statement')).color, sub: getComputedStyle(document.querySelector('.mo-car-sub')).color, bordo: getComputedStyle(document.querySelector('.mo-car-btn')).borderTopColor }));
+  check('Portfolio: «Trascina per sfogliarli» e cerchi delle frecce del colore dei titoli (bianchi sul blu)', car.sub === car.titolo && car.bordo === car.titolo, JSON.stringify(car));
+  const chip = await page.evaluate(() => { const li = document.querySelector('.mo-t-light .mo-chips li, .mo-t-alt .mo-chips li'); return li ? getComputedStyle(li).backgroundColor : ''; });
+  check('Servizi: etichette delle schede chiare con un fondo che si vede', /0\.12|0\.122/.test(chip), chip);
+  await page.close();
+}
+
 /* ---------------- Foto per smartphone (1.13.0) ---------------- */
 {
   const nomi = () => ({

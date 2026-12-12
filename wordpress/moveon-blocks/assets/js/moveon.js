@@ -1158,7 +1158,9 @@ function sfondoScorre(ST, editor) {
   const att = sezioni.findIndex((sec) => { const r = sec.getBoundingClientRect(); return r.top <= meta && r.bottom > meta; });
   applica(att < 0 ? 0 : att);
   sezioni.forEach((sec, i) => {
-    sec.classList.add('mo-sc');
+    // I Servizi sono fatti di schede a tutto schermo con il loro colore (bianco, grigio, blu, navy): tengono sempre
+    // i propri colori. Prima prendevano quelli della sezione vicina, diversi a seconda del verso in cui si scorreva.
+    if (!sec.matches('[data-mo-block="servizi"]')) sec.classList.add('mo-sc');
     ST.create({ trigger: sec, start: 'top 55%', end: 'bottom 55%', onToggle: (st) => { if (st.isActive) applica(i); } });
   });
   requestAnimationFrame(() => d.classList.add('mo-scorre-attivo'));

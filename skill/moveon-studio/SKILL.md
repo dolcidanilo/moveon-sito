@@ -10,7 +10,7 @@ Bozza scritta da Claude durante il progetto del sito (novembre 2026); il titolar
 ## Il marchio
 - **MoveOn Studio**: grafica e immagine, siti web e negozi online, social e pubblicità online, stampa e allestimenti, formazione. Lavora a **Pescara e provincia**, senza sede aperta al pubblico (ci si vede quando serve).
 - Un **freelance** con **25 anni** di comunicazione, **un solo referente** dall'idea al prodotto finito, con una rete di fornitori scelti.
-- Sito: moveonstudio.it (in costruzione su moveonstudio.it/nuovo). Contatti pubblici: info@moveonstudio.it, telefono e WhatsApp +39 347 461 6434.
+- Sito: moveonstudio.it (in costruzione su moveonstudio.it/nuovo). Contatti pubblici: info@moveonstudio.it, telefono e WhatsApp +39 329 038 9954 (numero dedicato a MoveOn).
 - Frase del marchio: «Do forma alle tue idee, pixel dopo pixel.»
 
 ## Tono di voce

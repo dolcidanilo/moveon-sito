@@ -496,5 +496,10 @@ check( 'Accessi: il blocco vale solo per quell’indirizzo internet', wp_authent
 $_SERVER['REMOTE_ADDR'] = '203.0.113.1';
 delete_transient( 'mo_acc_' . md5( '198.51.100.7' ) );
 
+// 1.14.0: Pausa non più aggiungibile, numero dedicato
+$vc14 = array_column( $GLOBALS['mo_vc'], null, 'base' );
+check( 'Pausa emozionale: non si può più aggiungere da WPBakery (deprecata), le altre sezioni sì', '1.14.0' === ( $vc14['mo_pausa']['deprecated'] ?? '' ) && ! isset( $vc14['mo_chi_breve']['deprecated'] ) && false === ( $vc14['mo_hero']['show_settings_on_create'] ?? null ) );
+check( 'Numero di telefono di serie: quello dedicato a MoveOn', '+39 329 038 9954' === mo_defaults()['settings']['telefono'] && '+39 329 038 9954' === mo_defaults()['settings']['whatsapp'] );
+
 echo "\n{$ok}/" . ( $ok + $fail ) . " controlli superati\n";
 exit( $fail ? 1 : 0 );

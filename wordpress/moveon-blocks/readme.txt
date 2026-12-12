@@ -2,7 +2,7 @@
 Requires at least: 6.2
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.13.0
+Stable tag: 1.14.0
 License: GPLv2 or later
 
 Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e animazioni del prototipo approvato.
@@ -25,6 +25,13 @@ Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e a
 * Montserrat — SIL Open Font License 1.1
 
 == Changelog ==
+
+= 1.14.0 =
+* Servizi: con «Sfondo che cambia scorrendo» le schede tengono il loro colore. Prima prendevano quello della sezione vicina e cambiavano a seconda che si scorresse in giù o in su.
+* Servizi: le etichette delle schede chiare hanno un fondo che si vede (il celeste tenue sul grigio chiaro spariva).
+* Portfolio: la frase sotto il titolo e i cerchi delle frecce sono del colore dei titoli (bianchi sul blu).
+* La Pausa emozionale non si può più aggiungere da WPBakery: c'è la «Foto che si apre» del Chi sono. Quelle già nelle pagine restano modificabili.
+* Numero di telefono e WhatsApp di serie: il numero dedicato a MoveOn.
 
 = 1.13.0 =
 * Foto per smartphone: hero (slide e immagine fissa), Chi sono breve (foto sotto il numero e foto che si apre), immagine di sfondo di ogni sezione e delle pagine dei progetti hanno un secondo campo «… · smartphone». Sugli schermi fino a 767 px si vede quella; se è vuoto resta la foto per computer.

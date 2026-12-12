@@ -14,7 +14,8 @@ add_action(
 		}
 		foreach ( mo_blocks() as $key => $b ) {
 			vc_map(
-				array(
+				array_filter(
+					array(
 					'name'                    => $b['name'],
 					'base'                    => 'mo_' . $key,
 					'description'             => $b['desc'],
@@ -22,6 +23,9 @@ add_action(
 					'icon'                    => MOVEON_URL . 'assets/img/icona-elemento.svg',
 					'show_settings_on_create' => false,
 					'params'                  => $b['params'],
+					'deprecated'              => empty( $b['vecchio'] ) ? null : '1.14.0', // non si può più aggiungere
+					),
+					fn( $v ) => null !== $v
 				)
 			);
 		}
