@@ -792,7 +792,6 @@ html.mo-menu-open .mo-prj-cover img,html.mo-menu-open .mo-car-card img{view-tran
   .mo-hero--slide .mo-hero-copy{grid-column:1 / -1}
   .mo-hs-nav{bottom:calc(84px + env(safe-area-inset-bottom,0px));gap:14px} /* sopra la barra dei contatti */
   .mo-block .mo-hs-dot{flex:1 1 0;font-size:11px;letter-spacing:.08em}
-  .mo-block .mo-hs-dot:not(.mo-is-on) .mo-hs-name{opacity:0}
 }
 @media (max-width:767px){ .mo-hero--slide{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))} }
 

@@ -2,7 +2,7 @@
 Requires at least: 6.2
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.14.0
+Stable tag: 1.14.1
 License: GPLv2 or later
 
 Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e animazioni del prototipo approvato.
@@ -25,6 +25,9 @@ Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e a
 * Montserrat — SIL Open Font License 1.1
 
 == Changelog ==
+
+= 1.14.1 =
+* Hero sul telefono: in basso si leggono i nomi di tutti i settori (prima solo quello attivo); quello attivo resta più chiaro.
 
 = 1.14.0 =
 * Servizi: con «Sfondo che cambia scorrendo» le schede tengono il loro colore. Prima prendevano quello della sezione vicina e cambiavano a seconda che si scorresse in giù o in su.

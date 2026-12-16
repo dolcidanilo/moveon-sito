@@ -964,6 +964,17 @@ const hzShim = (hz) => `(() => { let q = []; setInterval(() => { const t = perfo
   await ctx.close();
 }
 
+/* ---------------- 1.14.1: hero sul telefono, tutti i nomi dei settori visibili ---------------- */
+{
+  const ctx = await browser.newContext({ ...devices['iPhone 13'] });
+  const m = await ctx.newPage();
+  await m.goto(URL, { waitUntil: 'load' });
+  await m.waitForTimeout(1500);
+  const nomi = await m.evaluate(() => [...document.querySelectorAll('.mo-hs-dot .mo-hs-name')].map((e) => +getComputedStyle(e).opacity));
+  check('Hero sul telefono: si leggono i nomi di tutti i settori, non solo quello attivo', nomi.length >= 2 && nomi.every((o) => o === 1), JSON.stringify(nomi));
+  await ctx.close();
+}
+
 /* ---------------- 1.14.0: Servizi con lo sfondo che cambia scorrendo, testi del Portfolio ---------------- */
 {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
