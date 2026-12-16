@@ -964,6 +964,28 @@ const hzShim = (hz) => `(() => { let q = []; setInterval(() => { const t = perfo
   await ctx.close();
 }
 
+/* ---------------- 1.15.0: pagina Gestionali, demo, riquadro del pannello in Siti web ---------------- */
+{
+  const page = await browser.newPage({ viewport: { width: 1366, height: 900 } });
+  const err = []; page.on('pageerror', (e) => err.push(e.message));
+  await page.goto(URL + 'servizi/gestionali/', { waitUntil: 'load' });
+  const g = await page.evaluate(() => ({
+    demo: [...document.querySelectorAll('#demo .mo-pt-btn')].map((a) => [a.getAttribute('href'), a.target]),
+    colonne: getComputedStyle(document.querySelector('#demo .mo-pt-grid')).gridTemplateColumns.split(' ').length,
+    vantaggi: document.querySelectorAll('#vantaggi .mo-pt-card').length,
+    menu: [...document.querySelectorAll('.mo-site-header a')].some((a) => a.textContent.trim() === 'Gestionali'),
+  }));
+  check('Gestionali: 6 vantaggi, 2 demo che si aprono in una nuova scheda su due colonne, voce nel menu', g.vantaggi === 6 && g.demo.length === 2 && g.demo.every(([h, t]) => /\/demo\/(ristorante|dentista)\/$/.test(h) && t === '_blank') && g.colonne === 2 && g.menu, JSON.stringify(g));
+  await page.goto(URL + 'demo/ristorante/', { waitUntil: 'load' });
+  const robots = await page.evaluate(() => document.querySelector('meta[name="robots"]')?.content || '');
+  await Promise.all([page.waitForNavigation(), page.click('#mo-demo-bar a')]);
+  check('Demo: nascosta a Google, «Torna al sito» porta alla pagina Gestionali', /noindex/.test(robots) && /\/servizi\/gestionali\/$/.test(page.url()), robots + ' ' + page.url());
+  await page.goto(URL + 'servizi/siti-web/', { waitUntil: 'load' });
+  const p = await page.evaluate(() => ({ nota: document.querySelector('#pannello .mo-pt-nota')?.textContent || '', href: document.querySelector('#pannello .mo-pt-btn')?.getAttribute('href') || '' }));
+  check('Siti web: riquadro «Prova il pannello» con nome utente e password della demo', /dentista-demo/.test(p.nota) && /Password: \S+/.test(p.nota) && /gestione\/\?per=dentista-demo/.test(p.href) && !err.length, JSON.stringify(p) + err.join('|'));
+  await page.close();
+}
+
 /* ---------------- 1.14.1: hero sul telefono, tutti i nomi dei settori visibili ---------------- */
 {
   const ctx = await browser.newContext({ ...devices['iPhone 13'] });

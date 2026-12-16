@@ -76,6 +76,56 @@ function mo_crea_pagine(): array {
 }
 
 /**
+ * Strumento «Aggiungi i Gestionali» (1.15.0), per i siti già fatti: crea la pagina Gestionali (sotto Servizi),
+ * aggiunge la voce nel menu a tendina, la scheda nei Servizi della home e della pagina Servizi, e il riquadro
+ * «Prova il pannello» nella pagina Siti web (prima delle domande frequenti). Le pagine toccate restano nelle Revisioni.
+ */
+function mo_aggiungi_gestionali(): array {
+	$fatto  = array();
+	$create = mo_crea_pagine();
+	if ( isset( $create['gestionali'] ) ) {
+		$fatto[] = 'pagina Gestionali creata, sotto Servizi';
+	}
+	$g = mo_pagina_pronta( 'gestionali' );
+	// Voce nel menu dell'header, sotto «Servizi»
+	$loc  = get_theme_mod( 'nav_menu_locations', array() );
+	$menu = (int) ( $loc['moveon-principale'] ?? 0 );
+	if ( $g && $menu ) {
+		$items  = (array) wp_get_nav_menu_items( $menu, array( 'post_status' => 'any' ) );
+		$c_e    = false;
+		$madre  = 0;
+		$hub    = mo_pagina_pronta( 'servizi' );
+		foreach ( $items as $it ) {
+			if ( 'post_type' === $it->type && (int) $it->object_id === $g->ID ) {
+				$c_e = true;
+			}
+			if ( $hub && 'post_type' === $it->type && (int) $it->object_id === $hub->ID ) {
+				$madre = (int) $it->ID;
+			}
+		}
+		if ( ! $c_e ) {
+			wp_update_nav_menu_item( $menu, 0, array( 'menu-item-title' => 'Gestionali', 'menu-item-object' => 'page', 'menu-item-object-id' => $g->ID, 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish', 'menu-item-parent-id' => $madre ) );
+			$fatto[] = 'voce «Gestionali» nel menu' . ( $madre ? ', sotto Servizi' : '' );
+		}
+	}
+	// Riquadro del pannello nella pagina Siti web
+	$siti = mo_pagina_pronta( 'siti-web' );
+	if ( $siti && ! str_contains( (string) $siti->post_content, 'dentista-demo' ) ) {
+		$c    = (string) $siti->post_content;
+		$riga = mo_riga( mo_shortcode( 'punti', mo_sezione_pannello_demo() ) );
+		$pos  = strpos( $c, '[mo_faq' );
+		$pos  = false !== $pos ? strrpos( substr( $c, 0, $pos ), '[vc_row' ) : false;
+		$c    = false !== $pos ? substr( $c, 0, $pos ) . $riga . substr( $c, $pos ) : $c . $riga;
+		wp_update_post( array( 'ID' => $siti->ID, 'post_content' => wp_slash( $c ) ) );
+		$fatto[] = 'riquadro «Prova il pannello» nella pagina Siti web';
+	}
+	// Scheda nei Servizi (home e pagina Servizi) e ordine di menu e pagine
+	$ord   = mo_ordina_servizi();
+	$fatto = array_merge( $fatto, $ord['fatto'] );
+	return array( 'fatto' => $fatto, 'pagina' => $g ? $g->ID : 0 );
+}
+
+/**
  * Menu con le pagine: Chi sono · Servizi (a tendina: i singoli servizi) · Portfolio · Contatti.
  * È un menu nuovo («MoveOn · menu con le pagine»): quello di prima resta in Aspetto → Menu.
  */

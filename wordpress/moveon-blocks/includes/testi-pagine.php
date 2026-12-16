@@ -174,11 +174,18 @@ function mo_pagine_pronte(): array {
 		),
 	);
 	foreach ( $servizi as $slug => $s ) {
+		if ( ! empty( $s['sezioni'] ) ) { // pagina con una struttura sua (Gestionali)
+			$pagine[ $slug ] = array( 'titolo' => $s['titolo_pagina'] ?? $s['nome'], 'madre' => 'servizi', 'sezioni' => $s['sezioni'] );
+			continue;
+		}
 		$sezioni = array(
 			array( 'intestazione', array( 'etichetta' => 'Servizi', 'titolo' => $s['titolo'], 'testo' => $s['testo'], 'pulsante' => 'Chiedimi un preventivo', 'link' => '/contatti/' ) ),
 			array( 'punti', array( 'etichetta' => 'Cosa ottieni', 'titolo' => $s['punti_titolo'], 'punti' => $s['punti'] ) ),
 			array( 'elenco', array( 'etichetta' => 'Cosa posso realizzare', 'titolo' => $s['elenco_titolo'], 'gruppi' => array( array( 'titolo' => '-', 'voci' => $s['voci'] ) ) ) ),
 		);
+		if ( ! empty( $s['pannello'] ) ) {
+			$sezioni[] = array( 'punti', mo_sezione_pannello_demo() );
+		}
 		if ( '' !== $s['area'] ) {
 			$sezioni[] = array( 'lavori', array( 'area' => $s['area'] ) );
 		}
@@ -201,9 +208,66 @@ function mo_servizi_pagine(): array {
 	return $out + $testi;
 }
 
+/**
+ * Riquadro «Il sito lo gestisci tu» della pagina Siti web: tre card, l'ultima con il pulsante verso la demo
+ * del pannello clienti. {utente-demo} e {password-demo} diventano i dati veri della demo (MoveOn → Pannello clienti).
+ */
+function mo_sezione_pannello_demo(): array {
+	return array(
+		'etichetta' => 'Il sito lo gestisci tu',
+		'titolo'    => 'Testi e foto li cambi da solo, quando vuoi.',
+		'anchor'    => 'pannello',
+		'punti'     => array(
+			array( 'titolo' => 'Un pannello tutto tuo', 'testo' => 'Con il tuo logo e i tuoi colori: entri con nome utente e password e vedi solo il tuo sito, senza menu complicati.' ),
+			array( 'titolo' => 'Vedi subito il risultato', 'testo' => 'Accanto ai campi c’è l’anteprima del sito, su computer e su telefono. Se sbagli, «Annulla l’ultima modifica» rimette tutto com’era.' ),
+			array( 'titolo' => 'Provalo adesso', 'testo' => 'Ho preparato un sito di prova per uno studio dentistico immaginario: cambia testi e foto e guarda come funziona.', 'pulsante' => 'Prova il pannello', 'link' => '/gestione/?per=dentista-demo', 'nota' => 'Nome utente: {utente-demo} · Password: {password-demo}' ),
+		),
+	);
+}
+
+/** Pagina Gestionali (1.15.0): i vantaggi del cloud, i due gestionali con le demo, i moduli aggiuntivi. */
+function mo_pagina_gestionali(): array {
+	return array(
+		'nome'          => 'Gestionali',
+		'titolo_pagina' => 'Gestionali',
+		'area'          => '',
+		'sezioni'       => array(
+			array( 'intestazione', array( 'etichetta' => 'Gestionali', 'titolo' => 'Gestionali online, pronti all’uso.', 'testo' => 'Prenotazioni, agenda e clienti in un unico posto. Niente programmi da installare: si usano dal browser, su computer, tablet e telefono.', 'pulsante' => 'Prova le demo', 'link' => '#demo' ) ),
+			array( 'punti', array( 'etichetta' => 'Perché in cloud', 'titolo' => 'Tutti i vantaggi di un gestionale online.', 'anchor' => 'vantaggi', 'punti' => array(
+				array( 'titolo' => 'Ovunque, in tempo reale', 'testo' => 'Lo apri da computer, tablet o telefono, in sede o fuori. Quello che cambia uno, gli altri lo vedono subito.' ),
+				array( 'titolo' => 'Niente da installare', 'testo' => 'Nessun programma da scaricare, nessun file .exe, nessun server in ufficio: basta un browser e la connessione a internet.' ),
+				array( 'titolo' => 'Aggiornamenti automatici', 'testo' => 'Le novità arrivano da sole, senza reinstallare niente e senza fermare il lavoro.' ),
+				array( 'titolo' => 'Backup automatici', 'testo' => 'I dati vengono copiati in automatico: se si rompe un computer, non perdi niente.' ),
+				array( 'titolo' => 'Ognuno con il suo accesso', 'testo' => 'Titolare, segreteria e collaboratori entrano con il proprio profilo e vedono solo quello che serve a loro.' ),
+				array( 'titolo' => 'Dati protetti', 'testo' => 'Accessi protetti e collegamento cifrato. I dati restano tuoi e puoi esportarli quando vuoi.' ),
+			) ) ),
+			array( 'punti', array( 'etichetta' => 'Prova le demo', 'titolo' => 'Due gestionali, pronti da provare.', 'anchor' => 'demo', 'punti' => array(
+				array( 'titolo' => 'Prenotazioni per ristoranti', 'testo' => 'I clienti prenotano il tavolo da soli, anche da WhatsApp. Tu e lo staff gestite tavoli e turni da un’unica schermata, ognuno con il suo PIN.', 'pulsante' => 'Prova la demo', 'link' => '/demo/ristorante/', 'nota' => 'Si apre in una nuova scheda, con dati di esempio.' ),
+				array( 'titolo' => 'Agenda per studi dentistici', 'testo' => 'Agenda di dottori e segreteria, pazienti e appuntamenti in un unico posto, da qualsiasi computer dello studio.', 'pulsante' => 'Prova la demo', 'link' => '/demo/dentista/', 'nota' => 'Accesso già compilato: premi «Entra». I dati sono di esempio.' ),
+			) ) ),
+			array( 'elenco', array( 'etichetta' => 'Moduli aggiuntivi', 'titolo' => 'Parti dalla versione base, aggiungi solo quello che ti serve.', 'gruppi' => array(
+				array( 'titolo' => 'Ristoranti', 'voci' => "Statistiche
+Versione in inglese" ),
+				array( 'titolo' => 'Studi dentistici', 'voci' => "Studi associati
+Versione in inglese
+Statistiche" ),
+			) ) ),
+			array( 'faq', array( 'titolo' => 'Le domande che mi fanno più spesso.', 'domande' => array(
+				array( 'domanda' => 'Devo installare qualcosa?', 'risposta' => 'No. Si usa dal browser (Chrome, Safari, Edge…) su computer, tablet e telefono: basta la connessione a internet.' ),
+				array( 'domanda' => 'Si può adattare alla mia attività?', 'risposta' => 'Sì: partiamo dalla versione base, con il tuo logo e i tuoi colori, e aggiungiamo solo i moduli che ti servono.' ),
+				array( 'domanda' => 'Dove sono i miei dati?', 'risposta' => 'Su server sicuri, con copie di sicurezza automatiche. I dati restano tuoi e puoi esportarli quando vuoi.' ),
+				array( 'domanda' => 'Quanto costa?', 'risposta' => '[Un canone mensile, più i moduli aggiuntivi che scegli.] Prima di iniziare ti mando un preventivo chiaro, voce per voce.' ),
+				array( 'domanda' => 'Posso provarlo prima?', 'risposta' => 'Sì: le demo qui sopra sono libere, con dati di esempio. Se vuoi, te le mostro io in una breve chiamata.' ),
+			) ) ),
+			array( 'invito', array() ),
+		),
+	);
+}
+
 /** Testi delle pagine dei servizi (l'ordine lo decide mo_ordine_servizi()). */
 function mo_servizi_pagine_testi(): array {
 	return array(
+		'gestionali' => mo_pagina_gestionali(),
 		'grafica'    => array(
 			'nome'          => 'Grafica e immagine',
 			'area'          => 'branding',
@@ -234,6 +298,7 @@ function mo_servizi_pagine_testi(): array {
 				array( 'titolo' => 'Perfetto sul telefono', 'testo' => 'La maggior parte delle visite arriva dallo smartphone: il sito è pensato prima di tutto lì.' ),
 				array( 'titolo' => 'Lo aggiorni da solo', 'testo' => 'Testi, foto e prodotti li cambi tu in pochi clic, senza dover chiamare nessuno.' ),
 			),
+			'pannello'      => true, // riquadro «Prova il pannello» con la demo del dentista (1.15.0)
 			'elenco_titolo' => 'Dal sito vetrina al negozio online.',
 			'voci'          => "Sito vetrina\nSito aziendale\nNegozio online\nPagina per una promozione\nRinnovo di un sito esistente\nPrenotazioni e richieste online\nNotizie e blog\nSito in più lingue\nCollegamento con Google Maps e WhatsApp\nAssistenza e aggiornamenti",
 			'faq'           => array(

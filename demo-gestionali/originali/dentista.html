@@ -1,0 +1,566 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="it" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agenda studio singolo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf0f3;--sf:#fff;--ink:#14232e;--mut:#667985;--ln:#d9e3e8;--ac:#0b7f86;--acs:#d8eef0;--sh:0 10px 30px rgba(20,35,46,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* TEMA SCURO DISATTIVATO: per riattivarlo togli i segni di commento da questa riga e da quella sotto, e data-theme="light" dal tag <html> */
+/* @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e171d;--sf:#16232b;--ink:#eaf2f5;--mut:#8da2ad;--ln:#26373f;--ac:#4cc4cb;--acs:#173b40;--sh:0 10px 30px rgba(0,0,0,.45);color-scheme:dark}} */
+/* :root[data-theme="dark"]{--bg:#0e171d;--sf:#16232b;--ink:#eaf2f5;--mut:#8da2ad;--ln:#26373f;--ac:#4cc4cb;--acs:#173b40;--sh:0 10px 30px rgba(0,0,0,.45);color-scheme:dark} */
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Figtree,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:30}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;margin:0;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--sf);border-bottom:1px solid var(--ln);display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px 16px}
+.logo{font:700 19px "Bricolage Grotesque",sans-serif;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border-radius:9px 9px 13px 13px;background:var(--ac);display:inline-block}
+.nav{display:flex;gap:4px;flex:1;overflow-x:auto}
+.nav button,.seg button{border:0;background:none;padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--mut);font-weight:500;white-space:nowrap}
+.nav button.on,.seg button.on{background:var(--acs);color:var(--ac);font-weight:700}
+.out{border:1px solid var(--ln);background:none;border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--mut)}
+main{padding:16px;max-width:1200px;margin:auto}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.bar h2{font-size:22px;flex:1 1 220px}
+.seg{display:flex;background:var(--sf);border:1px solid var(--ln);border-radius:999px;padding:3px}
+.btn{border:0;background:var(--ac);color:#fff;padding:10px 18px;border-radius:12px;font-weight:700;cursor:pointer}
+.btn.g{background:var(--sf);color:var(--ink);border:1px solid var(--ln)}
+.btn.d{background:none;color:#d23b40;border:1px solid #d23b40}
+.ic{width:38px;height:38px;border-radius:50%;border:1px solid var(--ln);background:var(--sf);cursor:pointer;font-size:18px}
+select,input,textarea{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;width:100%;font-size:16px}
+.bar select{width:auto;background:var(--sf)}
+.wk{background:var(--sf);border-radius:16px;box-shadow:var(--sh);overflow-x:auto;border:1px solid var(--ln)}
+.hdr,.day{display:flex;min-width:max-content}
+.lab{position:sticky;left:0;z-index:3;width:74px;flex:none;background:var(--sf);border-right:1px solid var(--ln);padding:10px;display:flex;flex-direction:column;justify-content:center}
+.lab b{font-size:13px;color:var(--mut);font-weight:500}.lab span{font:700 22px "Bricolage Grotesque",sans-serif;line-height:1.1}
+.day{border-top:1px solid var(--ln)}.day.td .lab span{color:#fff;background:var(--ac);border-radius:10px;width:36px;text-align:center;padding:2px 0}
+.hrs{display:flex}.hrs span{font-size:12px;color:var(--mut);padding:8px 0 8px 6px;border-left:1px solid var(--ln);flex:none}
+.trk{position:relative;background-image:linear-gradient(90deg,var(--ln) 1px,transparent 1px);cursor:copy}
+.ev{position:absolute;height:40px;border-radius:8px;color:#fff;padding:3px 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer;font-size:13px;line-height:1.25;box-shadow:0 2px 6px rgba(0,0,0,.18);border-left:4px solid rgba(0,0,0,.22)}
+.ev small{display:block;opacity:.85;font-size:11px}
+.mo{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:16px;overflow:hidden;box-shadow:var(--sh)}
+.mo>div{background:var(--sf);min-height:92px;padding:6px;cursor:pointer;min-width:0}
+.mo .h{min-height:0;text-align:center;color:var(--mut);font-size:12px;padding:8px 0;cursor:default}
+.mo .x{opacity:.45}.mo .n{font-weight:700;font-size:13px}.mo .t .n{background:var(--ac);color:#fff;border-radius:6px;padding:1px 6px}
+.chip{display:flex;align-items:center;gap:4px;font-size:11.5px;margin-top:3px;overflow:hidden;white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%;flex:none}.chip span{overflow:hidden;text-overflow:ellipsis}
+.pan{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:16px;box-shadow:var(--sh)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--ln)}
+.row:first-of-type{border-top:0}.row .nm{flex:1;font-weight:500}.row small{color:var(--mut)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.add{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.add input:not([type=color]){flex:1 1 130px;width:auto}.add input[type=color]{width:48px;padding:3px}
+.ov{position:fixed;inset:0;background:rgba(8,16,22,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.card{background:var(--sf);border-radius:18px;width:100%;max-width:460px;max-height:90vh;overflow:auto;padding:20px;box-shadow:var(--sh)}
+.card label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}.acts .btn:first-child{flex:1}
+.err{background:#fde8e8;color:#9b1c1c;border-radius:10px;padding:8px 12px;margin-top:12px;font-size:14px}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login .card{max-width:380px;text-align:center}.login h1{font-size:30px;margin:14px 0 4px}.login p{color:var(--mut);margin:0 0 18px}
+.pl .row{cursor:pointer}.av{width:38px;height:38px;border-radius:50%;background:var(--acs);color:var(--ac);display:grid;place-items:center;font-weight:700;flex:none}
+.empty{color:var(--mut);padding:18px 0}
+.trk.cl{background:repeating-linear-gradient(135deg,transparent 0 8px,var(--ln) 8px 9px);cursor:default;color:var(--mut);display:flex;align-items:center;padding-left:14px;font-size:13px}.day.cl .lab span{color:var(--mut)}.mo>.cl{background:repeating-linear-gradient(135deg,var(--sf) 0 8px,var(--ln) 8px 9px)}
+.dys{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.dy{position:relative}.dy input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}.dy span{display:block;padding:8px 12px;border-radius:999px;border:1px solid var(--ln);color:var(--mut)}.dy input:checked+span{background:var(--acs);color:var(--ac);border-color:var(--ac);font-weight:700}.dy input:focus-visible+span{outline:2px solid var(--ac)}
+.who{color:var(--mut);font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}.stats>div{background:var(--bg);border-radius:10px;padding:8px 10px}.stats small{color:var(--mut);display:block}.stats b{font:700 17px "Bricolage Grotesque",sans-serif}.big{font:700 34px "Bricolage Grotesque",sans-serif;margin:4px 0 8px}.hint{font-size:13px;color:var(--ac);margin-top:6px}
+@media(max-width:560px){.chip span{display:none}.mo>div{min-height:64px;padding:4px}.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.card{animation:up .18s ease-out}@keyframes up{from{transform:translateY(10px);opacity:0}}}
+.card.w{max-width:780px}.card.na{animation:none}
+.kps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}.kp{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;box-shadow:var(--sh);min-width:0}.kp small{color:var(--mut)}.kp b{display:block;font:700 24px "Bricolage Grotesque",sans-serif}
+.card .kps{gap:8px;margin:12px 0 4px}.card .kp{box-shadow:none;background:var(--bg);border:0;padding:10px 12px}.card .kp b{font-size:19px}
+.bell{position:relative;width:38px;height:38px;border-radius:50%;border:1px solid var(--ln);background:var(--sf);cursor:pointer;display:grid;place-items:center;color:var(--mut);flex:none}
+.bell svg{width:18px;height:18px}
+.bdg{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:#d23b40;color:#fff;font:700 11px/18px Figtree,sans-serif;text-align:center;padding:0 5px}
+.btn .bdg{position:static;display:inline-block;margin-left:8px}
+.npan{position:fixed;top:calc(env(safe-area-inset-top,0px) + 62px);right:max(16px,env(safe-area-inset-right,0px));width:min(370px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:var(--sf);border:1px solid var(--ln);border-radius:16px;box-shadow:0 18px 40px rgba(8,16,22,.22);z-index:40;padding:6px 16px 10px}
+.npan h3{font-size:16px;padding:10px 0 4px}.npan .row{cursor:pointer}.npan .row:hover .nm{color:var(--ac)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-bozza{background:var(--ln);color:var(--mut)}.p-proposto{background:#fdecc8;color:#8a5a00}.p-accettato{background:#d9f2e3;color:#13683a}.p-rifiutato{background:#fde0e0;color:#a02525}
+.odo{overflow-x:auto;margin:6px 0 0;background:var(--bg);border-radius:14px;padding:6px 8px}
+.odo svg{display:block;width:100%;min-width:380px;height:auto}
+.odo .th{cursor:pointer;outline:none}.odo.lk .th{cursor:default}
+.odo .th rect{fill:var(--sf);stroke:var(--mut);stroke-width:1.2;transition:fill .12s}
+.odo .th:hover rect,.odo .th:focus-visible rect{stroke:var(--ac);stroke-width:2}
+.odo .th.has rect{fill:var(--acs);stroke:var(--ac)}
+.odo .th.done rect{fill:var(--ln);stroke:var(--mut)}
+.odo .th.sel rect{fill:var(--ac);stroke:var(--ac)}
+.odo text{font:600 11px Figtree,sans-serif;fill:var(--mut);text-anchor:middle;pointer-events:none}
+.odo text.in{font-size:10px;font-weight:700;fill:var(--ac)}.odo .th.sel text.in{fill:#fff}.odo .th.done text.in{fill:var(--mut)}
+.odo .lg{font-size:10px;font-weight:500}
+.it{display:grid;grid-template-columns:40px minmax(0,1fr) 92px 32px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--ln)}
+.it input{padding:6px 8px;font-size:15px;text-align:right}.it b:first-child{color:var(--ac)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0 2px;border-top:2px solid var(--ink);margin-top:12px;font:700 20px "Bricolage Grotesque",sans-serif}
+.inv{border:1px solid var(--ln);border-radius:12px;padding:18px;margin-top:12px;font-size:14px;line-height:1.5}
+.inv .hd{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.inv .t{font:700 17px "Bricolage Grotesque",sans-serif}
+.inv table{width:100%;border-collapse:collapse;margin:14px 0}.inv td{padding:7px 0;border-bottom:1px solid var(--ln);vertical-align:top}.inv td:last-child{text-align:right;white-space:nowrap;padding-left:12px}
+.inv small{color:var(--mut);display:block}
+.tbl{overflow-x:auto;margin-top:10px}.tbl table{width:100%;border-collapse:collapse;font-size:14px}.tbl th{text-align:left;color:var(--mut);font-weight:500;font-size:12px;padding:6px 10px 6px 0;white-space:nowrap}.tbl td{padding:8px 10px 8px 0;border-top:1px solid var(--ln);white-space:nowrap}.tbl td.r,.tbl th.r{text-align:right}
+.warn{background:#fdecc8;color:#7a4f00;border-radius:10px;padding:8px 12px;margin-top:10px;font-size:14px}
+.ok{color:#13683a}.ko{color:#d23b40}
+.sec{margin-top:14px}.sec>h3{font-size:17px;margin:4px 0 2px}.sec>p{margin:0 0 4px;color:var(--mut);font-size:13px}
+.wa{display:inline-flex;align-items:center;gap:6px;background:#1f9d55;color:#fff;border-radius:10px;padding:7px 12px;font-weight:700;text-decoration:none;font-size:14px;white-space:nowrap;flex:none}
+.wa.sent{background:var(--ln);color:var(--mut)}
+.map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--ln)}.map small{color:var(--mut);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drop{border:2px dashed var(--ln);border-radius:14px;padding:20px;text-align:center;color:var(--mut);margin-top:12px}.drop input{margin:10px auto 0;max-width:320px;display:block}
+.ckl{display:flex!important;gap:10px;align-items:center;margin-top:12px!important;font-size:14px;color:var(--ink)!important}.ckl input{width:auto;margin:0}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--sf);padding:10px 18px;border-radius:14px;font-size:14px;z-index:60;box-shadow:var(--sh);max-width:calc(100% - 32px);text-align:center}
+.sm{font-size:13px;color:var(--mut)}.nw{white-space:nowrap}
+.btn.sm2{padding:7px 12px;font-size:14px;color:inherit}.btn.sm2:not(.g){color:#fff}
+.pan h3+.row{border-top:0}
+@media(max-width:560px){.it{grid-template-columns:34px minmax(0,1fr) 80px 32px}.npan{top:calc(env(safe-area-inset-top,0px) + 104px)}}
+.lnk{background:none;border:0;padding:0;font:inherit;color:var(--ac);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.rcg{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+#pcf::placeholder{text-transform:none;font-size:13px;color:color-mix(in srgb,var(--ink) 70%,transparent);opacity:1}
+.hrs span{text-align:center;padding:8px 0!important}
+.trk:not(.cl){background-image:linear-gradient(90deg,var(--ln) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ln) 50%,var(--sf)) 1px,transparent 1px);background-size:var(--px) 100%,var(--px) 100%;background-position:0 0,calc(var(--px) / 2) 0}
+.ch{background:var(--sf);border:1px solid var(--ln);border-radius:16px;box-shadow:var(--sh);overflow-x:auto;margin-bottom:14px}
+.mr{display:flex;align-items:flex-end;padding:8px 14px;border-top:1px solid var(--ln);min-width:540px}.mr.h{border-top:0;padding-bottom:0;align-items:center}
+.ml{width:50px;flex:none;font:700 14px "Bricolage Grotesque",sans-serif;align-self:center}
+.md{flex:1;display:flex;align-items:flex-end;gap:3px;height:62px}.md.hd{height:auto}
+.md i{flex:1;min-width:7px;border-radius:4px 4px 0 0;background:var(--ac)}.md i.l1{background:color-mix(in srgb,var(--ac) 32%,var(--sf))}.md i.l2{background:color-mix(in srgb,var(--ac) 55%,var(--sf))}.md i.l3{background:color-mix(in srgb,var(--ac) 78%,var(--sf))}.md i.l4{background:var(--ac)}.md i.n{background:transparent}.md i.z{background:var(--ln);height:2px}
+.lg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);margin:0 0 10px}.lg i{width:20px;height:12px;border-radius:3px;display:inline-block}
+.md span{flex:1;min-width:7px;text-align:center;font-size:10px;color:var(--mut)}
+.mt{width:86px;flex:none;text-align:right;align-self:center;font-weight:700;font-size:13px}.mt small{display:block;font-weight:500;color:var(--mut);font-size:11px}
+.best .ml,.best .mt small{color:var(--ac)}.worst .ml,.worst .mt small{color:#d23b40}
+.rb{height:10px;border-radius:5px;background:var(--acs);margin-top:6px}.rb i{display:block;height:100%;border-radius:5px;background:var(--ac)}
+.kp small+b+small{display:block;margin-top:2px}
+.lgbox{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:40px}.lgbox img{max-height:56px;max-width:200px;object-fit:contain;background:#fff;border:1px solid var(--ln);border-radius:8px;padding:6px}
+.invlogo{display:block;max-height:52px;max-width:220px;object-fit:contain;margin-bottom:10px}
+</style></head><body><div id="app"></div><div id="m"></div>
+<script>
+const MODE="single";
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const pd=s=>{const[a,b,c]=s.split("-");return new Date(+a,b-1,+c)};
+const mon=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x};
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const addM=(d,n)=>{const x=new Date(d),g=x.getDate();x.setDate(1);x.setMonth(x.getMonth()+n);x.setDate(Math.min(g,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return x};
+const hm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const fd=(d,o)=>d.toLocaleDateString("it-IT",o);
+const ds=s=>fd(pd(s),{day:"numeric",month:"short",year:"numeric"});
+const dayLong=d=>fd(d,{weekday:"long",day:"numeric",month:"long"});
+const r2=n=>Math.round(n*100)/100;
+const eur=n=>{n=+n||0;return n.toLocaleString("it-IT",{style:"currency",currency:"EUR",minimumFractionDigits:Math.round(n*100)%100?2:0,maximumFractionDigits:2})};
+const T=new Date();T.setHours(0,0,0,0);const TD=iso(T);
+const noSun=d=>d.getDay()==0?add(d,-1):d;
+const opt=(arr,v)=>arr.map(x=>`<option value="${esc(x[0])}" ${String(x[0])==String(v)?"selected":""}>${esc(x[1])}</option>`).join("");
+const cardCls=w=>"card"+(w?" w":"")+($("#m .card")?" na":"");
+function toast(t){document.querySelectorAll(".toast").forEach(x=>x.remove());const e=document.createElement("div");e.className="toast";e.setAttribute("role","status");e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}
+
+/* ---------- Dati di esempio ---------- */
+let logged=false,nid=1,S={view:"week",tab:"agenda",cur:new Date(),doc:0,open:8,close:19,q:"",pseg:"all",per:"month",from:"",to:"",days:[1,1,1,1,1,1,0],fy:T.getFullYear(),fe:"all",pvf:"all",notif:false,ivd:0};
+const ST={n:"Studio Dentistico Demo",addr:"Via Roma 12, 20121 Milano",piva:"01234567890",cf:"01234567890",regime:"ordinario",tel:"02 1234567",bolloPaz:true,tsTipo:"SR",
+ wa:"Gentile {nome}, le ricordiamo l’appuntamento di {giorno} alle {ora} presso {studio}. Se non può venire ci chiami allo {telefono}. Grazie!",
+ waR:"Gentile {nome}, è passato del tempo dalla sua ultima visita ed è il momento del controllo periodico. Ci chiami allo {telefono} per fissare l’appuntamento. {studio}",
+ nt:{wa:true,rate:true,rich:true,pv:true},mods:{sta:true}};
+const IVL=[["Visita",30,60],["Igiene",45,80],["Otturazione",60,90],["Devitalizzazione",90,220],["Impianto",120,1200],["Controllo",30,40],["Corona",60,650],["Estrazione",45,120]];
+const mkIv=()=>IVL.map(x=>({n:x[0],dur:x[1],pr:x[2]}));
+const svgLogo=(a,b,c)=>"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='230' height='56' viewBox='0 0 230 56'><rect x='4' y='8' width='40' height='40' rx='13' fill='${c}'/><path d='M15 22c0-4 3-6 9-6s9 2 9 6-1 7-2 12c-1 4-3 4-4 0l-3-6-3 6c-1 4-3 4-4 0-1-5-2-8-2-12z' fill='#fff'/><text x='54' y='27' font-family='Arial,sans-serif' font-size='15' font-weight='700' fill='#14232e'>${a}</text><text x='54' y='45' font-family='Arial,sans-serif' font-size='12' fill='#667985'>${b}</text></svg>`);
+ST.logo=svgLogo("Studio Dentistico","Demo · Milano","#0b7f86");
+const AS=MODE=="assoc";S.me=AS?{r:"sec"}:{r:"x"};
+let docs=[{id:1,n:"Dr. Marco Rossi",c:"#e5484d",iv:mkIv(),own:AS,sec:true,fn:"Dott. Marco Rossi",piva:"05551234567",cf:"RSSMRC75C10F205A",addr:"Via Roma 12, 20121 Milano",regime:"ordinario",logo:svgLogo("Dott. Marco Rossi","Odontoiatra","#e5484d")},{id:2,n:"Dr.ssa Giulia Bianchi",c:"#2f7fc4",iv:mkIv(),own:true,sec:false,fn:"Dott.ssa Giulia Bianchi",piva:"09876543210",cf:"BNCGLI80A41F205K",addr:"Via Manzoni 8, 20121 Milano",regime:"forfettario"}];
+/* Ruoli (solo studio associato): il dottore vede i suoi pazienti; la segreteria vede tutti, ma tariffe e incassi solo se il dottore lo consente; l'amministratore configura e vede solo "Occupato" */
+const full=a=>!AS||S.me.r=="sec"||(S.me.r=="doc"&&a.doc==S.me.id);
+const eco=d=>!AS||(S.me.r=="doc"?d==S.me.id:S.me.r=="sec"?!!D(d).sec:false);
+const vp=p=>!AS||S.me.r=="sec"||(S.me.r=="doc"&&p.doc==S.me.id);
+const isAdm=()=>AS&&S.me.r=="admin",isDoc=()=>AS&&S.me.r=="doc";
+const myDocs=()=>isDoc()?docs.filter(d=>d.id==S.me.id):docs,ecoDocs=()=>docs.filter(d=>eco(d.id));
+const roleName=()=>S.me.r=="admin"?"Amministratore":S.me.r=="sec"?"Segreteria":D(S.me.id).n;
+const patsFor=doc=>pats.filter(p=>vp(p)&&(!AS||p.doc==doc)).sort((a,b)=>a.n.localeCompare(b.n));
+let chairs=["Poltrona 1","Poltrona 2"];
+let pats=[["Anna Conti","333 1200451","CNTNNA85M41F205X","Via Verdi 3, 20121 Milano",1,6],["Luca Ferri","347 8892310","FRRLCU79A01F205Y","Corso Buenos Aires 14, 20124 Milano",1,6],["Marta Gallo","320 5567012","GLLMRT90C45F205Z","Via Tortona 9, 20144 Milano",2,0],["Paolo Serra","339 4410087","SRRPLA68D12F205W","Via Padova 77, 20127 Milano",1,12],["Sofia Riva","366 2204518","RVISFO95E50F205V","Viale Certosa 30, 20155 Milano",2,6],["Davide Neri","340 7781230","NREDVD82H15F205U","Via Savona 51, 20144 Milano",2,6],["Giorgio Fabbri","335 6620019","FBBGRG60L10F205T","Via Lorenteggio 120, 20146 Milano",1,0],["Elisa Marino","349 1187720","MRNLSE91R52F205P","Via Washington 18, 20146 Milano",1,6],["Chiara Lombardi","338 9014456","LMBCHR87S63F205O","Via Solari 6, 20144 Milano",2,6],["Roberto Costa","347 2290871","","",1,0]]
+ .map((p,i)=>({id:i+1,n:p[0],tel:p[1],cf:p[2],addr:p[3],doc:p[4],rich:p[5],opp:i==4,email:p[0].toLowerCase().replace(" ",".")+"@esempio.it",note:""}));
+const P=id=>pats.find(p=>p.id==id)||{n:"—",tel:"",cf:"",addr:""},D=id=>docs.find(d=>d.id==id)||{n:"—",c:"#888888",iv:[]};
+const ivP=(doc,ty)=>(D(doc).iv.find(v=>v.n==ty)||{}).pr||0;
+const m0=mon(new Date());
+let apps=[];
+const mkApp=(p,d,t,dur,ty)=>{const doc=P(p).doc,a={id:nid++,p,d:iso(d),t,dur,doc,ch:doc-1,ty,pr:ivP(doc,ty),note:"",pv:0,it:0,tooth:null,wa:false};apps.push(a);return a};
+const TY=["Visita","Igiene","Otturazione","Devitalizzazione","Impianto","Controllo"];
+[[1,0,540,60,0],[2,0,630,90,2],[3,0,600,45,1],[4,1,570,120,4],[5,1,900,60,5],[6,2,510,60,1],[1,2,840,90,3],[3,3,660,30,5],[2,3,900,60,0],[4,4,540,60,0],[5,4,960,120,2],[6,7,600,60,0],[1,8,900,60,1],[2,10,540,90,3],[3,14,660,60,0],[4,17,570,45,5],[5,-3,600,60,0],[6,-2,840,60,1]].forEach(a=>mkApp(a[0],add(m0,a[1]),a[2],a[3],TY[a[4]]));
+[[8,-190,600,45,"Igiene"],[7,-455,660,30,"Controllo"],[9,-172,540,45,"Igiene"],[1,-200,600,45,"Igiene"],[5,-120,900,60,"Otturazione"],[10,-4,720,30,"Visita"]].forEach(a=>mkApp(a[0],noSun(add(T,a[1])),a[2],a[3],a[4]));
+
+/* Preventivi */
+let pvs=[];
+const ivDur=(doc,ty)=>(D(doc).iv.find(v=>v.n==ty)||{dur:60}).dur;
+const mkPv=(p,doc,dOff,st,accOff,items,sc,rate)=>{const v={id:nid++,p,doc,d:iso(add(T,dOff)),st,acc:accOff==null?"":iso(add(T,accOff)),sc,rate,items:items.map(x=>({id:nid++,t:x[0],ty:x[1],pr:ivP(doc,x[1]),dur:ivDur(doc,x[1]),app:0}))};pvs.push(v);return v};
+const link=(v,it,a)=>{if(!it||!a)return;it.app=a.id;a.pv=v.id;a.it=it.id;a.pr=it.pr;a.tooth=it.t};
+{const v1=mkPv(4,1,-46,"accettato",-45,[[36,"Impianto"],[46,"Otturazione"],[null,"Igiene"]],0,{acc:200,n:6,first:iso(add(T,-15))});link(v1,v1.items[0],apps.find(a=>a.p==4&&a.ty=="Impianto"));
+ const v3=mkPv(1,1,-30,"accettato",-28,[[26,"Devitalizzazione"]],0,{acc:0,n:1,first:""});link(v3,v3.items[0],apps.find(a=>a.p==1&&a.ty=="Devitalizzazione"));
+ mkPv(3,2,-18,"proposto",null,[[24,"Devitalizzazione"],[24,"Corona"]],5,{acc:200,n:4,first:""});
+ mkPv(6,2,-2,"bozza",null,[[11,"Otturazione"],[21,"Otturazione"]],0,{acc:0,n:1,first:""});}
+const pvTot=v=>r2(v.items.reduce((s,i)=>s+(+i.pr||0),0)*(1-(+v.sc||0)/100));
+function rateSched(v){const n=+v.rate.n||1;if(n<=1)return[];const rest=Math.max(0,pvTot(v)-(+v.rate.acc||0)),each=r2(rest/n),first=v.rate.first||iso(addM(pd(v.acc||TD),1));return Array.from({length:n},(_,i)=>({d:iso(addM(pd(first),i)),amt:i==n-1?r2(rest-each*(n-1)):each}))}
+function pvPaid(v){return pay.filter(x=>x.p==v.p&&v.acc&&x.d>=v.acc).reduce((s,x)=>s+x.amt,0)}
+function pvOver(v){if(v.st!="accettato"||(+v.rate.n||1)<=1)return 0;const exp=(+v.rate.acc||0)+rateSched(v).filter(r=>r.d<=TD).reduce((s,r)=>s+r.amt,0);return Math.max(0,r2(exp-pvPaid(v)))}
+const stL={bozza:"Bozza",proposto:"Proposto",accettato:"Accettato",rifiutato:"Rifiutato"};
+
+/* Fatture: emittente = studio oppure dottore con partita IVA propria */
+const emOf=doc=>D(doc).own?"D"+doc:"S";
+const EM=em=>{if(em=="S")return{n:ST.n,addr:ST.addr,piva:ST.piva,cf:ST.cf,regime:ST.regime,logo:ST.logo||"",short:"P.IVA studio"};const d=D(+em.slice(1));return{n:d.fn||d.n,addr:d.addr||"",piva:d.piva||"",cf:d.cf||"",regime:d.regime||"ordinario",logo:d.logo||"",short:d.n}};
+const emList=()=>{const L=[];if(docs.some(d=>!d.own&&eco(d.id)))L.push("S");docs.filter(d=>d.own&&eco(d.id)).forEach(d=>L.push("D"+d.id));invs.forEach(i=>{if(!L.includes(i.em)&&eco(i.doc))L.push(i.em)});return L};
+const dicit=r=>r=="forfettario"?"Operazione effettuata ai sensi dell’art. 1, commi 54-89, L. 190/2014 (regime forfettario), esente IVA.":"Operazione esente IVA ai sensi dell’art. 10, comma 1, n. 18, D.P.R. 633/1972.";
+let pay=[],invs=[];
+function defDesc(k,p,d){if(k=="Acconto")return"Acconto per cure odontoiatriche";if(k=="Rata")return"Rata del piano di cure odontoiatriche";const L=[...new Set(apps.filter(a=>a.p==p&&a.d<=(d||TD)&&a.d>=iso(add(pd(d||TD),-60))).map(a=>a.ty+(a.tooth?" "+a.tooth:"")))];return"Prestazioni odontoiatriche"+(L.length?": "+L.slice(0,4).join(", "):"")}
+function mkInv(o,desc){const em=emOf(o.doc),y=+o.d.slice(0,4),num=1+Math.max(0,...invs.filter(i=>i.em==em&&i.y==y).map(i=>i.num)),bollo=o.amt>77.47,bp=bollo&&ST.bolloPaz;
+ const i={id:nid++,em,y,num,d:o.d,p:o.p,doc:o.doc,lines:[{desc:desc||defDesc(o.k,o.p,o.d),amt:o.amt}],bollo,bp,tot:r2(o.amt+(bp?2:0)),m:o.m,opp:!!P(o.p).opp,ts:o.d<iso(new Date(T.getFullYear(),T.getMonth(),1))?"inviata":"",pay:o.id};invs.push(i);return i}
+function addPay(o,inv,desc){o.id=nid++;o.doc=o.doc||P(o.p).doc;pay.push(o);if(inv)o.inv=mkInv(o,desc).id;return o}
+[[1,-10,100,"Acconto","Contanti"],[5,-3,60,"Saldo","Carta"],[6,-2,40,"Acconto","Carta"],[2,-1,30,"Acconto","Contanti"],[4,-44,200,"Acconto","Bonifico"],[3,-20,50,"Acconto","Contanti"],[1,-40,150,"Rata","Bonifico"],[5,-65,80,"Rata","Contanti"],[8,-190,80,"Saldo","Carta"],[7,-455,40,"Saldo","Contanti"],[10,-4,60,"Saldo","Carta"],[9,-172,80,"Saldo","Carta"],[1,-200,80,"Saldo","Carta"],[5,-120,90,"Saldo","Bonifico"]]
+ .map(x=>({p:x[0],d:iso(noSun(add(T,x[1]))),amt:x[2],k:x[3],m:x[4]})).sort((a,b)=>a.d.localeCompare(b.d)).forEach(x=>addPay(x,true));
+
+/* ---------- Calcoli ---------- */
+const vis=k=>apps.filter(a=>a.d==k&&(!S.doc||a.doc==S.doc)).sort((a,b)=>a.t-b.t);
+const evSt=a=>full(a)?`background:${D(a.doc).c};color:${tc(D(a.doc).c)}`:`background:var(--ln);color:var(--mut);border-left-color:${D(a.doc).c}`;
+const tc=c=>{const n=parseInt(c.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return(r*299+g*587+b*114)/1000>150?"#14232e":"#fff"};
+const isOpen=d=>S.days[(d.getDay()+6)%7];
+const nextOpen=d=>{let x=new Date(d);for(let i=0;i<8&&!isOpen(x);i++)x=add(x,1);return x};
+const due=p=>apps.filter(a=>a.p==p&&a.d<=TD).reduce((s,a)=>s+(a.pr||0),0),paid=p=>pay.filter(x=>x.p==p).reduce((s,x)=>s+x.amt,0),bal=p=>r2(due(p)-paid(p));
+const lastVisit=p=>apps.filter(a=>a.p==p&&a.d<=TD).map(a=>a.d).sort().pop()||"";
+const hasFuture=p=>apps.some(a=>a.p==p&&a.d>TD);
+const richiami=()=>pats.filter(p=>vp(p)&&p.rich&&!hasFuture(p.id)&&lastVisit(p.id)).map(p=>({p,due:iso(addM(pd(lastVisit(p.id)),p.rich))})).filter(x=>x.due<=iso(add(T,30))).sort((a,b)=>a.due.localeCompare(b.due));
+const dormienti=()=>{const R=richiami().map(x=>x.p.id),lim=iso(addM(T,-12));return pats.filter(p=>vp(p)&&!R.includes(p.id)&&!hasFuture(p.id)&&lastVisit(p.id)&&lastVisit(p.id)<lim)};
+const halfDone=()=>pvs.filter(v=>vp(P(v.p))&&v.st=="accettato"&&v.items.some(i=>!i.app));
+const waNum=t=>{let d=String(t||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.length==10&&d[0]=="3")d="39"+d;return d};
+const fill=(tpl,p,a)=>tpl.replace(/\{nome\}/g,P(p).n.split(" ")[0]).replace(/\{giorno\}/g,a?dayLong(pd(a.d)):"").replace(/\{ora\}/g,a?hm(a.t):"").replace(/\{studio\}/g,ST.n).replace(/\{telefono\}/g,ST.tel).replace(/\{dottore\}/g,a?D(a.doc).n:"");
+const waUrl=(p,text)=>`https://wa.me/${waNum(P(p).tel)}?text=${encodeURIComponent(text)}`;
+const remList=k=>apps.filter(a=>a.d==k&&full(a)).sort((a,b)=>a.t-b.t);
+function notes(){if(isAdm())return[];const L=[],nd=nextOpen(add(T,1)),w=remList(iso(nd)).filter(a=>!a.wa&&P(a.p).tel);
+ if(ST.nt.wa&&w.length)L.push([`${w.length} promemoria WhatsApp da inviare`,`Appuntamenti di ${dayLong(nd)}`,"waOpen()"]);
+ if(ST.nt.rate)pvs.filter(v=>eco(v.doc)&&vp(P(v.p))&&pvOver(v)>0).forEach(v=>L.push([`Rata scaduta: ${P(v.p).n}`,`${eur(pvOver(v))} non ancora pagati`,`editPat(${v.p})`]));
+ const r=richiami();if(ST.nt.rich&&r.length)L.push([`${r.length} richiam${r.length==1?"o":"i"} da fare`,"Scaduti o in scadenza entro 30 giorni","S.tab='pat';S.pseg='rc';S.notif=false;render()"]);
+ if(ST.nt.pv)pvs.filter(v=>eco(v.doc)&&vp(P(v.p))&&v.st=="proposto"&&v.d<=iso(add(T,-14))).forEach(v=>L.push([`Preventivo senza risposta: ${P(v.p).n}`,`Proposto ${Math.round((T-pd(v.d))/864e5)} giorni fa · ${eur(pvTot(v))}`,`pvOpen(${v.id})`]));
+ return L}
+
+/* ---------- Struttura ---------- */
+function login(){if(AS){const v=$("#lr").value;S.me=v=="admin"?{r:"admin"}:v=="sec"?{r:"sec"}:{r:"doc",id:+v.slice(1)};S.doc=0;S.tab="agenda";S.pseg="all"}logged=true;render()}
+const BELL=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>`;
+function render(){
+ if(!logged){$("#app").innerHTML=`<div class="login"><div class="card"><div class="logo" style="justify-content:center"><i></i>Agenda Studio</div><h1>Bentornato</h1>${AS?`<p>Scegli il ruolo con cui provare l’app</p><select id="lr" aria-label="Entra come">${docs.map(d=>`<option value="d${d.id}">${esc(d.n)}</option>`).join("")}<option value="sec" selected>Segreteria (comune)</option><option value="admin">Amministratore dello studio</option></select>`:`<p>Accesso riservato a dottori e segreteria</p><input value="segreteria" aria-label="Utente">`}<div style="height:10px"></div><input type="password" value="password" aria-label="Password"><div class="acts"><button class="btn" onclick="login()">Entra</button></div><p style="margin-top:14px;font-size:13px">Versione dimostrativa: i dati non vengono salvati</p></div></div>`;return}
+ const all=[["agenda","Agenda"],["pat","Pazienti"],["pv","Preventivi"],["fat","Fatture"],["inc","Incassi"],...(ST.mods.sta&&statDocs().length?[["sta","Statistiche"]]:[]),["studio",isDoc()?"Il mio studio":"Studio"]],t=isAdm()?all.filter(x=>x[0]=="agenda"||x[0]=="studio"):AS&&S.me.r=="sec"?all.filter(x=>x[0]!="studio"):all,N=notes(),y=window.scrollY;if(!t.some(x=>x[0]==S.tab))S.tab="agenda";
+ $("#app").innerHTML=`<header class="top"><div class="logo"><i></i>Studio Dentistico Demo</div><nav class="nav">${t.map(x=>`<button class="${S.tab==x[0]?"on":""}" onclick="S.tab='${x[0]}';S.notif=false;render();scrollTo(0,0)">${x[1]}</button>`).join("")}</nav>${AS?`<span class="who">${esc(roleName())}</span>`:""}${isAdm()?"":`<button class="bell" onclick="S.notif=!S.notif;render()" aria-label="Notifiche">${BELL}${N.length?`<span class="bdg">${N.length}</span>`:""}</button>`}<button class="out" onclick="logged=false;render()">Esci</button></header>
+ ${S.notif?`<div class="npan" role="dialog" aria-label="Notifiche"><h3>Notifiche</h3>${N.length?N.map(n=>`<div class="row" onclick="S.notif=false;${n[2]}"><div class="nm">${esc(n[0])}<br><small>${esc(n[1])}</small></div><span class="sm">›</span></div>`).join(""):`<div class="empty">Tutto in ordine, nessuna notifica.</div>`}<p class="sm" style="margin:6px 0 0">Sul telefono arrivano anche come notifiche dell’app.</p></div>`:""}
+ <main>${S.tab=="agenda"?agenda():S.tab=="pat"?patients():S.tab=="pv"?preventivi():S.tab=="fat"?fatture():S.tab=="inc"?incassi():S.tab=="sta"?statistiche():studio()}</main>`;
+ scrollTo(0,y);
+}
+document.addEventListener("click",e=>{if(S.notif&&!e.target.closest(".npan,.bell")){S.notif=false;render()}});
+addEventListener("resize",()=>{clearTimeout(window._rt);window._rt=setTimeout(()=>{if(logged&&S.tab=="agenda"&&S.view=="week"&&!$("#m").innerHTML)render()},150)});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("#m").innerHTML)closeM()});
+
+/* ---------- Agenda ---------- */
+function agenda(){
+ const w=S.view=="week",m=mon(S.cur),nd=nextOpen(add(T,1)),nw=remList(iso(nd)).filter(a=>!a.wa&&P(a.p).tel).length;
+ const title=w?`${m.getDate()} ${m.getMonth()!=add(m,6).getMonth()?fd(m,{month:"long"})+" ":""}– ${fd(add(m,6),{day:"numeric",month:"long",year:"numeric"})}`:fd(S.cur,{month:"long",year:"numeric"});
+ return `<div class="bar"><h2>${title}</h2><button class="ic" onclick="nav(-1)" aria-label="Precedente">‹</button><button class="btn g" onclick="S.cur=new Date();render()">Oggi</button><button class="ic" onclick="nav(1)" aria-label="Successivo">›</button>
+ <div class="seg"><button class="${w?"on":""}" onclick="S.view='week';render()">Settimana</button><button class="${w?"":"on"}" onclick="S.view='month';render()">Mese</button></div>
+ <select onchange="S.doc=+this.value;render()" aria-label="Filtra per dottore"><option value="0">Tutti i dottori</option>${docs.map(d=>`<option value="${d.id}" ${S.doc==d.id?"selected":""}>${esc(d.n)}</option>`).join("")}</select>
+ ${isAdm()?"":`<button class="btn g" onclick="waOpen()">Promemoria${nw?`<span class="bdg">${nw}</span>`:""}</button>
+ <button class="btn" onclick="editApp(0,'${iso(isOpen(S.cur)?S.cur:nextOpen(S.cur))}',540)">+ Appuntamento</button>`}</div>${w?week(m):month()}`;
+}
+function nav(n){if(S.view=="week")S.cur=add(S.cur,7*n);else{S.cur=new Date(S.cur.getFullYear(),S.cur.getMonth()+n,1)}render()}
+let PX=70;
+function week(m){
+ const n=S.close-S.open,avail=Math.min(1200,document.documentElement.clientWidth)-32-2-74;PX=Math.max(70,Math.floor(avail/n));const W=n*PX,td=TD;
+ let h=`<div class="wk"><div class="hdr"><div class="lab"></div><div class="hrs" style="width:${W}px">${Array.from({length:n},(_,i)=>`<span style="width:${PX}px">${S.open+i}:00</span>`).join("")}</div></div>`;
+ for(let i=0;i<7;i++){const d=add(m,i),k=iso(d),L=vis(k),ends=[];if(!isOpen(d)){h+=`<div class="day cl"><div class="lab"><b>${fd(d,{weekday:"short"})}</b><span>${d.getDate()}</span></div><div class="trk cl" style="width:${W}px;height:56px">Studio chiuso</div></div>`;continue}
+  L.forEach(a=>{let l=ends.findIndex(e=>e<=a.t);if(l<0){l=ends.length;ends.push(0)}ends[l]=a.t+a.dur;a.l=l});
+  const H=Math.max(ends.length,1)*46+10;
+  h+=`<div class="day ${k==td?"td":""}"><div class="lab"><b>${fd(d,{weekday:"short"})}</b><span>${d.getDate()}</span></div><div class="trk" style="width:${W}px;height:${H}px;--px:${PX}px" onclick="trk(event,'${k}')">${L.map(a=>`<div class="ev" style="left:${Math.max(0,(a.t-S.open*60)/60*PX)}px;width:${Math.max(a.dur/60*PX-3,30)}px;top:${5+a.l*46}px;${evSt(a)}" onclick="event.stopPropagation();editApp(${a.id})"><b>${hm(a.t)}</b> ${full(a)?esc(P(a.p).n):"Occupato"}<small>${full(a)?esc(a.ty)+(a.tooth?" "+a.tooth:"")+" · P"+(a.ch+1)+(eco(a.doc)?" · "+eur(a.pr):""):esc(D(a.doc).n)+" · P"+(a.ch+1)}</small></div>`).join("")}</div></div>`}
+ return h+"</div>";
+}
+function trk(e,k){if(isAdm())return;const r=e.currentTarget.getBoundingClientRect();editApp(0,k,S.open*60+Math.floor((e.clientX-r.left)/PX*4)*15)}
+function month(){
+ const y=S.cur.getFullYear(),mo=S.cur.getMonth(),f=mon(new Date(y,mo,1)),td=TD;
+ let h=`<div class="mo">`+["Lun","Mar","Mer","Gio","Ven","Sab","Dom"].map(x=>`<div class="h">${x}</div>`).join("");
+ for(let i=0;i<42;i++){const d=add(f,i);if(i>=35&&d.getMonth()!=mo)break;const k=iso(d),L=vis(k);
+  h+=`<div class="${d.getMonth()!=mo?"x":""} ${k==td?"t":""} ${isOpen(d)?"":"cl"}" onclick="S.cur=pd('${k}');S.view='week';render()"><span class="n">${d.getDate()}</span>${L.slice(0,3).map(a=>`<div class="chip" onclick="event.stopPropagation();editApp(${a.id})"><i style="background:${D(a.doc).c}"></i><b>${hm(a.t)}</b><span>${full(a)?esc(P(a.p).n):"Occupato"}</span></div>`).join("")}${L.length>3?`<div class="chip"><span style="display:inline">+${L.length-3} altri</span></div>`:""}</div>`}
+ return h+"</div>";
+}
+function ivOpts(doc,cur){const L=(D(doc).iv||[]).map(v=>v.n);if(cur&&!L.includes(cur))L.unshift(cur);return L.length?L.map(n=>`<option value="${esc(n)}" ${n==cur?"selected":""}>${esc(n)}</option>`).join(""):`<option>Visita</option>`}
+function docChg(){const d=+$("#fo").value;if(AS)$("#fp").innerHTML=opt(patsFor(d).map(p=>[p.id,p.n]),0);$("#fy").innerHTML=ivOpts(d,"");$("#fqw").hidden=!eco(d);pickIv()}
+function pickIv(){const v=(D(+$("#fo").value).iv||[]).find(x=>x.n==$("#fy").value);if(v){$("#fu").value=v.dur;$("#fq").value=v.pr||0}}
+const DURS=[15,30,45,60,75,90,120,150,180,240],dl=x=>x>=60?(x/60|0)+" h"+(x%60?" "+x%60+" min":""):x+" min";
+let EA={};
+function editApp(id,d,t,pre){if(isAdm()||(id&&!full(apps.find(x=>x.id==id))))return;
+ const dc=pre?pre.doc:isDoc()?S.me.id:S.doc||docs[0].id,i0=(D(dc).iv||[])[0]||{n:"Visita",dur:60,pr:0};
+ const a=id?apps.find(x=>x.id==id):Object.assign({p:(patsFor(dc)[0]||{}).id,d,t,dur:i0.dur,doc:dc,ch:Math.min(dc-1,chairs.length-1),ty:i0.n,pr:i0.pr||0,note:"",pv:0,it:0,tooth:null},pre||{});
+ EA={pv:a.pv,it:a.it,tooth:a.tooth,pr:a.pv?a.pr:null,back:pre&&pre.back||0};const v=a.pv?pvs.find(x=>x.id==a.pv):null;
+ $("#m").innerHTML=`<div class="ov" onclick="if(event.target==this)closeM()"><div class="${cardCls()}"><h3>${id?"Modifica appuntamento":"Nuovo appuntamento"}</h3>
+ ${v?`<p class="hint">Seduta del preventivo del ${ds(v.d)}${a.tooth?" · dente "+a.tooth:""}</p>`:""}
+ <label>Paziente</label><select id="fp" ${v?"disabled":""}>${opt(patsFor(a.doc).map(p=>[p.id,p.n]),a.p)}</select>
+ <div class="two"><div><label>Data</label><input type="date" id="fd" value="${a.d}"></div><div><label>Ora</label><input type="time" id="ft" step="900" value="${hm(a.t)}"></div></div>
+ <div class="two"><div><label>Durata</label><select id="fu">${DURS.map(x=>`<option value="${x}" ${x==a.dur?"selected":""}>${dl(x)}</option>`).join("")}</select></div><div><label>Intervento</label><select id="fy" onchange="pickIv()">${ivOpts(a.doc,a.ty)}</select></div></div>
+ <div class="two"><div><label>Dottore</label><select id="fo" onchange="docChg()" ${v?"disabled":""}>${opt(myDocs().map(x=>[x.id,x.n]),a.doc)}</select></div><div><label>Poltrona</label><select id="fc">${opt(chairs.map((x,i)=>[i,x]),a.ch)}</select></div></div>
+ <div id="fqw" ${eco(a.doc)?"":"hidden"}><label>Importo da incassare (€)</label><input id="fq" type="number" min="0" step="1" inputmode="decimal" value="${a.pr||0}"></div><label>Note</label><textarea id="fn" rows="2">${esc(a.note)}</textarea><div id="er"></div>
+ <div class="acts"><button class="btn" onclick="saveApp(${id})">Salva</button>${id?`<button class="btn d" onclick="delApp(${id},this)">Elimina</button>`:""}<button class="btn g" onclick="${EA.back?`editPat(${EA.back})`:"closeM()"}">Annulla</button></div></div></div>`;
+}
+function saveApp(id){
+ const[hh,mm]=$("#ft").value.split(":"),o={p:+$("#fp").value,d:$("#fd").value,t:+hh*60+ +mm,dur:+$("#fu").value,doc:+$("#fo").value,ch:+$("#fc").value,ty:$("#fy").value,pr:$("#fqw").hidden?(id?apps.find(x=>x.id==id).pr:EA.pr??ivP(+$("#fo").value,$("#fy").value)):Math.max(0,+$("#fq").value||0),note:$("#fn").value,pv:EA.pv,it:EA.it,tooth:EA.tooth};
+ const bad=m=>{$("#er").innerHTML=`<div class="err">${m}</div>`};
+ if(!o.p)return bad("Questo dottore non ha ancora pazienti: aggiungine uno dalla sezione Pazienti.");
+ if(!o.d||isNaN(o.t))return bad("Inserisci data e ora.");
+ if(!isOpen(pd(o.d)))return bad("Lo studio è chiuso in questo giorno.");
+ if(o.t<S.open*60||o.t+o.dur>S.close*60)return bad(`Fuori dall’orario di apertura (${S.open}:00–${S.close}:00).`);
+ const c=apps.find(a=>a.id!=id&&a.d==o.d&&a.t<o.t+o.dur&&o.t<a.t+a.dur&&(a.doc==o.doc||a.ch==o.ch));
+ if(c)return bad(`Sovrapposizione con ${full(c)?esc(P(c.p).n):"un altro impegno"} alle ${hm(c.t)}: cambia orario, dottore o poltrona.`);
+ let a;if(id){a=apps.find(x=>x.id==id);Object.assign(a,o)}else{a={id:nid++,wa:false,...o};apps.push(a)}
+ if(a.pv){const v=pvs.find(x=>x.id==a.pv),it=v&&v.items.find(i=>i.id==a.it);if(it)it.app=a.id}
+ S.cur=pd(o.d);toast("Appuntamento salvato");if(EA.back)editPat(EA.back);else closeM();
+}
+function delApp(id,b){if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Conferma eliminazione";return}const a=apps.find(x=>x.id==id);if(a&&a.pv){const v=pvs.find(x=>x.id==a.pv),it=v&&v.items.find(i=>i.id==a.it);if(it)it.app=0}apps=apps.filter(a=>a.id!=id);closeM()}
+function closeM(){$("#m").innerHTML="";PV=null;render()}
+
+/* ---------- Promemoria WhatsApp ---------- */
+function waOpen(k){S.notif=false;S.wad=k||iso(nextOpen(add(T,1)));waRender()}
+function waStep(n){let d=add(pd(S.wad),n);for(let i=0;i<7&&!isOpen(d);i++)d=add(d,n);S.wad=iso(d);waRender()}
+function waRender(){const d=pd(S.wad),L=remList(S.wad),sent=L.filter(a=>a.wa).length;
+ $("#m").innerHTML=`<div class="ov" onclick="if(event.target==this)closeM()"><div class="${cardCls()}"><h3>Promemoria WhatsApp</h3>
+ <div class="bar" style="margin:10px 0 0"><button class="ic" onclick="waStep(-1)" aria-label="Giorno precedente">‹</button><b style="flex:1;text-align:center;text-transform:capitalize">${dayLong(d)}</b><button class="ic" onclick="waStep(1)" aria-label="Giorno successivo">›</button></div>
+ <p class="sm" style="margin:4px 0 6px">Tocca <b>Invia</b>: WhatsApp si apre con il messaggio già scritto e tu premi Invia.</p>
+ ${L.length?L.map(a=>`<div class="row"><b class="nw">${hm(a.t)}</b><div class="nm">${esc(P(a.p).n)}<br><small>${esc(a.ty)} · ${esc(D(a.doc).n)}</small></div>${P(a.p).tel?`<a class="wa ${a.wa?"sent":""}" href="${esc(waUrl(a.p,fill(ST.wa,a.p,a)))}" target="_blank" rel="noopener" onclick="markWa(${a.id})">${a.wa?"Inviato ✓":"Invia"}</a>`:`<small class="ko">Manca il telefono</small>`}</div>`).join(""):`<div class="empty">Nessun appuntamento in questo giorno.</div>`}
+ ${L.length?`<p class="sm">${sent} di ${L.length} inviati</p>`:""}${AS?`<p class="sm" style="margin-top:0">Il testo del messaggio lo imposta l’amministratore dello studio.</p>`:""}
+ <div class="acts"><button class="btn g" onclick="closeM()">Chiudi</button>${AS?"":`<button class="btn g" onclick="S.tab='studio';closeM();setTimeout(()=>{const e=$('#wamsg');if(e)e.scrollIntoView({behavior:'smooth',block:'center'})},50)">Modifica il messaggio</button>`}</div></div></div>`}
+function markWa(id){const a=apps.find(x=>x.id==id);if(a)a.wa=true;setTimeout(waRender,250)}
+
+/* ---------- Pazienti ---------- */
+function patients(){const n=new Set([...richiami().map(x=>x.p.id),...halfDone().map(v=>v.p),...pvs.filter(v=>v.st=="proposto"&&vp(P(v.p))).map(v=>v.p),...dormienti().map(p=>p.id)]).size;
+ return `<div class="bar"><h2>Pazienti</h2><div class="seg"><button class="${S.pseg=="all"?"on":""}" onclick="S.pseg='all';render()">Tutti</button><button class="${S.pseg=="rc"?"on":""}" onclick="S.pseg='rc';render()">Da ricontattare${n?` (${n})`:""}</button></div><button class="btn g" onclick="impOpen()">Importa da Excel</button><button class="btn" onclick="editPat(0)">+ Nuovo paziente</button></div>
+ ${S.pseg=="rc"?recontact():`<div class="pan"><input placeholder="Cerca per nome, telefono o codice fiscale" value="${esc(S.q)}" oninput="S.q=this.value;$('#pl').innerHTML=plist()" aria-label="Cerca paziente"><div id="pl" class="pl">${plist()}</div></div>`}`}
+function plist(){const q=S.q.toLowerCase(),L=pats.filter(p=>vp(p)&&(p.n+p.tel+p.cf).toLowerCase().includes(q)).sort((a,b)=>a.n.localeCompare(b.n));
+ return L.length?L.map(p=>{const v=apps.filter(a=>a.p==p.id).length,b=bal(p.id);return `<div class="row" onclick="editPat(${p.id})"><div class="av">${esc(p.n.split(" ").map(x=>x[0]).join("").slice(0,2))}</div><div class="nm">${esc(p.n)}<br><small>${esc(p.tel)}${AS&&S.me.r=="sec"?" · "+esc(D(p.doc).n):""}${p.cf?"":` · <span class="ko">manca il codice fiscale</span>`}</small></div><small style="text-align:right">${v} visit${v==1?"a":"e"}${b>0&&eco(p.doc)?`<br><b style="color:#d23b40">Da saldare ${eur(b)}</b>`:""}</small></div>`}).join(""):`<div class="empty">Nessun paziente trovato. Prova con un altro nome o aggiungi il paziente.</div>`}
+function recontact(){const R=richiami(),M=halfDone(),Sp=pvs.filter(v=>v.st=="proposto"&&vp(P(v.p))),Dm=dormienti(),nd=iso(nextOpen(add(T,1)));
+ const waB=(p,tx)=>P(p).tel?`<a class="wa" href="${esc(waUrl(p,tx||fill(ST.waR,p)))}" target="_blank" rel="noopener">WhatsApp</a>`:"";
+ const sec=(t,h,rows,empty)=>`<section class="pan sec"><h3>${t}</h3><p>${h}</p>${rows.length?rows.join(""):`<div class="empty" style="padding:8px 0">${empty}</div>`}</section>`;
+ return `<div class="grid2 rcg">
+ ${sec("Richiami",`Pazienti con controllo periodico scaduto o in scadenza entro 30 giorni, senza appuntamenti fissati.`,R.map(x=>`<div class="row"><div class="nm" style="cursor:pointer" onclick="editPat(${x.p.id})">${esc(x.p.n)}<br><small>Ogni ${x.p.rich} mesi · ${x.due<TD?`<span class="ko">scaduto il ${ds(x.due)}</span>`:`entro il ${ds(x.due)}`}</small></div>${waB(x.p.id)}<button class="btn g sm2" onclick="editApp(0,'${nd}',540,{p:${x.p.id},doc:${x.p.doc},ty:'Igiene',dur:${ivDur(x.p.doc,"Igiene")},pr:${ivP(x.p.doc,"Igiene")}})">Fissa</button></div>`),"Nessun richiamo in scadenza.")}
+ ${sec("Cure lasciate a metà","Preventivi accettati con sedute ancora da fissare in agenda.",M.map(v=>{const n=v.items.filter(i=>!i.app).length;return `<div class="row" onclick="editPat(${v.p})" style="cursor:pointer"><div class="nm">${esc(P(v.p).n)}<br><small>Preventivo del ${ds(v.d)} · ${n} sedut${n==1?"a":"e"} da fissare</small></div><span class="sm">›</span></div>`}),"Tutte le cure accettate sono in agenda.")}
+ ${sec("Preventivi senza risposta","Proposti al paziente e non ancora accettati o rifiutati.",Sp.map(v=>`<div class="row" onclick="${eco(v.doc)?`pvOpen(${v.id})`:`editPat(${v.p})`}" style="cursor:pointer"><div class="nm">${esc(P(v.p).n)}<br><small>Proposto il ${ds(v.d)}${eco(v.doc)?" · "+eur(pvTot(v)):""}</small></div>${waB(v.p,`Gentile ${P(v.p).n.split(" ")[0]}, la contattiamo per il preventivo del ${ds(v.d)}. Ha domande o possiamo fissare la prima seduta? ${ST.n}`)}</div>`),"Nessun preventivo in attesa.")}
+ ${sec("Nessun controllo da oltre un anno","Pazienti senza richiamo impostato, non più visti da 12 mesi.",Dm.map(p=>`<div class="row"><div class="nm" style="cursor:pointer" onclick="editPat(${p.id})">${esc(p.n)}<br><small>Ultima visita ${ds(lastVisit(p.id))}</small></div>${waB(p.id)}</div>`),"Nessuno.")}
+ </div><p class="sm" style="margin-top:12px">I richiami di cura fanno parte del rapporto con il paziente; per messaggi promozionali serve un consenso a parte.</p>`}
+const RICH=[[0,"Nessun richiamo"],[3,"Ogni 3 mesi"],[4,"Ogni 4 mesi"],[6,"Ogni 6 mesi"],[12,"Ogni 12 mesi"]];
+function editPat(id){S.notif=false;
+ const p=id?P(id):{n:"",tel:"",email:"",cf:"",addr:"",note:"",doc:isDoc()?S.me.id:docs[0].id,rich:6,opp:false},H=id?apps.filter(a=>a.p==id).sort((a,b)=>b.d.localeCompare(a.d)):[],V=id?pvs.filter(v=>v.p==id).sort((a,b)=>b.d.localeCompare(a.d)):[];
+ const todo=V.filter(v=>v.st=="accettato").flatMap(v=>v.items.filter(i=>!i.app).map(i=>[v,i]));
+ $("#m").innerHTML=`<div class="ov" onclick="if(event.target==this)closeM()"><div class="${cardCls()}"><h3>${id?esc(p.n):"Nuovo paziente"}</h3>
+ <label>Nome e cognome</label><input id="pn" value="${esc(p.n)}">
+ <div class="two"><div><label>Codice fiscale</label><input id="pcf" value="${esc(p.cf)}" maxlength="16" style="text-transform:uppercase" placeholder="serve per fatture e Sistema TS"></div><div><label>Dottore di riferimento</label><select id="pdoc" ${isDoc()?"disabled":""}>${opt(docs.map(x=>[x.id,x.n]),p.doc)}</select></div></div>
+ <div class="two"><div><label>Telefono</label><input id="pt" type="tel" value="${esc(p.tel)}"></div><div><label>Email</label><input id="pe" type="email" value="${esc(p.email)}"></div></div>
+ <label>Indirizzo (per la fattura)</label><input id="pa" value="${esc(p.addr)}">
+ <div class="two"><div><label>Richiamo periodico</label><select id="pr">${opt(RICH,p.rich)}</select></div><div><label>Sistema TS</label><label class="ckl" style="margin-top:6px!important"><input type="checkbox" id="po" ${p.opp?"checked":""}> Si oppone all’invio dei dati</label></div></div>
+ <label>Note</label><textarea id="pq" rows="2">${esc(p.note)}</textarea>
+ ${id&&eco(p.doc)?`<div class="sec"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="font-size:17px">Preventivi</h3><button class="btn g sm2" onclick="pvNew(${id})">+ Nuovo preventivo</button></div>${V.length?V.map(v=>`<div class="row" style="cursor:pointer" onclick="pvOpen(${v.id})"><div class="nm">${ds(v.d)} · ${v.items.length} voc${v.items.length==1?"e":"i"}<br><small>${esc(D(v.doc).n)}${v.items.some(i=>i.t)?" · denti "+[...new Set(v.items.filter(i=>i.t).map(i=>i.t))].join(", "):""}</small></div><span class="pill p-${v.st}">${stL[v.st]}</span><b class="nw">${eur(pvTot(v))}</b></div>`).join(""):`<div class="empty" style="padding:8px 0">Nessun preventivo.</div>`}</div>`:""}
+ ${todo.length?`<div class="sec"><h3 style="font-size:17px">Sedute da fissare</h3>${todo.map(([v,i])=>`<div class="row"><div class="nm">${esc(i.ty)}${i.t?" · dente "+i.t:""}<br><small>${dl(i.dur)}${eco(p.doc)?" · "+eur(i.pr):""}</small></div><button class="btn sm2" onclick="planIt(${v.id},${i.id})">Fissa in agenda</button></div>`).join("")}</div>`:""}
+ ${id&&eco(p.doc)?ecoBox(p):""}
+ ${id?`<label>Storico visite</label>${H.length?H.map(a=>`<div class="row"><i class="dot" style="background:${D(a.doc).c}"></i><div class="nm">${esc(a.ty)}${a.tooth?" · dente "+a.tooth:""}<br><small>${ds(a.d)} alle ${hm(a.t)} · ${esc(D(a.doc).n)}${a.d>TD?" · in programma":""}</small></div>${eco(a.doc)?`<b>${eur(a.pr||0)}</b>`:""}</div>`).join(""):`<div class="empty">Nessuna visita registrata.</div>`}`:""}<div id="er"></div>
+ <div class="acts"><button class="btn" onclick="savePat(${id})">Salva</button><button class="btn g" onclick="closeM()">Chiudi</button></div></div></div>`;
+}
+function ecoBox(p){const d=due(p.id),v=paid(p.id),b=r2(d-v),L=pay.filter(x=>x.p==p.id).sort((x,y)=>y.d.localeCompare(x.d)),R=pvs.filter(x=>x.p==p.id&&x.st=="accettato"&&(+x.rate.n||1)>1);
+ return `<label>Situazione pagamenti</label><div class="stats"><div><small>Dovuto</small><b>${eur(d)}</b></div><div><small>Versato</small><b>${eur(v)}</b></div><div><small>${b<0?"Credito":"Residuo"}</small><b style="color:${b>0?"#d23b40":"inherit"}">${eur(Math.abs(b))}</b></div></div>
+ ${R.map(x=>{const sc=rateSched(x),o=pvOver(x),nx=sc.find(r=>r.d>TD);return `<div class="${o?"warn":"hint"}" style="${o?"":"margin:6px 0"}">Piano rate del preventivo del ${ds(x.d)}: ${x.rate.acc?"acconto "+eur(x.rate.acc)+" + ":""}${x.rate.n} rate da ${eur(sc[0].amt)}. ${o?`<b>Rata scaduta: ${eur(o)}</b>`:nx?`Prossima rata ${eur(nx.amt)} il ${ds(nx.d)}.`:"Piano completato."}</div>`}).join("")}
+ ${L.map(x=>{const i=invs.find(y=>y.id==x.inv);return `<div class="row"><div class="nm">${eur(x.amt)}<br><small>${ds(x.d)} · ${esc(x.k)} · ${esc(x.m)}</small></div>${i?`<button class="lnk" onclick="invView(${i.id},${p.id})">Fattura ${i.num}/${i.y}</button>`:`<small>senza fattura</small>`}</div>`}).join("")}<button class="btn g" style="margin-top:10px" onclick="payForm(${p.id})">+ Registra pagamento</button>`}
+function savePat(id){const o={n:$("#pn").value.trim(),cf:$("#pcf").value.trim().toUpperCase().replace(/\s/g,""),tel:$("#pt").value.trim(),email:$("#pe").value.trim(),addr:$("#pa").value.trim(),note:$("#pq").value,doc:+$("#pdoc").value,rich:+$("#pr").value,opp:$("#po").checked};
+ if(!o.n){$("#er").innerHTML=`<div class="err">Inserisci nome e cognome.</div>`;return}
+ if(o.cf&&!/^[A-Z0-9]{16}$/.test(o.cf)){$("#er").innerHTML=`<div class="err">Il codice fiscale deve avere 16 caratteri, lettere e numeri.</div>`;return}
+ if(id)Object.assign(P(id),o);else pats.push({id:Math.max(0,...pats.map(p=>p.id))+1,...o});toast("Paziente salvato");closeM()}
+function planIt(vid,iid){const v=pvs.find(x=>x.id==vid),i=v.items.find(x=>x.id==iid);editApp(0,null,null,{p:v.p,doc:v.doc,ch:Math.min(v.doc-1,chairs.length-1),ty:i.ty,dur:i.dur,pr:i.pr,pv:v.id,it:i.id,tooth:i.t,d:iso(nextOpen(add(T,1))),t:540,back:v.p})}
+
+/* ---------- Preventivi e odontogramma ---------- */
+let PV=null,SEL=new Set();
+function preventivi(){const F=[["all","Tutti"],["bozza","Bozze"],["proposto","Proposti"],["accettato","Accettati"],["rifiutato","Rifiutati"]],V0=pvs.filter(v=>vp(P(v.p))&&eco(v.doc)),L=V0.filter(v=>S.pvf=="all"||v.st==S.pvf).sort((a,b)=>b.d.localeCompare(a.d));
+ const pr=V0.filter(v=>v.st=="proposto"),ac=V0.filter(v=>v.st=="accettato"),dec=V0.filter(v=>v.st=="accettato"||v.st=="rifiutato");
+ const k=(l,v)=>`<div class="kp"><small>${l}</small><b>${v}</b></div>`;
+ return `<div class="bar"><h2>Preventivi</h2><div class="seg" style="overflow-x:auto">${F.map(x=>`<button class="${S.pvf==x[0]?"on":""}" onclick="S.pvf='${x[0]}';render()">${x[1]}</button>`).join("")}</div><button class="btn" onclick="pvNew(0)">+ Nuovo preventivo</button></div>
+ <div class="kps">${k("In attesa di risposta",pr.length+" · "+eur(pr.reduce((s,v)=>s+pvTot(v),0)))}${k("Accettati",eur(ac.reduce((s,v)=>s+pvTot(v),0)))}${k("Tasso di accettazione",dec.length?Math.round(ac.length/dec.length*100)+"%":"—")}</div>
+ <div class="pan">${L.length?L.map(v=>`<div class="row" style="cursor:pointer" onclick="pvOpen(${v.id})"><i class="dot" style="background:${D(v.doc).c}"></i><div class="nm">${esc(P(v.p).n)}<br><small>${ds(v.d)} · ${v.items.length} voc${v.items.length==1?"e":"i"}${v.items.some(i=>i.t)?" · denti "+[...new Set(v.items.filter(i=>i.t).map(i=>i.t))].join(", "):""}</small></div><span class="pill p-${v.st}">${stL[v.st]}</span><b class="nw">${eur(pvTot(v))}</b></div>`).join(""):`<div class="empty">Nessun preventivo in questo elenco.</div>`}</div>${AS&&S.me.r=="sec"&&docs.some(d=>!eco(d.id))?`<p class="sm" style="margin-top:12px">I preventivi dei dottori che non condividono tariffe e incassi con la segreteria non compaiono qui.</p>`:""}`}
+function pvNew(pid){const p=pid||(pats.find(x=>vp(x)&&eco(x.doc))||{}).id;if(!p)return toast("Nessun paziente disponibile");PV={id:0,p,doc:P(p).doc,d:TD,st:"bozza",acc:"",sc:0,rate:{acc:0,n:1,first:""},items:[]};SEL=new Set();pvRender()}
+function pvOpen(id){S.notif=false;const v0=pvs.find(x=>x.id==id);if(!eco(v0.doc))return toast("Il preventivo è visibile solo al dottore");PV=JSON.parse(JSON.stringify(v0));SEL=new Set();pvRender()}
+function tog(t){SEL.has(t)?SEL.delete(t):SEL.add(t);pvRender()}
+function odo(v,lock){const W=[0,20,20,22,24,24,28,28,28],G=3,H=30,k=.42;let s="";
+ const row=(qL,qR,up)=>{let x=12;const out=[];for(let p=8;p>=1;p--){out.push([qL*10+p,x,p]);x+=W[p]+G}x+=10;for(let p=1;p<=8;p++){out.push([qR*10+p,x,p]);x+=W[p]+G}return out.map(([t,x,p])=>[t,x,p,up])};
+ [...row(1,2,true),...row(4,3,false)].forEach(([t,x,p,up])=>{const w=W[p],y=up?24+k*(p-1)**2:118-k*(p-1)**2,L=v.items.filter(i=>i.t==t),done=L.length&&L.every(i=>{const a=apps.find(z=>z.id==i.app);return a&&a.d<=TD}),cl=SEL.has(t)?"sel":done?"done":L.length?"has":"";
+  const ini=[...new Set(L.map(i=>i.ty[0]))].join("").slice(0,2);
+  s+=`<g class="th ${cl}" ${lock?"":`onclick="tog(${t})" onkeydown="if(event.key=='Enter'||event.key==' '){event.preventDefault();tog(${t})}" tabindex="0" role="button" aria-pressed="${SEL.has(t)}"`}><title>Dente ${t}${L.length?": "+L.map(i=>i.ty).join(", "):""}</title><rect x="${x}" y="${y}" width="${w}" height="${H}" rx="${w*.42}"/><text x="${x+w/2}" y="${up?y-6:y+H+13}">${t}</text>${ini?`<text class="in" x="${x+w/2}" y="${y+H/2+4}">${ini}</text>`:""}</g>`});
+ return `<div class="odo ${lock?"lk":""}"><svg viewBox="0 0 466 176" role="group" aria-label="Odontogramma"><line x1="235" y1="8" x2="235" y2="168" stroke="var(--ln)" stroke-dasharray="3 4"/><line x1="12" y1="88" x2="454" y2="88" stroke="var(--ln)"/><text class="lg" x="14" y="84" style="text-anchor:start">Destra paziente</text><text class="lg" x="452" y="84" style="text-anchor:end">Sinistra paziente</text>${s}</svg></div>`}
+function pvRender(){const v=PV,lock=v.st=="accettato"||v.st=="rifiutato",tot=pvTot(v),sch=rateSched(v),ivs=D(v.doc).iv;
+ const stat=i=>{const a=apps.find(z=>z.id==i.app);return a?`<small>${a.d<=TD?"Svolta il":"In agenda il"} ${ds(a.d)}</small>`:v.st=="accettato"&&v.id?`<button class="lnk" onclick="planIt(${v.id},${i.id})">Fissa in agenda</button>`:""};
+ $("#m").innerHTML=`<div class="ov" onclick="if(event.target==this)closeM()"><div class="${cardCls(1)}">
+ <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h3>${v.id?"Preventivo del "+ds(v.d):"Nuovo preventivo"}</h3><span class="pill p-${v.st}">${stL[v.st]}</span></div>
+ <div class="two"><div><label>Paziente</label><select ${v.id?"disabled":""} onchange="PV.p=+this.value;PV.doc=P(PV.p).doc;pvRender()">${opt(pats.filter(p=>vp(p)&&eco(p.doc)).sort((a,b)=>a.n.localeCompare(b.n)).map(p=>[p.id,p.n]),v.p)}</select></div><div><label>Dottore</label><select ${lock||AS?"disabled":""} onchange="PV.doc=+this.value;pvRender()">${opt(docs.map(d=>[d.id,d.n]),v.doc)}</select></div></div>
+ <label>Odontogramma${lock?"":" · tocca uno o più denti, poi scegli l’intervento"}</label>${odo(v,lock)}
+ ${lock?"":`<div class="add" style="margin-top:10px"><select id="vi" style="flex:1 1 170px;width:auto" aria-label="Intervento">${ivs.map(x=>`<option value="${esc(x.n)}">${esc(x.n)} · ${eur(x.pr)}</option>`).join("")}</select><button class="btn" onclick="pvAdd()">${SEL.size?`Aggiungi ${SEL.size==1?"al dente "+[...SEL][0]:"a "+SEL.size+" denti"}`:"Aggiungi senza dente"}</button>${SEL.size?`<button class="btn g" onclick="SEL.clear();pvRender()">Deseleziona</button>`:""}</div>`}
+ <div style="margin-top:12px">${v.items.length?v.items.map((i,k)=>`<div class="it"><b>${i.t||"—"}</b><div>${esc(i.ty)}<br>${stat(i)||`<small class="sm">${dl(i.dur)}</small>`}</div>${lock?`<b style="text-align:right">${eur(i.pr)}</b><span></span>`:`<input type="number" min="0" step="1" value="${i.pr}" onchange="PV.items[${k}].pr=Math.max(0,+this.value||0);pvRender()" aria-label="Prezzo"><button class="ic" style="width:32px;height:32px;font-size:14px" onclick="PV.items.splice(${k},1);pvRender()" aria-label="Rimuovi voce">✕</button>`}</div>`).join(""):`<div class="empty">Nessuna voce: tocca un dente e aggiungi un intervento.</div>`}</div>
+ <div class="two"><div><label>Sconto (%)</label><input type="number" min="0" max="100" value="${v.sc}" ${lock?"disabled":""} onchange="PV.sc=Math.min(100,Math.max(0,+this.value||0));pvRender()"></div><div><label>Acconto (€)</label><input type="number" min="0" value="${v.rate.acc}" ${lock?"disabled":""} onchange="PV.rate.acc=Math.max(0,+this.value||0);pvRender()"></div></div>
+ <div class="two"><div><label>Pagamento del resto</label><select ${lock?"disabled":""} onchange="PV.rate.n=+this.value;pvRender()">${opt([[1,"A fine cure o per seduta"],...[2,3,4,5,6,8,10,12,18,24].map(n=>[n,n+" rate mensili"])],v.rate.n)}</select></div><div><label>Prima rata</label><input type="date" value="${v.rate.first||(sch[0]||{}).d||""}" ${lock||v.rate.n<=1?"disabled":""} onchange="PV.rate.first=this.value;pvRender()"></div></div>
+ <div class="tot"><span>Totale${v.sc?` <small class="sm" style="font:500 13px Figtree">sconto ${v.sc}%</small>`:""}</span><span>${eur(tot)}</span></div>
+ <p class="sm" style="margin:2px 0 0">${sch.length?`${v.rate.acc?"Acconto "+eur(v.rate.acc)+" + ":""}${sch.length} rate mensili da ${eur(sch[0].amt)} dal ${ds(sch[0].d)}`:v.rate.acc?`Acconto ${eur(v.rate.acc)}, il resto (${eur(Math.max(0,tot-v.rate.acc))}) a fine cure`:"Pagamento a fine cure o seduta per seduta"}</p>
+ <div id="er"></div>
+ <div class="acts">${v.st=="bozza"?`<button class="btn" onclick="pvSave('proposto')">Segna come proposto</button><button class="btn g" onclick="pvSave()">Salva bozza</button>`:v.st=="proposto"?`<button class="btn" onclick="pvSave('accettato')">Accettato</button><button class="btn d" onclick="pvSave('rifiutato')">Rifiutato</button><button class="btn g" onclick="pvSave()">Salva modifiche</button>`:v.st=="rifiutato"?`<button class="btn g" onclick="pvSave('bozza')">Riapri come bozza</button>`:""}${v.id?`<button class="btn g" onclick="toast('Nella versione reale si scarica il PDF da stampare o inviare al paziente')">PDF</button>`:""}<button class="btn g" onclick="closeM()">Chiudi</button></div></div></div>`}
+function pvAdd(){const ty=$("#vi").value,iv=D(PV.doc).iv.find(x=>x.n==ty)||{dur:60,pr:0};(SEL.size?[...SEL].sort((a,b)=>a-b):[null]).forEach(t=>PV.items.push({id:nid++,t,ty,pr:iv.pr,dur:iv.dur,app:0}));SEL.clear();pvRender()}
+function pvSave(st){const v=PV;if(!v.items.length){$("#er").innerHTML=`<div class="err">Aggiungi almeno una voce al preventivo.</div>`;return}
+ if(st)v.st=st;if(st=="accettato"){v.acc=TD;if(v.rate.n>1&&!v.rate.first)v.rate.first=iso(addM(T,1))}if(st=="bozza")v.acc="";
+ if(v.id){const i=pvs.findIndex(x=>x.id==v.id);pvs[i]=v}else{v.id=nid++;pvs.push(v)}
+ PV=JSON.parse(JSON.stringify(v));
+ if(st=="accettato"){toast("Preventivo accettato: ora fissa le sedute in agenda");pvRender()}else{toast(st=="proposto"?"Preventivo segnato come proposto":st=="rifiutato"?"Preventivo segnato come rifiutato":"Preventivo salvato");pvRender()}}
+
+/* ---------- Pagamenti e fatture ---------- */
+function payForm(pid){const PL=pats.filter(p=>vp(p)&&eco(p.doc)).sort((a,b)=>a.n.localeCompare(b.n));if(!PL.length)return toast("Nessun paziente disponibile");const pp=pid||PL[0].id;
+ $("#m").innerHTML=`<div class="ov" onclick="if(event.target==this)closeM()"><div class="${cardCls()}"><h3>Registra pagamento</h3><label>Paziente</label><select id="yp" onchange="$('#yo').value=P(+this.value).doc;payDesc();payHint()">${opt(PL.map(p=>[p.id,p.n]),pp)}</select><div id="yh" class="hint"></div>
+ <div class="two"><div><label>Data</label><input type="date" id="yd" value="${TD}"></div><div><label>Importo (€)</label><input type="number" id="ya" min="0" step="0.01" inputmode="decimal" oninput="payHint()"></div></div>
+ <div class="two"><div><label>Causale</label><select id="yk" onchange="payDesc()"><option>Acconto</option><option>Rata</option><option>Saldo</option></select></div><div><label>Metodo</label><select id="ym" onchange="payHint()"><option>Carta</option><option>Bonifico</option><option>Contanti</option><option>Assegno</option></select></div></div>
+ <label>Fattura intestata a</label><select id="yo" ${AS?"disabled":""}>${opt(ecoDocs().map(d=>[d.id,d.own?(d.fn||d.n)+" · P.IVA propria":ST.n+" (per "+d.n+")"]),P(pp).doc)}</select>
+ <label class="ckl"><input type="checkbox" id="yi" checked onchange="$('#ydw').hidden=!this.checked"> Emetti la fattura</label><div id="ydw"><label>Descrizione in fattura</label><input id="ydsc"></div>
+ <div id="yh2"></div><div id="er"></div><div class="acts"><button class="btn" onclick="savePay(${pid||0})">Salva pagamento</button><button class="btn g" onclick="${pid?`editPat(${pid})`:"closeM()"}">Annulla</button></div></div></div>`;payDesc();payHint()}
+function payDesc(){$("#ydsc").value=defDesc($("#yk").value,+$("#yp").value)}
+function payHint(){const p=+$("#yp").value,b=bal(p),a=+$("#ya").value||0,R=pvs.filter(v=>v.p==p&&pvOver(v)>0);
+ $("#yh").textContent=(b>0?`Residuo da incassare: ${eur(b)}`:b<0?`Il paziente ha un credito di ${eur(-b)}`:"Nessun residuo")+(R.length?` · rata scaduta ${eur(pvOver(R[0]))}`:"");
+ const h=[];if(a>77.47)h.push(ST.bolloPaz?"Sopra 77,47 € la fattura include il bollo da 2 € a carico del paziente.":"Sopra 77,47 € serve il bollo da 2 €, a carico dello studio.");if($("#ym").value=="Contanti")h.push("Con i contanti il paziente in genere non può detrarre la spesa: meglio carta o bonifico.");
+ $("#yh2").innerHTML=h.map(x=>`<p class="hint">${x}</p>`).join("")}
+function savePay(back){const p=+$("#yp").value,a=r2(+$("#ya").value);if(!(a>0)){$("#er").innerHTML=`<div class="err">Inserisci un importo maggiore di zero.</div>`;return}
+ const inv=$("#yi").checked,o=addPay({p,d:$("#yd").value||TD,amt:a,k:$("#yk").value,m:$("#ym").value,doc:+$("#yo").value},inv,$("#ydsc").value.trim());
+ const i=invs.find(x=>x.id==o.inv);toast(i?`Pagamento registrato · Fattura n. ${i.num}/${i.y}`:"Pagamento registrato");if(back)editPat(back);else closeM()}
+function invView(id,back){const i=invs.find(x=>x.id==id),e=EM(i.em),p=P(i.p);
+ $("#m").innerHTML=`<div class="ov" onclick="if(event.target==this)closeM()"><div class="${cardCls(1)}"><h3>Fattura n. ${i.num}/${i.y}</h3>
+ <div class="inv"><div class="hd"><div>${e.logo?`<img class="invlogo" src="${esc(e.logo)}" alt="Logo">`:""}<div class="t">${esc(e.n)}</div>${esc(e.addr)}<br>P.IVA ${esc(e.piva)} · C.F. ${esc(e.cf)}</div><div style="text-align:right"><div class="t">Fattura n. ${i.num}/${i.y}</div>del ${ds(i.d)}</div></div>
+ <div style="margin-top:16px"><small>Paziente</small><b>${esc(p.n)}</b><br>${p.addr?esc(p.addr):`<span class="ko">Indirizzo mancante</span>`}<br>C.F. ${p.cf?esc(p.cf):`<span class="ko">mancante</span>`}</div>
+ <table>${i.lines.map(l=>`<tr><td>${esc(l.desc)}</td><td>${eur(l.amt)}</td></tr>`).join("")}${i.bollo?`<tr><td>Imposta di bollo${i.bp?"":" (a carico dello studio)"}</td><td>${i.bp?eur(2):"—"}</td></tr>`:""}<tr><td><b>Totale</b></td><td><b>${eur(i.tot)}</b></td></tr></table>
+ <small>${dicit(e.regime)}${i.bollo?"<br>Imposta di bollo da 2 € assolta in modo virtuale.":""}<br>Pagamento: ${esc(i.m)}${i.opp?"<br>Il paziente si è opposto all’invio dei dati al Sistema TS.":""}</small></div>
+ <p class="sm">Sistema TS: ${i.opp?"esclusa per opposizione del paziente":i.ts?"dati inviati":"dati da inviare"}</p>
+ <div class="acts"><button class="btn" onclick="toast('Nella versione reale si scarica il PDF da stampare o inviare al paziente')">Scarica PDF</button><button class="btn g" onclick="${back?`editPat(${back})`:"closeM()"}">Chiudi</button></div></div></div>`}
+function fatture(){const Y=S.fy,ems=emList(),L=invs.filter(i=>eco(i.doc)&&i.y==Y&&(S.fe=="all"||i.em==S.fe)).sort((a,b)=>b.d.localeCompare(a.d)||b.num-a.num),k=(l,v)=>`<div class="kp"><small>${l}</small><b>${v}</b></div>`;
+ const tsn=L.filter(i=>!i.ts&&!i.opp).length;
+ return `<div class="bar"><h2>Fatture ${Y}</h2><button class="ic" onclick="S.fy--;render()" aria-label="Anno precedente">‹</button><button class="ic" ${Y>=T.getFullYear()?"disabled style='opacity:.35'":""} onclick="S.fy++;render()" aria-label="Anno successivo">›</button>${ems.length>1?`<select onchange="S.fe=this.value;render()" aria-label="Intestatario"><option value="all">Tutti gli intestatari</option>${opt(ems.map(m=>[m,EM(m).short]),S.fe)}</select>`:""}<button class="btn g" onclick="tsOpen()">Sistema TS${tsn?`<span class="bdg">${tsn}</span>`:""}</button><button class="btn g" onclick="comOpen()">Per il commercialista</button></div>
+ <div class="kps">${k("Fatture emesse",L.length)}${k("Totale fatturato",eur(L.reduce((s,i)=>s+i.tot,0)))}${k("Da inviare al Sistema TS",tsn)}</div>
+ <div class="pan">${L.length?L.map(i=>`<div class="row" style="cursor:pointer" onclick="invView(${i.id})"><b class="nw" style="min-width:62px">${i.num}/${i.y}</b><div class="nm">${esc(P(i.p).n)}<br><small>${ds(i.d)} · ${esc(EM(i.em).short)} · ${i.opp?"esclusa dal Sistema TS":i.ts?`<span class="ok">inviata al Sistema TS</span>`:"da inviare al Sistema TS"}</small></div><b class="nw">${eur(i.tot)}</b></div>`).join(""):`<div class="empty">Nessuna fattura in questo anno.</div>`}</div>
+ <p class="sm" style="margin-top:12px">Le fatture nascono quando registri un pagamento. Ogni intestatario (lo studio o il dottore con partita IVA propria) ha la sua numerazione.</p>${AS&&S.me.r=="sec"&&docs.some(d=>!eco(d.id))?`<p class="sm">Le fatture dei dottori che non condividono tariffe e incassi con la segreteria non compaiono qui.</p>`:""}`}
+const monthOpts=()=>Array.from({length:12},(_,i)=>{const d=new Date(T.getFullYear(),T.getMonth()-i,1);return[iso(d).slice(0,7),fd(d,{month:"long",year:"numeric"})]});
+function tsOpen(){if(!emList().length)return toast("Nessuna fattura visibile");S.tsm=S.tsm||iso(T).slice(0,7);S.tse=S.tse&&emList().includes(S.tse)?S.tse:emList()[0];tsRender()}
+function tsRender(){const L=invs.filter(i=>i.em==S.tse&&i.d.startsWith(S.tsm)).sort((a,b)=>a.num-b.num),ok=L.filter(i=>!i.opp&&P(i.p).cf),ex=L.filter(i=>i.opp),miss=L.filter(i=>!i.opp&&!P(i.p).cf),todo=ok.filter(i=>!i.ts),k=(l,v)=>`<div class="kp"><small>${l}</small><b>${v}</b></div>`;
+ $("#m").innerHTML=`<div class="ov" onclick="if(event.target==this)closeM()"><div class="${cardCls(1)}"><h3>Dati per il Sistema TS</h3>
+ <p class="sm" style="margin:6px 0 0">Il gestionale prepara il file con le spese sanitarie del mese. Lo carichi sul portale del Sistema TS con le credenziali del dottore, oppure lo mandi al commercialista.</p>
+ <div class="two"><div><label>Intestatario</label><select onchange="S.tse=this.value;tsRender()">${opt(emList().map(m=>[m,EM(m).n+" · P.IVA "+EM(m).piva]),S.tse)}</select></div><div><label>Mese</label><select onchange="S.tsm=this.value;tsRender()">${opt(monthOpts(),S.tsm)}</select></div></div>
+ <div class="kps">${k("Spese da inviare",todo.length+" · "+eur(todo.reduce((s,i)=>s+i.lines[0].amt,0)))}${k("Escluse per opposizione",ex.length)}${k("Senza codice fiscale",`<span class="${miss.length?"ko":""}">${miss.length}</span>`)}</div>
+ ${miss.length?`<div class="warn">Manca il codice fiscale di ${miss.map(i=>`<button class="lnk" onclick="editPat(${i.p})">${esc(P(i.p).n)}</button>`).join(", ")}: aggiungilo nella scheda paziente, altrimenti la spesa non può essere inviata.</div>`:""}
+ ${L.length?`<div class="tbl"><table><thead><tr><th>Data</th><th>Fattura</th><th>Codice fiscale</th><th class="r">Importo</th><th>Tipo</th><th>Stato</th></tr></thead><tbody>${L.map(i=>`<tr><td>${ds(i.d)}</td><td>${i.num}/${i.y}</td><td>${P(i.p).cf?esc(P(i.p).cf):`<span class="ko">mancante</span>`}</td><td class="r">${eur(i.lines[0].amt)}</td><td>${ST.tsTipo}</td><td>${i.opp?"Esclusa":i.ts?`<span class="ok">Inviata</span>`:"Da inviare"}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">Nessuna fattura in questo mese per questo intestatario.</div>`}
+ <p class="sm">Tipo spesa ${ST.tsTipo}: da confermare con il commercialista (si cambia in Studio).</p>
+ <div class="acts">${todo.length?`<button class="btn" onclick="toast('Nella versione reale si scarica il file da caricare sul portale del Sistema TS (${todo.length} spese)')">Scarica il file</button><button class="btn g" onclick="tsMark()">Segna come inviate</button>`:""}<button class="btn g" onclick="closeM()">Chiudi</button></div></div></div>`}
+function tsMark(){invs.filter(i=>i.em==S.tse&&i.d.startsWith(S.tsm)&&!i.opp&&P(i.p).cf).forEach(i=>i.ts="inviata");toast("Spese segnate come inviate");tsRender()}
+function comOpen(){S.cm=S.cm||iso(T).slice(0,7);S.ce=S.ce||"all";comRender()}
+function comRender(){const per=S.cm,L=invs.filter(i=>eco(i.doc)&&i.d.startsWith(per)&&(S.ce=="all"||i.em==S.ce)).sort((a,b)=>a.d.localeCompare(b.d)||a.num-b.num),by={};L.forEach(i=>by[i.m]=(by[i.m]||0)+i.tot);
+ const yrs=[...new Set([T.getFullYear(),T.getFullYear()-1])].map(y=>[String(y),"Tutto il "+y]);
+ $("#m").innerHTML=`<div class="ov" onclick="if(event.target==this)closeM()"><div class="${cardCls(1)}"><h3>Export per il commercialista</h3>
+ <div class="two"><div><label>Periodo</label><select onchange="S.cm=this.value;comRender()">${opt([...monthOpts(),...yrs],per)}</select></div><div><label>Intestatario</label><select onchange="S.ce=this.value;comRender()"><option value="all">Tutti</option>${opt(emList().map(m=>[m,EM(m).short]),S.ce)}</select></div></div>
+ <div class="kps"><div class="kp"><small>Fatture</small><b>${L.length}</b></div><div class="kp"><small>Totale</small><b>${eur(L.reduce((s,i)=>s+i.tot,0))}</b></div><div class="kp"><small>Bolli</small><b>${L.filter(i=>i.bollo).length}</b></div></div>
+ <p class="sm" style="margin:0">${Object.entries(by).map(([m,v])=>`${m} ${eur(v)}`).join(" · ")||"—"}</p>
+ ${L.length?`<div class="tbl"><table><thead><tr><th>N.</th><th>Data</th><th>Paziente</th><th>Codice fiscale</th><th class="r">Totale</th><th>Metodo</th><th>Intestatario</th></tr></thead><tbody>${L.map(i=>`<tr><td>${i.num}/${i.y}</td><td>${ds(i.d)}</td><td>${esc(P(i.p).n)}</td><td>${esc(P(i.p).cf)||"—"}</td><td class="r">${eur(i.tot)}</td><td>${esc(i.m)}</td><td>${esc(EM(i.em).short)}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">Nessuna fattura nel periodo.</div>`}
+ <div class="acts"><button class="btn" onclick="toast('Nella versione reale si scarica il file Excel e lo zip dei PDF')">Scarica Excel</button><button class="btn g" onclick="closeM()">Chiudi</button></div></div></div>`}
+
+/* ---------- Incassi ---------- */
+function range(){const t=new Date(),y=t.getFullYear(),m=t.getMonth(),p=S.per;if(p=="day")return[iso(t),iso(t)];if(p=="week"){const a=mon(t);return[iso(a),iso(add(a,6))]}if(p=="month")return[iso(new Date(y,m,1)),iso(new Date(y,m+1,0))];if(p=="year")return[y+"-01-01",y+"-12-31"];return[S.from||iso(t),S.to||iso(t)]}
+function incassi(){const[a,b]=range(),L=pay.filter(x=>eco(x.doc)&&x.d>=a&&x.d<=b).sort((x,y)=>y.d.localeCompare(x.d)),tot=L.reduce((s,x)=>s+x.amt,0);
+ const op=pats.filter(p=>vp(p)&&eco(p.doc)&&bal(p.id)>0).sort((x,y)=>bal(y.id)-bal(x.id)),dt=op.reduce((s,p)=>s+bal(p.id),0),pers=[["day","Oggi"],["week","Settimana"],["month","Mese"],["year","Anno"],["custom","Intervallo"]];
+ return `<div class="bar"><h2>Incassi</h2><div class="seg">${pers.map(x=>`<button class="${S.per==x[0]?"on":""}" onclick="S.per='${x[0]}';render()">${x[1]}</button>`).join("")}</div><button class="btn" onclick="payForm(0)">+ Pagamento</button></div>${S.per=="custom"?`<div class="bar"><input type="date" style="width:auto" value="${a}" onchange="S.from=this.value;render()" aria-label="Dal"><span>–</span><input type="date" style="width:auto" value="${b}" onchange="S.to=this.value;render()" aria-label="Al"></div>`:""}<div class="grid2"><div class="pan"><small>Incassato dal ${fd(pd(a),{day:"numeric",month:"short"})} al ${fd(pd(b),{day:"numeric",month:"short",year:"numeric"})}</small><div class="big">${eur(tot)}</div>${ecoDocs().length>1?ecoDocs().map(d=>`<div class="row"><i class="dot" style="background:${d.c}"></i><div class="nm">${esc(d.n)}</div><b>${eur(L.filter(x=>x.doc==d.id).reduce((s,x)=>s+x.amt,0))}</b></div>`).join(""):""}</div><div class="pan"><small>Ancora da incassare (sedute già svolte)</small><div class="big">${eur(dt)}</div>${op.slice(0,5).map(p=>`<div class="row" onclick="editPat(${p.id})" style="cursor:pointer"><div class="nm">${esc(p.n)}</div><b>${eur(bal(p.id))}</b></div>`).join("")}</div></div><div class="pan" style="margin-top:14px"><h3>Pagamenti ricevuti</h3>${L.length?L.map(x=>`<div class="row" style="cursor:pointer" onclick="editPat(${x.p})">${ecoDocs().length>1?`<i class="dot" style="background:${D(x.doc).c}"></i>`:""}<div class="nm">${esc(P(x.p).n)}<br><small>${fd(pd(x.d),{day:"numeric",month:"short"})} · ${esc(x.k)} · ${esc(x.m)}</small></div><b>${eur(x.amt)}</b></div>`).join(""):`<div class="empty">Nessun pagamento in questo periodo. Cambia periodo o registra un pagamento.</div>`}</div>`}
+
+/* ---------- Import da Excel / CSV ---------- */
+const SAMPLE="Cognome;Nome;Cellulare;E-mail;Cod. Fiscale;Indirizzo;Ultima visita\nBruno;Valeria;3381234567;valeria.bruno@esempio.it;BRNVLR88P55F205Q;Via Torino 5, Milano;12/03/2025\nConti;Anna;333 1200451;anna.conti@esempio.it;CNTNNA85M41F205X;;02/11/2026\nDe Luca;Matteo;+39 347 5550192;;DLCMTT01A15F205R;Viale Monza 40, Milano;\nGreco;Ilaria;3405550187;ilaria.greco@esempio.it;GRCLRI93T60F205S;Via Padova 21, Milano;20/09/2026\nRomano;Pietro;;pietro.romano@esempio.it;;;\n";
+const FIELDS=[["","Non importare"],["full","Nome e cognome"],["first","Nome"],["last","Cognome"],["tel","Telefono"],["email","Email"],["cf","Codice fiscale"],["addr","Indirizzo"],["note","Note"]];
+let IMP=null;
+function impOpen(){IMP=null;$("#m").innerHTML=`<div class="ov" onclick="if(event.target==this)closeM()"><div class="${cardCls()}"><h3>Importa pazienti</h3>
+ <p class="sm" style="margin:6px 0 0">Esporta l’elenco pazienti dal vecchio gestionale in Excel o CSV. Ogni programma lo fa a modo suo: dopo il caricamento ti chiediamo cosa c’è in ogni colonna.</p>
+ <div class="drop">Scegli il file (.xlsx, .xls, .csv)<input type="file" accept=".csv,.txt,.xlsx,.xls,.ods" onchange="impFile(this.files[0])" aria-label="File da importare"></div>
+ <div id="er"></div><div class="acts"><button class="btn g" onclick="impStart(csv(SAMPLE),'esempio-vecchio-gestionale.csv')">Prova con un file di esempio</button><button class="btn g" onclick="closeM()">Annulla</button></div>
+ <p class="sm">Appuntamenti e storico dei vecchi programmi si portano con la migrazione assistita.</p></div></div>`}
+function loadX(){return new Promise((ok,ko)=>{if(window.XLSX)return ok();const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s.onload=ok;s.onerror=()=>ko(new Error("Non riesco a leggere il file Excel adesso: salvalo come CSV e riprova."));document.head.appendChild(s)})}
+async function impFile(f){if(!f)return;try{let rows;if(/\.(xlsx|xls|ods)$/i.test(f.name)){await loadX();const wb=XLSX.read(await f.arrayBuffer());rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:""})}else rows=csv(await f.text());if(rows.length<2)throw new Error("Il file sembra vuoto.");impStart(rows,f.name)}catch(e){$("#er").innerHTML=`<div class="err">${esc(e.message)}</div>`}}
+function csv(t){t=t.replace(/^﻿/,"");const f=t.split(/\r?\n/)[0],sep=[";",",","\t"].sort((a,b)=>f.split(b).length-f.split(a).length)[0],rows=[];let row=[],cur="",q=false;
+ for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){cur+='"';i++}else q=false}else cur+=c}else if(c=='"')q=true;else if(c==sep){row.push(cur);cur=""}else if(c=="\n"||c=="\r"){if(c=="\r"&&t[i+1]=="\n")i++;row.push(cur);rows.push(row);row=[];cur=""}else cur+=c}
+ if(cur||row.length){row.push(cur);rows.push(row)}return rows.filter(r=>r.some(x=>String(x).trim()))}
+function guess(h){h=String(h).toLowerCase().trim();if(/nome e cognome|cognome e nome|nominativo|paziente/.test(h))return"full";if(/cognome/.test(h))return"last";if(/^nome\b/.test(h))return"first";if(/tel|cell/.test(h))return"tel";if(/mail/.test(h))return"email";if(/fiscal|^c\.?\s?f\.?$/.test(h))return"cf";if(/indiriz|residen/.test(h))return"addr";if(/note/.test(h))return"note";return""}
+function impStart(rows,name){const head=rows[0].map(x=>String(x));IMP={name,head,rows:rows.slice(1),map:head.map(guess),skip:true};impRender()}
+function impBuild(r){const o={n:"",tel:"",email:"",cf:"",addr:"",note:""};let f="",l="";IMP.map.forEach((m,i)=>{const v=String(r[i]??"").trim();if(!v||!m)return;if(m=="full")o.n=v;else if(m=="first")f=v;else if(m=="last")l=v;else o[m]=o[m]?o[m]+" "+v:v});if(!o.n)o.n=[f,l].filter(Boolean).join(" ");o.n=o.n.replace(/\s+/g," ").toLowerCase().replace(/(^|[\s'-])\S/g,c=>c.toUpperCase());o.cf=o.cf.toUpperCase().replace(/\s/g,"");return o}
+const impDup=o=>pats.some(p=>(o.cf&&p.cf==o.cf)||p.n.toLowerCase()==o.n.toLowerCase());
+function impRender(){const B=IMP.rows.map(impBuild),nw=B.filter(o=>o.n&&!impDup(o)).length,du=B.filter(o=>o.n&&impDup(o)).length,nn=B.filter(o=>!o.n).length,go=nw+(IMP.skip?0:du);
+ $("#m").innerHTML=`<div class="ov" onclick="if(event.target==this)closeM()"><div class="${cardCls(1)}"><h3>Importa pazienti</h3><p class="sm" style="margin:4px 0 0">${esc(IMP.name)} · ${IMP.rows.length} righe</p>
+ <label>Cosa c’è in ogni colonna?</label>${IMP.head.map((h,i)=>`<div class="map"><div><b>${esc(h)||"Colonna "+(i+1)}</b><small>es. ${esc((IMP.rows.find(r=>String(r[i]??"").trim())||[])[i]||"—")}</small></div><select onchange="IMP.map[${i}]=this.value;impRender()">${opt(FIELDS,IMP.map[i])}</select></div>`).join("")}
+ <label>Anteprima</label><div class="tbl" style="margin-top:4px"><table><thead><tr><th>Nome e cognome</th><th>Telefono</th><th>Codice fiscale</th><th>Stato</th></tr></thead><tbody>${B.slice(0,6).map(o=>`<tr><td>${esc(o.n)||`<span class="ko">senza nome</span>`}</td><td>${esc(o.tel)||"—"}</td><td>${esc(o.cf)||"—"}</td><td>${!o.n?"Saltato":impDup(o)?`<span class="ko">Già presente</span>`:`<span class="ok">Nuovo</span>`}</td></tr>`).join("")}</tbody></table></div>
+ <p class="sm">${nw} nuov${nw==1?"o":"i"} · ${du} già present${du==1?"e":"i"} · ${nn} senza nome</p>
+ ${AS&&S.me.r=="sec"?`<label>Dottore di riferimento dei pazienti importati</label><select onchange="IMP.doc=+this.value">${opt(docs.map(d=>[d.id,d.n]),IMP.doc||docs[0].id)}</select>`:""}<label class="ckl"><input type="checkbox" ${IMP.skip?"checked":""} onchange="IMP.skip=this.checked;impRender()"> Salta i pazienti già presenti (stesso codice fiscale o stesso nome)</label>
+ <div class="acts"><button class="btn" ${go?"":"disabled"} onclick="impDo()">Importa ${go} pazient${go==1?"e":"i"}</button><button class="btn g" onclick="impOpen()">Cambia file</button><button class="btn g" onclick="closeM()">Annulla</button></div></div></div>`}
+function impDo(){let n=0;IMP.rows.map(impBuild).forEach(o=>{if(!o.n||(IMP.skip&&impDup(o)))return;pats.push({id:Math.max(0,...pats.map(p=>p.id))+1,...o,doc:isDoc()?S.me.id:IMP.doc||docs[0].id,rich:6,opp:false});n++});toast(`Importat${n==1?"o 1 paziente":"i "+n+" pazienti"}`);S.tab="pat";S.pseg="all";closeM()}
+
+/* ---------- Studio ---------- */
+const NT=[["wa","Promemoria da inviare per il giorno dopo"],["rate","Rate scadute"],["rich","Richiami da fare"],["pv","Preventivi senza risposta da 14 giorni"]];
+const ivBody=dd=>{const L=D(dd).iv;return `${L.length?L.map((v,i)=>`<div class="row"><div class="nm">${esc(v.n)}<br><small>${dl(v.dur)} · ${eur(v.pr||0)}</small></div><button class="ic" style="width:32px;height:32px;font-size:14px" onclick="D(${dd}).iv.splice(${i},1);render()" aria-label="Elimina intervento">✕</button></div>`).join(""):`<div class="empty">Nessun intervento. Aggiungi il primo qui sotto.</div>`}<div class="add"><input id="ni" placeholder="Nuovo intervento"><input id="np" type="number" min="0" inputmode="decimal" placeholder="Prezzo €" aria-label="Prezzo in euro" style="flex:0 0 96px"><select id="nu" style="width:auto">${DURS.map(x=>`<option value="${x}" ${x==60?"selected":""}>${dl(x)}</option>`).join("")}</select><button class="btn" onclick="addIv(${dd})">Aggiungi</button></div>`};
+const appPanel=()=>{const nt=NT;return `<section class="pan"><h3>App sul telefono</h3><p class="sm" style="margin:8px 0">Apri il gestionale dal telefono e scegli <b>Aggiungi alla schermata Home</b>: avrai l’icona come un’app, a tutto schermo, con le notifiche.</p><small>Notifiche da ricevere</small>${nt.map(x=>`<label class="ckl" style="margin-top:8px!important"><input type="checkbox" ${ST.nt[x[0]]?"checked":""} onchange="ST.nt.${x[0]}=this.checked;render();toast('Impostazione salvata')"> ${x[1]}</label>`).join("")}<p class="sm" style="margin:10px 0 0">In questo prototipo le notifiche compaiono nella campanella in alto.</p></section>`};
+function docStudio(){const d=D(S.me.id);
+ return `<div class="bar"><h2>Il mio studio</h2></div><div class="grid2">
+ <section class="pan"><h3>I miei interventi</h3>${ivBody(d.id)}</section>
+ <section class="pan"><h3>Riservatezza</h3><p class="sm" style="margin:8px 0 12px">Gli altri dottori non vedono i tuoi pazienti, i preventivi, le tariffe e gli incassi: nell’agenda condivisa compari solo come “Occupato”.</p><label class="ckl"><input type="checkbox" ${d.sec?"checked":""} onchange="D(${d.id}).sec=this.checked;render();toast(this.checked?'Salvato: la segreteria ora vede tariffe, preventivi, fatture e incassi':'Salvato: la segreteria non vede più i tuoi dati economici')"> La segreteria può vedere tariffe, preventivi, fatture e incassi</label></section>
+ <section class="pan"><h3>Dati per le fatture</h3><div class="row"><div class="nm">${esc(d.fn||d.n)}<br><small>P.IVA ${esc(d.piva||"—")} · regime ${d.regime||"ordinario"}</small></div><button class="btn g sm2" onclick="fiscForm(${d.id})">Modifica</button></div><p class="sm" style="margin:8px 0 0">Le tue fatture hanno una numerazione propria e un file separato per il Sistema TS.</p></section>
+ ${appPanel()}</div>`}
+/* ---------- Modulo Statistiche ---------- */
+const MN=["Gen","Feb","Mar","Apr","Mag","Giu","Lug","Ago","Set","Ott","Nov","Dic"],MF=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+const statDocs=()=>isAdm()?[]:isDoc()?docs.filter(d=>d.id==S.me.id):docs.filter(d=>eco(d.id));
+function srng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+/* Storico di esempio generato per tutti i giorni passati, a cui si sommano gli appuntamenti veri del prototipo delle ultime 3 settimane */
+const SYN={},CUT=iso(add(T,-21)),WT={Visita:22,Igiene:20,Otturazione:18,Controllo:16,Devitalizzazione:8,Estrazione:6,Corona:4,Impianto:2};
+function synth(y,doc){const key=y+"|"+doc;if(SYN[key])return SYN[key];const r=srng(y*7+doc*131+3),F=[.9,1,1.1,1,1.05,.95,.85,.3,1.1,1.15,1.1,.7],iv=D(doc).iv.filter(v=>WT[v.n]),W=iv.reduce((a,v)=>a+WT[v.n],0),out={};
+ for(let m=0;m<12;m++)for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const dt=new Date(y,m,d),w=dt.getDay();if(w==0||!iv.length)continue;const k=Math.round((w==6?2:4)*F[m]*(.5+r())),o={n:0,h:0,e:0,ty:{}};
+  for(let i=0;i<k;i++){let x=r()*W,j=0;while(j<iv.length-1&&x>WT[iv[j].n]){x-=WT[iv[j].n];j++}const v=iv[j];o.n++;o.h+=v.dur/60;o.e+=v.pr;o.ty[v.n]=(o.ty[v.n]||0)+1}out[iso(dt)]=o}
+ return SYN[key]=out}
+function statData(y,ids){const days=[],cnt={};
+ for(let m=0;m<12;m++){const row=[];for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const dt=new Date(y,m,d),k=iso(dt),o={n:0,h:0,e:0,f:k>TD,c:!isOpen(dt)};
+  if(!o.f){ids.forEach(id=>{const z=synth(y,id)[k];if(z){o.n+=z.n;o.h+=z.h;o.e+=z.e;for(const t in z.ty)cnt[t]=(cnt[t]||0)+z.ty[t]}});
+   if(k>=CUT)apps.filter(a=>a.d==k&&ids.includes(a.doc)).forEach(a=>{o.n++;o.h+=a.dur/60;o.e+=a.pr||0;cnt[a.ty]=(cnt[a.ty]||0)+1})}
+  row.push(o)}days.push(row)}
+ return{days,cnt}}
+function statistiche(){const SD=statDocs();if(!SD.length)return `<div class="empty">Statistiche non disponibili per questo accesso.</div>`;
+ S.sy=S.sy||T.getFullYear();S.sm=S.sm||"n";if(S.sd&&!SD.some(d=>d.id==S.sd))S.sd=0;
+ const ids=S.sd?[S.sd]:SD.map(d=>d.id),{days,cnt}=statData(S.sy,ids),K=S.sm,cur=S.sy==T.getFullYear(),lim=cur?T.getMonth():12;
+ const fmt=v=>K=="e"?eur(Math.round(v)):K=="h"?Math.round(v)+" h":Math.round(v);
+ const tot=days.map(r=>r.reduce((a,o)=>a+o[K],0)),mx=Math.max(1,...days.flat().map(o=>o[K])),ok=tot.slice(0,Math.max(lim,1)),best=tot.indexOf(Math.max(...ok)),worst=tot.indexOf(Math.min(...ok)),wd=days.flat().filter(o=>o.n>0).length,sum=tot.reduce((a,b)=>a+b,0),avg=sum/Math.max(wd,1);
+ const prevSum=(()=>{const p=statData(S.sy-1,ids).days;return p.slice(0,cur?T.getMonth()+1:12).reduce((a,r,m)=>a+r.reduce((b,o,d)=>b+(cur&&m==T.getMonth()&&d>=T.getDate()?0:o[K]),0),0)})(),diff=prevSum?Math.round((sum-prevSum)/prevSum*100):0;
+ const k=(l,v,s)=>`<div class="kp"><small>${l}</small><b>${v}</b>${s?`<small>${s}</small>`:""}</div>`,tc=Object.values(cnt).reduce((a,b)=>a+b,0),R=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
+ return `<div class="bar"><h2>Andamento ${S.sy}</h2><button class="ic" onclick="S.sy--;render()" aria-label="Anno precedente">‹</button><button class="ic" ${cur?"disabled style='opacity:.35'":""} onclick="S.sy++;render()" aria-label="Anno successivo">›</button>
+ ${SD.length>1?`<select onchange="S.sd=+this.value;render()" aria-label="Dottore"><option value="0">Tutti i dottori</option>${opt(SD.map(d=>[d.id,d.n]),S.sd)}</select>`:""}
+ <div class="seg">${[["n","Appuntamenti"],["h","Ore"],["e","Incassi"]].map(x=>`<button class="${K==x[0]?"on":""}" onclick="S.sm='${x[0]}';render()">${x[1]}</button>`).join("")}</div></div>
+ <div class="kps">${k("Totale "+S.sy,fmt(sum),prevSum?`${diff>=0?"▲ +":"▼ "}${diff}% rispetto al ${S.sy-1}${cur?" (stesso periodo)":""}`:"")}${k("Media per giorno di lavoro",K=="e"?eur(Math.round(avg)):avg.toFixed(1)+(K=="h"?" h":""))}${k("Mese migliore",MF[best]+" · "+fmt(tot[best]))}${k("Mese più debole",MF[worst]+" · "+fmt(tot[worst]))}</div>
+ <div class="lg">Giorni deboli <i style="background:color-mix(in srgb,var(--ac) 32%,var(--sf))"></i><i style="background:color-mix(in srgb,var(--ac) 55%,var(--sf))"></i><i style="background:color-mix(in srgb,var(--ac) 78%,var(--sf))"></i><i style="background:var(--ac)"></i> giorni forti</div><div class="ch"><div class="mr h"><div class="ml"></div><div class="md hd">${Array.from({length:31},(_,i)=>`<span>${i==0||(i+1)%5==0?i+1:""}</span>`).join("")}</div><div class="mt"></div></div>
+ ${days.map((row,m)=>`<div class="mr ${m==best?"best":m==worst?"worst":""}"><div class="ml">${MN[m]}</div><div class="md">${Array.from({length:31},(_,i)=>{const o=row[i];if(!o||o.f)return`<i class="n"></i>`;if(o.c)return`<i class="z" title="Chiuso"></i>`;const q=o[K]/mx;return`<i class="l${q<.25?1:q<.5?2:q<.75?3:4}" style="height:${Math.max(3,q*58)}px" title="${i+1} ${MN[m]}: ${fmt(o[K])}"></i>`}).join("")}</div><div class="mt">${row.some(o=>!o.f)?fmt(tot[m]):""}<small>${m==best?"▲ migliore":m==worst?"▼ più debole":""}</small></div></div>`).join("")}</div>
+ <div class="pan"><h3>Interventi più eseguiti</h3>${R.length?R.map(x=>`<div style="padding:10px 0"><div style="display:flex;justify-content:space-between;gap:10px"><span>${esc(x[0])}</span><b>${x[1]} · ${Math.round(x[1]/tc*100)}%</b></div><div class="rb"><i style="width:${x[1]/R[0][1]*100}%"></i></div></div>`).join(""):`<div class="empty">Nessun intervento nel periodo.</div>`}</div>
+ <p class="sm" style="margin-top:12px">Dati di esempio: allo storico generato si sommano gli appuntamenti del prototipo delle ultime tre settimane. Il colore delle barre indica l’intensità rispetto al giorno più forte dell’anno; i giorni di chiusura sono una linea sottile.${cur?" Mese migliore e più debole calcolati sui mesi completi.":""}</p>`}
+
+function studio(){if(isDoc())return docStudio();
+ const hs=(v,a,b)=>Array.from({length:b-a+1},(_,i)=>a+i).map(h=>`<option value="${h}" ${h==v?"selected":""}>${h}:00</option>`).join("");
+ const dd=docs.find(d=>d.id==S.ivd)?S.ivd:docs[0].id,L=D(dd).iv;
+ return `<div class="bar"><h2>Studio</h2></div><div class="grid2">
+ <section class="pan"><h3>Licenza e moduli</h3><div class="row"><div class="nm">Piano ${AS?"Studio condiviso":"Studio"}<br><small>Scade il ${ds(iso(addM(T,7)))} · rinnovo con il fornitore</small></div></div><div class="row"><div class="nm">Statistiche<br><small>Modulo aggiuntivo · ${ST.mods.sta?"attivo":"non attivo"}</small></div><span class="pill ${ST.mods.sta?"p-accettato":"p-bozza"}">${ST.mods.sta?"Attivo":"Spento"}</span></div><label class="ckl"><input type="checkbox" ${ST.mods.sta?"checked":""} onchange="ST.mods.sta=this.checked;render()"> Simula il modulo attivo (solo nel prototipo: nella versione vera lo attivi tu dal pannello licenze)</label></section>
+ <section class="pan"><h3>Giorni e orari di apertura</h3><div class="two" style="margin-top:12px"><div><small>Apertura</small><select onchange="S.open=+this.value;if(S.close<=S.open)S.close=S.open+1;render()">${hs(S.open,6,12)}</select></div><div><small>Chiusura</small><select onchange="S.close=+this.value;render()">${hs(S.close,Math.max(S.open+1,13),22)}</select></div></div><div style="margin-top:14px"><small>Giorni di apertura</small><div class="dys">${["Lun","Mar","Mer","Gio","Ven","Sab","Dom"].map((x,i)=>`<label class="dy"><input type="checkbox" ${S.days[i]?"checked":""} onchange="S.days[${i}]=this.checked?1:0;render()"><span>${x}</span></label>`).join("")}</div></div></section>
+ ${AS?`<section class="pan"><h3>Dati per le fatture</h3><p class="sm" style="margin:8px 0 0">Ogni dottore inserisce i propri dati fiscali in «Il mio studio»: le sue fatture escono con la sua partita IVA, la sua numerazione e un file separato per il Sistema TS.</p></section>`:`<section class="pan"><h3>Dati per le fatture</h3><div class="row"><div class="nm">${esc(ST.n)}<br><small>P.IVA ${esc(ST.piva)} · regime ${ST.regime}</small></div><button class="btn g sm2" onclick="fiscForm('S')">Modifica</button></div>${docs.map(d=>`<div class="row"><i class="dot" style="background:${d.c}"></i><div class="nm">${esc(d.n)}<br><small>${d.own?`P.IVA propria ${esc(d.piva||"—")} · regime ${d.regime||"ordinario"}`:"Fattura con la P.IVA dello studio"}</small></div><button class="btn g sm2" onclick="fiscForm(${d.id})">Modifica</button></div>`).join("")}</section>`}
+ <section class="pan"><h3>Dottori</h3>${docs.map(d=>`<div class="row"><i class="dot" style="background:${d.c}"></i><div class="nm">${esc(d.n)}</div></div>`).join("")}<div class="add"><input id="nd" placeholder="Nome del dottore"><input type="color" id="nc" value="#2a9d6a" aria-label="Colore"><button class="btn" onclick="addDoc()">Aggiungi</button></div></section>
+ <section class="pan"><h3>Poltrone</h3>${chairs.map(c=>`<div class="row"><div class="nm">${esc(c)}</div></div>`).join("")}<div class="add"><input id="nch" placeholder="Nome della poltrona"><button class="btn" onclick="addChair()">Aggiungi</button></div></section>
+ ${AS?"":`<section class="pan"><h3>Interventi</h3><select style="margin-top:10px" onchange="S.ivd=+this.value;render()" aria-label="Dottore">${opt(docs.map(x=>[x.id,x.n]),dd)}</select>${ivBody(dd)}</section>`}
+ <section class="pan"><h3>Fatture e Sistema TS</h3><label class="ckl"><input type="checkbox" ${ST.bolloPaz?"checked":""} onchange="ST.bolloPaz=this.checked;toast('Impostazione salvata')"> Bollo da 2 € a carico del paziente (fatture sopra 77,47 €)</label><div style="margin-top:12px"><small>Tipo di spesa per il Sistema TS</small><select onchange="ST.tsTipo=this.value;toast('Impostazione salvata')">${opt([["SR","SR · prestazioni sanitarie specialistiche"],["SP","SP · prestazioni sanitarie"]],ST.tsTipo)}</select><p class="sm" style="margin:6px 0 0">Da confermare con il commercialista.</p></div></section>
+ <section class="pan" id="wamsg"><h3>Messaggi WhatsApp</h3><small>Promemoria appuntamento</small><textarea rows="3" onchange="ST.wa=this.value;render()">${esc(ST.wa)}</textarea><small style="display:block;margin-top:10px">Richiamo per il controllo</small><textarea rows="3" onchange="ST.waR=this.value;render()">${esc(ST.waR)}</textarea><p class="sm" style="margin:8px 0 0">Campi automatici: {nome} {giorno} {ora} {dottore} {studio} {telefono}</p><p class="hint">Anteprima: ${esc(fill(ST.wa,1,apps.find(a=>a.p==1&&a.d>TD)||apps[0]))}</p></section>
+ ${appPanel()}
+ </div>`;
+}
+let LG="";
+function fiscForm(k){const S0=k=="S",d=S0?null:D(k),v=S0?ST:d;LG=v.logo||"";
+ $("#m").innerHTML=`<div class="ov" onclick="if(event.target==this)closeM()"><div class="${cardCls()}"><h3>${S0?"Dati fiscali dello studio":"Fatture di "+esc(d.n)}</h3>
+ ${S0||AS?"":`<label>Le sue fatture sono intestate a</label><select id="xo" onchange="$('#xw').hidden=this.value!='1'">${opt([["0","Lo studio ("+ST.n+")"],["1","Il dottore, con partita IVA propria"]],d.own?"1":"0")}</select>`}
+ <div id="xw" ${S0||d.own?"":"hidden"}><label>Intestazione</label><input id="xn" value="${esc(S0?ST.n:d.fn||d.n)}"><label>Indirizzo</label><input id="xa" value="${esc(v.addr||"")}"><div class="two"><div><label>Partita IVA</label><input id="xp" value="${esc(v.piva||"")}" maxlength="11" inputmode="numeric"></div><div><label>Codice fiscale</label><input id="xc" value="${esc(v.cf||"")}" maxlength="16" style="text-transform:uppercase"></div></div><label>Regime fiscale</label><select id="xr">${opt([["ordinario","Ordinario"],["forfettario","Forfettario"]],v.regime||"ordinario")}</select>${S0?`<label>Telefono dello studio (per i messaggi)</label><input id="xt" value="${esc(ST.tel)}">`:""}<label>Logo per fatture e preventivi</label><div id="lgp" class="lgbox">${lgPrev()}</div><input type="file" accept="image/png,image/jpeg,image/svg+xml" onchange="logoUp(this)" aria-label="Carica il logo" style="margin-top:8px"><p class="sm" style="margin:6px 0 0">PNG, JPG o SVG, meglio su sfondo trasparente. Compare in alto a sinistra su fatture e preventivi.</p></div>
+ <p class="hint">Nella versione reale le modifiche valgono per le prossime fatture: quelle già emesse restano come sono state create.</p><div id="er"></div>
+ <div class="acts"><button class="btn" onclick="fiscSave('${k}')">Salva</button><button class="btn g" onclick="closeM()">Annulla</button></div></div></div>`}
+const lgPrev=()=>LG?`<img src="${esc(LG)}" alt="Logo"><button class="lnk" onclick="LG='';$('#lgp').innerHTML=lgPrev()">Rimuovi</button>`:`<span class="sm">Nessun logo: la fattura mostra solo i dati scritti.</span>`;
+function logoUp(inp){const f=inp.files[0];if(!f)return;if(f.size>1024*1024){toast("Il logo deve pesare meno di 1 MB");inp.value="";return}const r=new FileReader();r.onload=()=>{LG=r.result;$("#lgp").innerHTML=lgPrev()};r.readAsDataURL(f)}
+function fiscSave(k){const S0=k=="S",own=S0||AS||$("#xo").value=="1",o={addr:$("#xa").value.trim(),piva:$("#xp").value.trim(),cf:$("#xc").value.trim().toUpperCase(),regime:$("#xr").value};
+ if(own&&!/^\d{11}$/.test(o.piva)){$("#er").innerHTML=`<div class="err">La partita IVA deve avere 11 cifre.</div>`;return}
+ if(S0)Object.assign(ST,o,{n:$("#xn").value.trim()||ST.n,tel:$("#xt").value.trim(),logo:LG});else{const d=D(+k);d.own=own;if(own)Object.assign(d,o,{fn:$("#xn").value.trim()||d.n,logo:LG})}toast("Dati salvati");closeM()}
+function addIv(d){const n=$("#ni").value.trim();if(!n)return;D(d).iv.push({n,dur:+$("#nu").value,pr:Math.max(0,+$("#np").value||0)});render()}
+function addDoc(){const n=$("#nd").value.trim();if(!n)return;docs.push({id:Math.max(...docs.map(d=>d.id))+1,n,c:$("#nc").value,iv:[{n:"Visita",dur:30,pr:0}],own:false});render()}
+function addChair(){const n=$("#nch").value.trim();if(!n)return;chairs.push(n);render()}
+render();
+</script></body></html>
+
+</body></html>

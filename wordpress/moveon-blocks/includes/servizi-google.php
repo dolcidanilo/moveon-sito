@@ -11,17 +11,22 @@ defined( 'ABSPATH' ) || exit;
 
 /** Ordine dei servizi (chiavi delle pagine /servizi/…/). */
 function mo_ordine_servizi(): array {
-	return array( 'social', 'siti-web', 'grafica', 'stampa', 'formazione' );
+	return array( 'social', 'siti-web', 'grafica', 'stampa', 'gestionali', 'formazione' );
 }
 
 /** Servizi che hanno la scheda nella sezione Servizi della home. */
 function mo_servizi_in_home(): array {
-	return array( 'social', 'siti-web', 'grafica', 'stampa' );
+	return array( 'social', 'siti-web', 'grafica', 'stampa', 'gestionali' );
 }
 
 /** Scheda della Formazione (solo nella pagina Servizi). */
 function mo_scheda_formazione(): array {
 	return array( 'nome' => 'Formazione', 'link' => '/servizi/formazione/', 'beneficio' => 'Lezioni individuali online, anche la sera e nel weekend, per diventare autonomo con gli strumenti dei professionisti.', 'voci' => "Photoshop\nIllustrator\nInDesign\nWordPress", 'parola_sfondo' => 'Corsi', 'colore' => 'bianco', 'illustrazione' => 'formazione' );
+}
+
+/** Servizi aggiunti dopo la prima versione: la loro scheda entra da sola con «Aggiungi i Gestionali» e «Metti in ordine». */
+function mo_servizi_nuovi(): array {
+	return array( 'gestionali' );
 }
 
 /** Tutte le schede, per la pagina Servizi: quelle della home più la Formazione. */
@@ -44,6 +49,15 @@ function mo_riordina_schede( array $schede, bool $tutte ): array {
 	$colori = array();
 	foreach ( $schede as $s ) {
 		$colori[] = $s['colore'] ?? 'bianco';
+	}
+	// Servizi nuovi (1.15.0: Gestionali): se nella pagina manca la loro scheda, si aggiunge quella di serie. I colori
+	// dei posti che c'erano restano gli stessi; il posto in più prende il colore di serie della scheda che ci finisce.
+	$presenti = array_map( 'mo_chiave_servizio', array_map( fn( $x ) => (array) $x, $schede ) );
+	foreach ( mo_defaults()['servizi']['servizi'] as $def ) {
+		$k = mo_chiave_servizio( $def );
+		if ( in_array( $k, mo_servizi_nuovi(), true ) && ! in_array( $k, $presenti, true ) ) {
+			$schede[] = $def;
+		}
 	}
 	$pos    = array_flip( mo_ordine_servizi() );
 	$ammessi = $tutte ? mo_ordine_servizi() : mo_servizi_in_home();

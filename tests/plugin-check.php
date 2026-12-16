@@ -213,7 +213,7 @@ check( 'Hero: immagine scelta, punto focale, velo e tempi; con una sola immagine
 /* 12) Pagine pronte, home leggera, testi */
 check( 'Indirizzi «/pagina/» verso le pagine di questo sito (anche in /nuovo)', home_url( '/chi-sono/' ) === mo_href( '/chi-sono/' ) && '#contatti' === mo_href( '#contatti' ) && 'https://esempio.it/x' === mo_href( 'https://esempio.it/x' ) );
 $html = do_shortcode( '[mo_servizi]' );
-check( 'Servizi: 4 schede con «Scopri di più» in home (la Formazione solo nella pagina Servizi), niente App WebView', 4 === substr_count( $html, 'class="mo-svc-more"' ) && ! str_contains( $html, 'App WebView' ) && str_contains( $html, 'href="' . home_url( '/servizi/grafica/' ) . '"' ) );
+check( 'Servizi: 5 schede con «Scopri di più» in home, Gestionali compresi (la Formazione solo nella pagina Servizi), niente App WebView', 5 === substr_count( $html, 'class="mo-svc-more"' ) && ! str_contains( $html, 'App WebView' ) && str_contains( $html, 'href="' . home_url( '/servizi/grafica/' ) . '"' ) );
 check( 'Modulo contatti: niente App tra le scelte, «consigliami» c’è', ! str_contains( do_shortcode( '[mo_contatti]' ), '<option>App' ) && str_contains( do_shortcode( '[mo_contatti]' ), 'consigliami' ) );
 $html = do_shortcode( '[mo_situazioni]' );
 check( 'Non sai da dove partire?: situazioni con il messaggio per il modulo', 6 === substr_count( $html, 'class="mo-si-card"' ) && str_contains( $html, 'data-messaggio="Ciao, la mia situazione è: «Apro una nuova attività»' ) );
@@ -228,7 +228,7 @@ $graf = mo_pagina_pronta( 'grafica' );
 check( 'Pagine dei servizi figlie di Servizi: /servizi/grafica/', $graf && str_ends_with( (string) get_permalink( $graf ), '/servizi/grafica/' ) );
 $voci = wp_get_nav_menu_items( wp_get_nav_menu_object( 'MoveOn · menu con le pagine' ) );
 $figli = array_filter( (array) $voci, fn( $v ) => (int) $v->menu_item_parent );
-check( 'Menu con le pagine: 4 voci principali e 5 servizi a tendina', 9 === count( (array) $voci ) && 5 === count( $figli ) );
+check( 'Menu con le pagine: 4 voci principali e 6 servizi a tendina (Gestionali compresi)', 10 === count( (array) $voci ) && 6 === count( $figli ) );
 // Alleggerisci la home, su una pagina di prova
 $vera = (int) get_option( 'page_on_front' );
 $tmp  = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Prova home', 'post_content' => mo_riga( '[mo_hero]' ) . mo_riga( '[mo_chi_siamo etichetta="Chi siamo"]' ) . mo_riga( '[mo_servizi]' ) . mo_riga( '[mo_contatti]' ) ) );
@@ -367,7 +367,7 @@ check( 'Alleggerisci la home: senza Pausa o senza Chi sono non cambia niente', '
 // 1.10.0: ordine dei servizi e dati per Google
 $chiavi = function ( $schede ) { return implode( ',', array_map( 'mo_chiave_servizio', $schede ) ); };
 $col    = function ( $schede ) { return implode( ',', array_column( $schede, 'colore' ) ); };
-check( 'Servizi di serie: Social, Siti web, Grafica, Stampa in home; pagina Servizi con la Formazione in fondo', 'social,siti-web,grafica,stampa' === $chiavi( mo_defaults()['servizi']['servizi'] ) && 'social,siti-web,grafica,stampa,formazione' === $chiavi( mo_schede_servizi_tutte() ) && 'social,siti-web,grafica,stampa,formazione' === implode( ',', array_keys( mo_servizi_pagine() ) ) );
+check( 'Servizi di serie: Social, Siti web, Grafica, Stampa, Gestionali in home; pagina Servizi con la Formazione in fondo', 'social,siti-web,grafica,stampa,gestionali' === $chiavi( mo_defaults()['servizi']['servizi'] ) && 'social,siti-web,grafica,stampa,gestionali,formazione' === $chiavi( mo_schede_servizi_tutte() ) && 'social,siti-web,grafica,stampa,gestionali,formazione' === implode( ',', array_keys( mo_servizi_pagine() ) ) );
 $vecchie = array(
 	array( 'nome' => 'G', 'link' => '/servizi/grafica/', 'colore' => 'bianco' ),
 	array( 'nome' => 'W', 'link' => '/servizi/siti-web/', 'colore' => 'blu' ),
@@ -378,17 +378,17 @@ $vecchie = array(
 );
 $home10 = mo_riordina_schede( $vecchie, false );
 $tutte10 = mo_riordina_schede( $vecchie, true );
-check( 'Metti in ordine i servizi: nuovo ordine, colori al loro posto, schede proprie in fondo, Formazione solo nella pagina Servizi', 'social,siti-web,grafica,stampa,' === $chiavi( $home10 ) && 'bianco,blu,navy,grigio,blu' === $col( $home10 ) && 'Mio' === $home10[4]['nome'] && 'social,siti-web,grafica,stampa,formazione,' === $chiavi( $tutte10 ), $chiavi( $home10 ) . ' / ' . $col( $home10 ) );
+check( 'Metti in ordine i servizi: nuovo ordine, colori al loro posto, schede proprie in fondo, Formazione solo nella pagina Servizi', 'social,siti-web,grafica,stampa,gestionali,' === $chiavi( $home10 ) && 'bianco,blu,navy,grigio,blu,bianco' === $col( $home10 ) && 'Mio' === $home10[5]['nome'] && 'social,siti-web,grafica,stampa,gestionali,formazione,' === $chiavi( $tutte10 ) && 'navy' === $tutte10[6]['colore'], $chiavi( $home10 ) . ' / ' . $col( $home10 ) );
 $sc10 = '[vc_row][vc_column][mo_servizi etichetta="X" servizi="' . rawurlencode( wp_json_encode( $vecchie ) ) . '"][/vc_column][/vc_row]';
 $out10 = mo_ordina_servizi_testo( $sc10, false );
 preg_match( '/\[mo_servizi\b([^\]]*)\]/', $out10, $m10 );
 $a10 = shortcode_parse_atts( trim( $m10[1] ) );
-check( 'Metti in ordine i servizi: lo shortcode della home cambia solo le schede (gli altri campi restano)', 'X' === ( $a10['etichetta'] ?? '' ) && 'social,siti-web,grafica,stampa,' === $chiavi( mo_group( $a10['servizi'] ?? '' ) ) && $out10 === mo_ordina_servizi_testo( $out10, false ) );
+check( 'Metti in ordine i servizi: lo shortcode della home cambia solo le schede (gli altri campi restano)', 'X' === ( $a10['etichetta'] ?? '' ) && 'social,siti-web,grafica,stampa,gestionali,' === $chiavi( mo_group( $a10['servizi'] ?? '' ) ) && $out10 === mo_ordina_servizi_testo( $out10, false ) );
 check( 'Metti in ordine i servizi: home con i testi di serie non cambia; pagina Servizi riceve tutte le schede', '[mo_servizi]' === mo_ordina_servizi_testo( '[mo_servizi]', false ) && str_contains( mo_ordina_servizi_testo( '[mo_servizi]', true ), 'formazione' ) );
 check( 'Zona di serie: Pescara per primo e i comuni entro 30 km', 'Pescara' === mo_zona()[0] && count( mo_zona() ) >= 20 && in_array( 'Città Sant\'Angelo', mo_zona(), true ) );
 $rm = array( 'WebSite' => array( '@id' => home_url( '/#website' ) ), 'publisher' => array( '@type' => 'Organization', '@id' => home_url( '/#organization' ), 'name' => 'Da Rank Math', 'areaServed' => 'Già scelta' ) );
 $rm2 = mo_aggiungi_a_rank_math( $rm );
-check( 'Rank Math: zona e servizi entrano nella sua scheda dell’attività, senza cambiare quello che c’è già', 'Da Rank Math' === $rm2['publisher']['name'] && 'Già scelta' === $rm2['publisher']['areaServed'] && 5 === count( $rm2['publisher']['hasOfferCatalog']['itemListElement'] ) && ! isset( $rm2['WebSite']['hasOfferCatalog'] ) );
+check( 'Rank Math: zona e servizi entrano nella sua scheda dell’attività, senza cambiare quello che c’è già', 'Da Rank Math' === $rm2['publisher']['name'] && 'Già scelta' === $rm2['publisher']['areaServed'] && 6 === count( $rm2['publisher']['hasOfferCatalog']['itemListElement'] ) && ! isset( $rm2['WebSite']['hasOfferCatalog'] ) );
 unset( $GLOBALS['mo_dati_google_fatti'] );
 $dg10 = mo_dati_google();
 check( 'Senza Rank Math: scheda propria con telefono, email, comune senza via', 'ProfessionalService' === $dg10['@type'] && ! empty( $dg10['telephone'] ) && ! empty( $dg10['email'] ) && 'Pescara' === $dg10['address']['addressLocality'] && ! isset( $dg10['address']['streetAddress'] ) );
@@ -500,6 +500,31 @@ delete_transient( 'mo_acc_' . md5( '198.51.100.7' ) );
 $vc14 = array_column( $GLOBALS['mo_vc'], null, 'base' );
 check( 'Pausa emozionale: non si può più aggiungere da WPBakery (deprecata), le altre sezioni sì', '1.14.0' === ( $vc14['mo_pausa']['deprecated'] ?? '' ) && ! isset( $vc14['mo_chi_breve']['deprecated'] ) && false === ( $vc14['mo_hero']['show_settings_on_create'] ?? null ) );
 check( 'Numero di telefono di serie: quello dedicato a MoveOn', '+39 329 038 9954' === mo_defaults()['settings']['telefono'] && '+39 329 038 9954' === mo_defaults()['settings']['whatsapp'] );
+
+// 1.15.0: Gestionali, card con pulsante, demo del pannello pubblica
+$g15 = mo_pagina_pronta( 'gestionali' );
+check( 'Gestionali: pagina sotto Servizi con i vantaggi del cloud, le due demo e i moduli aggiuntivi', $g15 && str_ends_with( (string) get_permalink( $g15 ), '/servizi/gestionali/' ) && str_contains( stripslashes( rawurldecode( $g15->post_content ) ), '/demo/ristorante/' ) && str_contains( stripslashes( rawurldecode( $g15->post_content ) ), '/demo/dentista/' ) && str_contains( rawurldecode( $g15->post_content ), 'Studi associati' ) );
+$siti15 = mo_pagina_pronta( 'siti-web' );
+check( 'Aggiungi i Gestionali: riquadro «Prova il pannello» nella pagina Siti web, prima delle domande; seconda volta niente da fare', $siti15 && 1 === substr_count( (string) $siti15->post_content, 'dentista-demo' ) && strpos( $siti15->post_content, 'dentista-demo' ) < strpos( $siti15->post_content, '[mo_faq' ) && array() === mo_aggiungi_gestionali()['fatto'] );
+$card15 = do_shortcode( '[mo_punti punti="' . rawurlencode( wp_json_encode( array( array( 'titolo' => 'A', 'testo' => 'B', 'pulsante' => 'Prova', 'link' => '/demo/ristorante/', 'nota' => 'Utente {utente-demo} · {password-demo}' ) ) ) ) . '"]' );
+$demo15 = mo_demo_dati_pubblici();
+check( 'Punti di forza: pulsante in una nuova scheda e nota con i dati veri della demo', str_contains( $card15, 'href="' . home_url( '/demo/ristorante/' ) . '" target="_blank"' ) && $demo15 && str_contains( $card15, 'Utente dentista-demo · ' . esc_html( $demo15['password'] ) ) );
+check( 'Demo del pannello: ripristino ogni notte programmato', (bool) wp_next_scheduled( 'mo_demo_notte' ) );
+$u15 = get_user_by( 'login', MO_DEMO_UTENTE );
+$att15 = wp_insert_attachment( array( 'post_title' => 'caricata da un visitatore', 'post_mime_type' => 'image/jpeg', 'post_status' => 'inherit', 'post_author' => $u15->ID ) );
+mo_demo_crea( true );
+check( 'Demo del pannello: il ripristino toglie le foto caricate dai visitatori e tiene la password', ! get_post( $att15 ) && $demo15['password'] === mo_demo()['password'] );
+$req15 = new WP_REST_Request( 'POST', '/moveon/v1/contatti' );
+$req15->set_body_params( array( 'nome' => 'Prova Demo', 'email' => 'prova@esempio.it', 'messaggio' => 'Ciao', 'privacy' => '1', 'area' => 'Prima visita', 'pagina' => (string) mo_demo()['pagina'] ) );
+$mail15 = 0;
+$conta15 = function ( $r ) use ( &$mail15 ) { ++$mail15; return $r; };
+add_filter( 'pre_wp_mail', $conta15 );
+$_SERVER['REMOTE_ADDR'] = '203.0.113.99';
+$res15 = rest_do_request( $req15 );
+remove_filter( 'pre_wp_mail', $conta15 );
+$ult15 = get_posts( array( 'post_type' => MO_RICHIESTE, 'post_status' => 'any', 'numberposts' => 1, 's' => 'Prova Demo' ) );
+check( 'Modulo nella pagina della demo: nessuna email, la richiesta resta come esempio', 200 === $res15->get_status() && 0 === $mail15 && $ult15 && '1' === get_post_meta( $ult15[0]->ID, '_mo_demo', true ) );
+mo_demo_crea( true );
 
 echo "\n{$ok}/" . ( $ok + $fail ) . " controlli superati\n";
 exit( $fail ? 1 : 0 );

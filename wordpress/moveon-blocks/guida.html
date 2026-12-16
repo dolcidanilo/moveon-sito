@@ -96,11 +96,20 @@
 	<li>Nel CSS aggiuntivo i colori sono le variabili <code>--mo-c1</code> … <code>--mo-c10</code>, es. <code>:root{--mo-c6:#e11d48}</code>.</li>
 </ul>
 
+<h2>Gestionali e demo</h2>
+<ul>
+	<li><strong>MoveOn → Strumenti → Aggiungi i Gestionali</strong> (per il sito già fatto): crea la pagina <strong>Gestionali</strong> sotto Servizi (vantaggi del cloud, le due demo, moduli aggiuntivi, domande), aggiunge la voce nel menu a tendina, la scheda nei Servizi della home e della pagina Servizi e il riquadro <strong>«Prova il pannello»</strong> nella pagina Siti web. Le versioni precedenti restano nelle Revisioni.</li>
+	<li><strong>Le demo</strong> (prenotazioni ristoranti e agenda dentisti) sono pagine HTML. Si caricano <strong>dentro la cartella di WordPress</strong>, così valgono anche dopo lo spostamento del sito: File Manager di Aruba → cartella <code>nuovo</code> → nuova cartella <code>demo</code> → dentro due cartelle <code>ristorante</code> e <code>dentista</code>, ognuna con il suo <code>index.html</code> (dallo zip «demo-gestionali»). Indirizzi: <code>/demo/ristorante/</code> e <code>/demo/dentista/</code>.</li>
+	<li>Ogni demo ha in basso la scritta <strong>«Versione dimostrativa · MoveOn Studio»</strong> con «Torna al sito», ed è nascosta a Google. I dati non vengono salvati: a ogni apertura ripartono da capo.</li>
+	<li>Le card con un <strong>pulsante</strong>: nell’elemento <strong>Punti di forza</strong> ogni card ha ora «Pulsante», «Pulsante: porta a» e «Nota». I link interni a <code>/contatti/</code> o a un’ancora <code>#…</code> si aprono nella stessa scheda, gli altri (le demo) in una nuova. Nella nota, <code>{utente-demo}</code> e <code>{password-demo}</code> diventano i dati di accesso della demo del pannello.</li>
+</ul>
+
 <h2>Pannello clienti «Il tuo sito»</h2>
 <ul>
 	<li>Un’area separata da WordPress, all’indirizzo <strong>/gestione/</strong>: il cliente entra con nome utente e password e vede solo le sue pagine. Cambia testi, elenchi (domande, recensioni, servizi…), foto e colori delle sezioni MoveOn, con l’anteprima del sito accanto, su computer e telefono. Legge anche le richieste del modulo.</li>
 	<li>Ogni salvataggio aggiorna subito il sito; «Annulla l’ultima modifica» lo riporta com’era (anche dopo la primissima modifica di una pagina).</li>
 	<li><strong>Sicurezza</strong>: dopo 5 password sbagliate dallo stesso collegamento l’accesso si blocca per 15 minuti (dalla terza avvisa quanti tentativi restano). Vale anche per la pagina di accesso di WordPress, quindi anche per te: se ti capita, aspetta 15 minuti.</li>
+	<li>La demo del pannello è <strong>pubblica</strong> (riquadro «Prova il pannello» nella pagina Siti web): <strong>ogni notte alle 4</strong> torna come nuova da sola (testi, foto caricate dai visitatori, richieste); la password resta la stessa. Le richieste inviate dal modulo della demo non ti mandano email: restano come esempio nel pannello della demo.</li>
 	<li><strong>MoveOn → Pannello clienti</strong>: crea la <strong>demo del dentista</strong> (studio immaginario con logo e colori propri) da far provare ai potenziali clienti. Lì trovi indirizzo, nome utente e password. Dopo averla fatta provare, «Rimetti la demo come nuova».</li>
 	<li>Da amministratore, aprendo /gestione/ entri già collegato e vedi tutte le pagine MoveOn. Per provarlo come il cliente usa una finestra in incognito.</li>
 </ul>

@@ -86,6 +86,19 @@ function mo_contatti_ricevi( WP_REST_Request $req ) {
 		return new WP_REST_Response( array( 'ok' => false, 'errore' => 'Controlla i campi obbligatori.' ), 400 );
 	}
 
+	// Pagina della demo del pannello: la richiesta resta come esempio (si vede nel pannello della demo, sparisce
+	// di notte) e non parte nessuna email verso il titolare
+	$demo = function_exists( 'mo_demo' ) ? (int) ( mo_demo()['pagina'] ?? 0 ) : 0;
+	if ( $demo && absint( $f( 'pagina' ) ) === $demo ) {
+		$id = wp_insert_post( array( 'post_type' => MO_RICHIESTE, 'post_status' => 'private', 'post_title' => $nome . ' · ' . $area, 'post_content' => "Richiesta inviata dalla demo\n\nNome: {$nome}\nEmail: {$email}\nDi cosa ha bisogno: {$area}\n\nMessaggio:\n{$messaggio}" ) );
+		if ( $id ) {
+			update_post_meta( $id, '_mo_demo', '1' );
+			update_post_meta( $id, '_mo_pagina', (string) $demo );
+			update_post_meta( $id, '_mo_dati', array( 'nome' => $nome, 'email' => $email, 'telefono' => $telefono, 'area' => $area, 'messaggio' => $messaggio ) );
+		}
+		return array( 'ok' => true );
+	}
+
 	$s     = mo_settings();
 	$to    = mo_destinatari_richieste();
 	$testo = "Nuova richiesta dal sito\n\n"

@@ -188,6 +188,8 @@ add_action(
 			$esito = array( 'alleggerita' => mo_alleggerisci_home() );
 		} elseif ( 'servizi' === $azione ) {
 			$esito = array( 'servizi_ordinati' => mo_ordina_servizi() );
+		} elseif ( 'gestionali' === $azione ) {
+			$esito = array( 'gestionali' => mo_aggiungi_gestionali() );
 		}
 		set_transient( 'moveon_esito_' . get_current_user_id(), $esito, 120 );
 		wp_safe_redirect( admin_url( 'admin.php?page=moveon&tab=strumenti&fatto=' . $azione ) );
@@ -493,6 +495,17 @@ function mo_admin_strumenti(): void {
 				echo '<li>I servizi erano già in ordine: niente da cambiare.</li>';
 			}
 		}
+		if ( isset( $esito['gestionali'] ) ) {
+			foreach ( $esito['gestionali']['fatto'] as $f ) {
+				echo '<li>' . esc_html( ucfirst( $f ) ) . '.</li>';
+			}
+			if ( ! $esito['gestionali']['fatto'] ) {
+				echo '<li>Era già tutto a posto: niente da cambiare.</li>';
+			}
+			if ( $esito['gestionali']['pagina'] ) {
+				printf( '<li><a href="%s" target="_blank">Apri la pagina Gestionali</a> · <a href="%s">modificala</a>. Le versioni precedenti delle pagine toccate restano nelle <strong>Revisioni</strong>.</li>', esc_url( get_permalink( $esito['gestionali']['pagina'] ) ), esc_url( get_edit_post_link( $esito['gestionali']['pagina'] ) ) );
+			}
+		}
 		echo '</ul></div>';
 	}
 	$form = function ( $azione, $titolo, $testo, $bottone, $extra = '' ) {
@@ -510,9 +523,10 @@ function mo_admin_strumenti(): void {
 		</div>
 		<?php
 	};
-	$form( 'pagine', 'Crea le pagine', 'Crea le pagine <strong>Chi sono</strong>, <strong>Servizi</strong> (con una pagina per ogni servizio: Social, Siti web, Grafica, Stampa, Formazione) e <strong>Contatti</strong>, già composte con gli elementi MoveOn e i testi da correggere, più il <strong>menu con i servizi a tendina</strong>. Le pagine che esistono già non vengono toccate; il menu di prima resta in Aspetto → Menu.', 'Crea le pagine e il menu' );
+	$form( 'gestionali', 'Aggiungi i Gestionali', 'Per il sito già fatto: crea la pagina <strong>Gestionali</strong> (sotto Servizi, con i vantaggi del cloud, le due demo e i moduli aggiuntivi), aggiunge la voce nel <strong>menu a tendina</strong>, la scheda nei <strong>Servizi</strong> della home e della pagina Servizi, e il riquadro <strong>«Prova il pannello»</strong> nella pagina Siti web. Le demo vanno caricate nella cartella <code>demo</code> (vedi la Guida). Le versioni precedenti delle pagine restano nelle <strong>Revisioni</strong>.', 'Aggiungi i Gestionali' );
+	$form( 'pagine', 'Crea le pagine', 'Crea le pagine <strong>Chi sono</strong>, <strong>Servizi</strong> (con una pagina per ogni servizio: Social, Siti web, Grafica, Stampa, Gestionali, Formazione) e <strong>Contatti</strong>, già composte con gli elementi MoveOn e i testi da correggere, più il <strong>menu con i servizi a tendina</strong>. Le pagine che esistono già non vengono toccate; il menu di prima resta in Aspetto → Menu.', 'Crea le pagine e il menu' );
 	$form( 'alleggerisci', 'Alleggerisci la home', 'Nella pagina impostata come home: sostituisce «Chi siamo» con la versione breve <strong>Chi sono</strong> (il resto va nella pagina Chi sono) aggiunge <strong>Non sai da dove partire?</strong> dopo i Servizi e porta la <strong>Pausa emozionale</strong> dentro il Chi sono (foto, punto focale e frase; l’elemento Pausa sparisce). La versione precedente resta nelle <strong>Revisioni</strong> della pagina e si può ripristinare.', 'Alleggerisci la home' );
-	$form( 'servizi', 'Metti in ordine i servizi', 'Mette i servizi nell’ordine scelto: <strong>Social, Siti web, Grafica, Stampa</strong>, poi la <strong>Formazione</strong>. Nella <strong>home</strong> la Formazione non ha più la scheda; nella <strong>pagina Servizi</strong> e nel <strong>menu a tendina</strong> resta, in fondo. I testi e le foto delle schede non cambiano; i colori restano al loro posto (il ritmo bianco, blu, grigio non cambia). La versione precedente resta nelle <strong>Revisioni</strong>.', 'Metti in ordine i servizi' );
+	$form( 'servizi', 'Metti in ordine i servizi', 'Mette i servizi nell’ordine scelto: <strong>Social, Siti web, Grafica, Stampa, Gestionali</strong>, poi la <strong>Formazione</strong>. Nella <strong>home</strong> la Formazione non ha più la scheda; nella <strong>pagina Servizi</strong> e nel <strong>menu a tendina</strong> resta, in fondo. I testi e le foto delle schede non cambiano; i colori restano al loro posto (il ritmo bianco, blu, grigio non cambia). La versione precedente resta nelle <strong>Revisioni</strong>.', 'Metti in ordine i servizi' );
 	$form( 'demo', 'Crea la pagina demo', 'Crea una pagina «Home MoveOn» con il modello <strong>MoveOn · pagina intera</strong> e tutte le sezioni della home già compilate, più i progetti di esempio e il menu. Puoi crearla più volte: ogni volta è una pagina nuova.', 'Crea la pagina demo', '<p><label><input type="checkbox" name="home" value="1"> Imposta la pagina come home del sito</label></p>' );
 	$form( 'progetti', 'Crea i progetti di esempio', 'Crea gli 8 progetti di esempio del prototipo in «Progetti portfolio», con le copertine nella Libreria media. Quelli già creati non vengono duplicati.', 'Crea i progetti' );
 	$form( 'menu', 'Crea il menu', 'Crea il menu «MoveOn · menu principale» con le voci Chi siamo, Servizi, Portfolio, Contatti e lo assegna all’header.', 'Crea il menu' );

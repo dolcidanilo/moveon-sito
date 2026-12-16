@@ -16,6 +16,15 @@ function mo_demo(): array {
 	return is_array( $d ) ? $d : array();
 }
 
+/** Utente e password della demo, da mostrare nel sito (riquadro «Prova il pannello»); null se la demo non c'è. */
+function mo_demo_dati_pubblici(): ?array {
+	$d = mo_demo();
+	if ( empty( $d['pagina'] ) || empty( $d['password'] ) || ! get_user_by( 'login', MO_DEMO_UTENTE ) ) {
+		return null;
+	}
+	return array( 'utente' => MO_DEMO_UTENTE, 'password' => (string) $d['password'] );
+}
+
 /** Carica nella Libreria media un'immagine della cartella della demo (una volta sola). */
 function mo_demo_foto( string $file, int $autore ): int {
 	$d    = mo_demo();
@@ -170,12 +179,42 @@ function mo_demo_crea( bool $ripristina = false ): array {
 	update_user_meta( $u->ID, 'mo_marchio', array( 'nome' => 'Studio Dentistico Luce', 'colore' => '#0f766e', 'logo' => $f['icona-luce.png'] ) );
 	if ( $ripristina ) {
 		mo_demo_richieste();
+		// Foto caricate da chi ha provato la demo: si tolgono (restano solo quelle della demo)
+		$tenere = array_map( 'intval', array_values( $f ) );
+		foreach ( get_posts( array( 'post_type' => 'attachment', 'post_status' => 'any', 'numberposts' => 200, 'author' => $u->ID, 'fields' => 'ids' ) ) as $aid ) {
+			if ( ! in_array( (int) $aid, $tenere, true ) ) {
+				wp_delete_attachment( (int) $aid, true );
+			}
+		}
 	}
 	$d           = mo_demo();
 	$d['pagina'] = $pid;
 	update_option( 'mo_pannello_demo', $d, false );
 	return $d;
 }
+
+/*
+ * Ogni notte (alle 4) la demo torna come nuova: la pagina, le richieste di esempio e le foto. La password non cambia,
+ * così i dati di accesso pubblicati nel sito restano validi. Solo se la demo esiste.
+ */
+add_action(
+	'init',
+	function () {
+		if ( ! wp_next_scheduled( 'mo_demo_notte' ) ) {
+			$ora = new DateTime( 'tomorrow 04:00', wp_timezone() );
+			wp_schedule_event( $ora->getTimestamp(), 'daily', 'mo_demo_notte' );
+		}
+	}
+);
+add_action(
+	'mo_demo_notte',
+	function () {
+		if ( mo_demo_dati_pubblici() ) {
+			mo_demo_crea( true );
+		}
+	}
+);
+register_deactivation_hook( MOVEON_FILE, fn() => wp_clear_scheduled_hook( 'mo_demo_notte' ) );
 
 /** Nuova password per l'utente demo. */
 function mo_demo_nuova_password(): string {

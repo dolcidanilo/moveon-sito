@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
 
 const ROOT = path.join(__dirname, '..');
 const versione = (/Version:\s+([\d.]+)/.exec(fs.readFileSync(path.join(ROOT, 'wordpress/moveon-blocks/moveon-blocks.php'), 'utf8')) || [])[1] || '';
-const DATA = '8 dicembre 2026';
+const DATA = '16 dicembre 2026';
 // Passi della parte A già fatti dal cliente (casella spuntata)
 const FATTI = 6;
 
@@ -38,6 +38,7 @@ const parteB = [
   ['Testi tra [parentesi quadre]', 'In tutte le pagine (home, Chi sono, Servizi e le 5 pagine dei servizi, Contatti) le parti tra [quadre] sono da controllare: correggile con parole tue e togli le parentesi.'],
   ['Foto della hero e delle sezioni principali', 'Una per ogni settore della hero (computer <b>1920 × 1080</b> e smartphone <b>1080 × 2340</b>), la foto che si apre nel Chi sono, i Contatti. Le misure giuste sono scritte sotto ogni campo foto. Le foto di serie sono di prova.'],
   ['2–3 lavori veri, presentati bene', '<b>Progetti portfolio</b>: anche lavori datati o piccoli, ripresentati con mockup nuovi e raccontati con sfida, soluzione e risultato (con il permesso dei clienti). Nascondi gli 8 progetti di esempio. Con pochi lavori ti adatto io il Portfolio della home.'],
+  ['Gestionali: pagina e demo', `<b>MoveOn → Strumenti → Aggiungi i Gestionali</b>. Poi, con il File Manager di Aruba, dentro la cartella <b>nuovo</b> crea <b>demo</b> e carica le due cartelle <b>ristorante</b> e <b>dentista</b> dello zip «demo-gestionali». Controlla la pagina: la risposta a «Quanto costa?» è tra [quadre]; se vuoi, metti uno screenshot di ogni demo nella sua card (Foto, 1200 × 750 px).`],
   ['Recensioni: solo vere', `Chiedile subito ad alcuni clienti contenti, sulla <b>scheda Google</b> (dove pesano di più) e per il sito, con questo messaggio:
     <div class="testo"><i>Ciao [nome], spero vada tutto bene! Sto rinnovando il mio sito e vorrei inserire il parere di alcuni clienti con cui ho lavorato bene. Ti andrebbe di scrivermi due o tre righe su com’è andata con [il progetto]? Cosa ti serviva e cosa ti è piaciuto del risultato. Con il tuo permesso pubblicherei il testo con il tuo nome e la tua attività. Grazie mille!</i></div>
     Nel sito sostituisci i segnaposto dell’elemento <b>MoveOn · Recensioni</b>: quelli finti <b>non possono andare online</b>. Se al momento di pubblicare non ne hai almeno 2 vere, togli per ora la sezione Recensioni dalle pagine e la rimettiamo dopo.`],

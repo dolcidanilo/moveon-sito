@@ -2,7 +2,7 @@
 Requires at least: 6.2
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.14.1
+Stable tag: 1.15.0
 License: GPLv2 or later
 
 Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e animazioni del prototipo approvato.
@@ -25,6 +25,14 @@ Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e a
 * Montserrat — SIL Open Font License 1.1
 
 == Changelog ==
+
+= 1.15.0 =
+* Nuovo servizio «Gestionali»: pagina con i vantaggi del cloud, le demo delle prenotazioni per ristoranti e dell'agenda per studi dentistici, i moduli aggiuntivi e le domande frequenti; scheda nei Servizi (home e pagina Servizi) e voce nel menu a tendina. Strumento «Aggiungi i Gestionali» per il sito già fatto.
+* Pagina Siti web: riquadro «Prova il pannello» con nome utente e password della demo del dentista.
+* Punti di forza: ogni card può avere un pulsante (link esterni e demo in una nuova scheda) e una nota.
+* Demo del pannello pubblica: torna come nuova ogni notte, toglie le foto caricate dai visitatori e il suo modulo non manda email.
+* «Cosa realizzo»: etichette con un fondo che si vede anche sul grigio chiaro.
+* Zip «demo-gestionali» con le due demo pronte da caricare (nascoste a Google, con la scritta «Versione dimostrativa»).
 
 = 1.14.1 =
 * Hero sul telefono: in basso si leggono i nomi di tutti i settori (prima solo quello attivo); quello attivo resta più chiaro.

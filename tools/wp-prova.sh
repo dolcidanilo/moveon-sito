@@ -41,6 +41,7 @@ cat > router.php <<'PHP'
 $uri = urldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)); $root = $_SERVER['DOCUMENT_ROOT'];
 if ($uri !== '/' && file_exists($root . $uri) && !is_dir($root . $uri)) return false;
 if (is_dir($root . $uri) && file_exists(rtrim($root . $uri, '/') . '/index.php')) { $_SERVER['SCRIPT_NAME'] = rtrim($uri, '/') . '/index.php'; require rtrim($root . $uri, '/') . '/index.php'; return; }
+if (is_dir($root . $uri) && file_exists(rtrim($root . $uri, '/') . '/index.html')) { header('Content-Type: text/html; charset=utf-8'); readfile(rtrim($root . $uri, '/') . '/index.html'); return; } // demo dei gestionali, come su Aruba
 if (strpos($uri, '/nuovo') === 0) { $_SERVER['SCRIPT_NAME'] = '/nuovo/index.php'; require $root . '/nuovo/index.php'; return; }
 http_response_code(404);
 PHP
@@ -156,6 +157,9 @@ if ( ! get_page_by_path( "prova-pausa-unita" ) ) {
   echo "· Pagina prova-pausa-unita creata\n";
 }
 ' 2>/dev/null
+# Gestionali (1.15.0): pagina, menu, schede, riquadro del pannello; demo nella cartella demo dentro WordPress
+php wpcli.php 'mo_aggiungi_gestionali();' >/dev/null 2>&1 || true
+if [ -d "$REPO/demo-gestionali/demo" ]; then mkdir -p wp/demo && cp -r "$REPO/demo-gestionali/demo/." wp/demo/; fi
 # Servizi tra due sezioni scure, per lo sfondo che cambia scorrendo (1.14.0)
 php wpcli.php '
 if ( ! get_page_by_path( "prova-servizi-scorre" ) ) {

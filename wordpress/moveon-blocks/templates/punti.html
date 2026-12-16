@@ -1,4 +1,4 @@
-{{! PUNTI DI FORZA · anchor sfondo etichetta titolo; punti (titolo, testo, immagine (url, alt, w, h)) }}
+{{! PUNTI DI FORZA · anchor sfondo etichetta titolo; punti (titolo, testo, immagine (url, alt, w, h), pulsante (testo, href, nuova), nota) }}
 <section class="mo-block mo-sec mo-pt" id="{{anchor}}" data-mo-block="punti">
   {{{sfondo}}}
   <div class="mo-wrap mo-sec-head">
@@ -6,6 +6,6 @@
     {{#titolo}}<h2 class="mo-sec-title">{{titolo}}</h2>{{/titolo}}
   </div>
   <div class="mo-wrap mo-pt-grid mo-stagger">
-    {{#punti}}<article class="mo-pt-card">{{#immagine}}<span class="mo-pt-img"><img src="{{url}}" alt="{{alt}}"{{#w}} width="{{w}}" height="{{h}}"{{/w}} loading="lazy" decoding="async"></span>{{/immagine}}<h3>{{titolo}}</h3><p>{{testo}}</p></article>{{/punti}}
+    {{#punti}}<article class="mo-pt-card">{{#immagine}}<span class="mo-pt-img"><img src="{{url}}" alt="{{alt}}"{{#w}} width="{{w}}" height="{{h}}"{{/w}} loading="lazy" decoding="async"></span>{{/immagine}}<h3>{{titolo}}</h3><p>{{testo}}</p>{{#pulsante}}<a class="mo-btn mo-btn-accent mo-pt-btn" href="{{href}}"{{#nuova}} target="_blank" rel="noopener"{{/nuova}}>{{testo}}</a>{{/pulsante}}{{#nota}}<small class="mo-pt-nota">{{nota}}</small>{{/nota}}</article>{{/punti}}
   </div>
 </section>

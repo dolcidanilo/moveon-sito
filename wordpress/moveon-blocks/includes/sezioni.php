@@ -76,6 +76,9 @@ function mo_sezioni_def( array $d ): array {
 						mo_p_text( 'titolo', 'Titolo', '', '' ),
 						mo_p_area( 'testo', 'Testo', 'Una o due frasi.', '' ),
 						mo_p_img( 'immagine', 'Foto (facoltativa)', 'JPG o PNG. Stessa forma su computer e telefono.', '', mo_misure_foto()['punti'] ),
+						mo_p_text( 'pulsante', 'Pulsante (facoltativo)', 'Es. «Prova la demo». Vuoto = niente pulsante.', '' ),
+						mo_p_text( 'link', 'Pulsante: porta a', 'Es. /demo/ristorante/ (si apre in una nuova scheda) oppure /contatti/.', '' ),
+						mo_p_text( 'nota', 'Nota sotto il pulsante (facoltativa)', 'Riga piccola. {utente-demo} e {password-demo} diventano i dati della demo del pannello.', '' ),
 					),
 					$d['punti']['punti'],
 					'Trascinale per cambiare l’ordine.'
@@ -290,7 +293,25 @@ function mo_render_punti( $atts ): string {
 	$punti = array();
 	foreach ( mo_group( $a['punti'] ) as $p ) {
 		$img     = absint( $p['immagine'] ?? 0 ) ? mo_image( $p['immagine'], '', 'large' ) : null;
-		$punti[] = array( 'titolo' => mo_text( $p['titolo'] ?? '' ), 'testo' => mo_text( $p['testo'] ?? '' ), 'immagine' => $img );
+		$card    = array( 'titolo' => mo_text( $p['titolo'] ?? '' ), 'testo' => mo_text( $p['testo'] ?? '' ), 'immagine' => $img, 'pulsante' => null, 'nota' => '' );
+		$nota    = mo_text( $p['nota'] ?? '' );
+		$testo   = mo_text( $p['pulsante'] ?? '' );
+		$link    = mo_text( $p['link'] ?? '' );
+		$demo    = mo_demo_dati_pubblici();
+		$usa     = str_contains( $nota . $link, '{utente-demo}' ) || str_contains( $nota . $link, '{password-demo}' ) || str_contains( $link, 'dentista-demo' );
+		if ( $usa && ! $demo ) {
+			$testo = ''; // la demo del pannello non c'è (o è stata tolta): niente pulsante né credenziali
+			$nota  = '';
+		}
+		if ( $demo ) {
+			$nota = strtr( $nota, array( '{utente-demo}' => $demo['utente'], '{password-demo}' => $demo['password'] ) );
+		}
+		if ( '' !== $testo && '-' !== $testo && '' !== $link ) {
+			$href             = mo_href( $link );
+			$card['pulsante'] = array( 'testo' => $testo, 'href' => $href, 'nuova' => ! str_starts_with( $link, '#' ) && ! str_starts_with( $link, '/contatti' ) );
+		}
+		$card['nota'] = '-' === $nota ? '' : $nota;
+		$punti[]      = $card;
 	}
 	return MO_Tpl::render( 'punti', array_merge( mo_testa_sezione( $a, mo_anchor( $a['anchor'], 'punti-di-forza' ) ), array( 'punti' => $punti ) ) );
 }

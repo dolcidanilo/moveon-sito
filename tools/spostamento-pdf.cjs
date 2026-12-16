@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
 
 const ROOT = path.join(__dirname, '..');
 const versione = (/Version:\s+([\d.]+)/.exec(fs.readFileSync(path.join(ROOT, 'wordpress/moveon-blocks/moveon-blocks.php'), 'utf8')) || [])[1] || '';
-const DATA = '8 dicembre 2026';
+const DATA = '16 dicembre 2026';
 // Passi già fatti (casella spuntata)
 const FATTI = 0;
 
@@ -25,7 +25,7 @@ const parti = [
   ]],
   ['Il giorno dello spostamento', 'Circa 1–2 ore. Il sito resta offline solo per pochi minuti. Lo facciamo insieme in chat: a ogni passo mi mandi uno screenshot e ti dico il successivo. Meglio la sera o nel fine settimana.', [
     ['Crea la copia del sito nuovo con Duplicator', 'Su <b>/nuovo</b>: Plugin → Aggiungi nuovo → <b>«Duplicator»</b> (gratuito) → Installa → Attiva. Poi <b>Duplicator → Backups</b> (in alcune versioni «Packages») → crea un nuovo backup e scarica sul computer i <b>due file</b>: l’archivio (.zip) e <b>installer.php</b>.'],
-    ['Metti da parte il sito attuale', 'File Manager di Aruba: crea la cartella <b>vecchio-sito</b> e spostaci dentro i file del sito attuale che ti indico io. <b>Mai</b> la cartella <b>nuovo</b>. Da qui in poi il sito è offline.'],
+    ['Metti da parte il sito attuale', 'File Manager di Aruba: crea la cartella <b>vecchio-sito</b> e spostaci dentro i file del sito attuale che ti indico io. <b>Mai</b> la cartella <b>nuovo</b> (dentro ci sono anche le demo dei gestionali, che viaggiano con il sito). Da qui in poi il sito è offline.'],
     ['Carica i due file', 'Nella cartella principale (dove prima c’era il sito attuale) carica l’archivio e <b>installer.php</b>.'],
     ['Avvia l’installazione', 'Apri <b>https://www.moveonstudio.it/installer.php</b> e inserisci i dati del <b>database nuovo</b>. Come indirizzo del sito: <b>https://www.moveonstudio.it</b>. Duplicator copia tutto e corregge da solo gli indirizzi da /nuovo alla radice.'],
     ['Entra e fai pulizia', 'Accedi a WordPress (stesso utente e password di /nuovo). Duplicator propone di <b>rimuovere i file di installazione</b>: confermalo, è importante per la sicurezza.'],
@@ -36,7 +36,7 @@ const parti = [
   ['Subito dopo: i controlli', 'Li facciamo insieme prima di dire «fatto».', [
     ['Tutte le pagine, su computer e telefono', 'Home, Chi sono, Servizi e le 5 pagine dei servizi, Progetti, Contatti. Le foto si vedono, i link portano alle pagine giuste.'],
     ['Modulo contatti', 'Una prova dal sito in una finestra in incognito: la richiesta arriva su info@moveonstudio.it (e sul tuo Gmail) e compare in <b>Richieste dal sito</b>.'],
-    ['Pannello clienti e demo del dentista', 'Ora l’indirizzo è <b>www.moveonstudio.it/gestione/?per=dentista-demo</b>.'],
+    ['Pannello clienti e demo', 'Il pannello del dentista ora è su <b>www.moveonstudio.it/gestione/?per=dentista-demo</b>; le demo dei gestionali su <b>/demo/ristorante/</b> e <b>/demo/dentista/</b>.'],
     ['Statistiche e indirizzi vecchi', 'Google Analytics → <b>Tempo reale</b>: dopo aver accettato i cookie ti vedi. Un indirizzo del sito vecchio porta alla pagina nuova.'],
     ['iubenda', 'Aggiorna la policy: aggiungi <b>Google Analytics</b> e il <b>modulo contatti</b>. Controlla che il banner dei cookie compaia.'],
   ]],
