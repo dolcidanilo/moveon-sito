@@ -501,6 +501,13 @@ $vc14 = array_column( $GLOBALS['mo_vc'], null, 'base' );
 check( 'Pausa emozionale: non si può più aggiungere da WPBakery (deprecata), le altre sezioni sì', '1.14.0' === ( $vc14['mo_pausa']['deprecated'] ?? '' ) && ! isset( $vc14['mo_chi_breve']['deprecated'] ) && false === ( $vc14['mo_hero']['show_settings_on_create'] ?? null ) );
 check( 'Numero di telefono di serie: quello dedicato a MoveOn', '+39 329 038 9954' === mo_defaults()['settings']['telefono'] && '+39 329 038 9954' === mo_defaults()['settings']['whatsapp'] );
 
+// 1.15.1: scheda finale dei Servizi nascosta di serie (si riaccende), colore «Blu notte»
+$sv151 = do_shortcode( '[mo_servizi]' );
+$sv151b = do_shortcode( '[mo_servizi finale="si" finale_frase="Frase di prova"]' );
+check( 'Servizi: scheda finale nascosta di serie, visibile con «Scheda finale: Visibile»', ! str_contains( $sv151, 'mo-svc-end' ) && str_contains( $sv151b, 'mo-svc-end' ) && str_contains( $sv151b, 'Frase di prova' ) );
+$sv151c = do_shortcode( '[mo_servizi servizi="' . rawurlencode( wp_json_encode( array( array( 'nome' => 'A', 'colore' => 'notte' ) ) ) ) . '"]' );
+check( 'Servizi: colore «Blu notte» per le schede', str_contains( $sv151c, 'mo-t-navy mo-t-notte' ) );
+
 // 1.15.0: Gestionali, card con pulsante, demo del pannello pubblica
 $g15 = mo_pagina_pronta( 'gestionali' );
 check( 'Gestionali: pagina sotto Servizi con i vantaggi del cloud, le due demo e i moduli aggiuntivi', $g15 && str_ends_with( (string) get_permalink( $g15 ), '/servizi/gestionali/' ) && str_contains( stripslashes( rawurldecode( $g15->post_content ) ), '/demo/ristorante/' ) && str_contains( stripslashes( rawurldecode( $g15->post_content ) ), '/demo/dentista/' ) && str_contains( rawurldecode( $g15->post_content ), 'Studi associati' ) );

@@ -261,8 +261,11 @@ img,svg{max-width:100%}
 .mo-svc-lead{margin:0 0 28px;max-width:42ch;font-size:18px;line-height:30px}
 .mo-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .mo-chips li{padding:8px 14px;border-radius:999px;font:600 14px/20px var(--mo-font);background:var(--mo-brand-tint);color:var(--mo-chip-ink)}
-.mo-t-light{--mo-art:var(--mo-link);--mo-art-soft:var(--mo-brand-tint);--mo-bg-panel:var(--mo-surface);background:var(--mo-surface);color:var(--mo-body);border-color:var(--mo-svc-bordo,var(--mo-border))}
-.mo-t-alt{--mo-art:var(--mo-link);--mo-art-soft:var(--mo-brand-tint);--mo-bg-panel:var(--mo-surface-alt);background:var(--mo-surface-alt);color:var(--mo-body);border-color:var(--mo-svc-bordo,var(--mo-border))}
+/* Colori delle schede: fissi, uguali con il tema chiaro e con quello scuro (prima «Bianco» e «Grigio» col tema scuro
+   diventavano blu come «Navy» e la scelta non si vedeva). Le schede chiare hanno sempre testi da fondo chiaro. */
+.mo-block.mo-block.mo-block.mo-block.mo-block .mo-svc-panel:is(.mo-t-light,.mo-t-alt){--mo-ink:var(--mo-c1);--mo-body:var(--mo-c9);--mo-muted:#64748b;--mo-link:var(--mo-c3);--mo-chip-ink:var(--mo-c3-scuro);--mo-brand-tint:var(--mo-c3-tenue);--mo-border:#e2e8f0;color-scheme:light}
+.mo-t-light{--mo-art:var(--mo-link);--mo-art-soft:var(--mo-brand-tint);--mo-bg-panel:var(--mo-c7);background:var(--mo-c7);color:var(--mo-body);border-color:var(--mo-svc-bordo,var(--mo-border))}
+.mo-t-alt{--mo-art:var(--mo-link);--mo-art-soft:var(--mo-c7);--mo-bg-panel:#e2e8f0;background:#e2e8f0;color:var(--mo-body);border-color:var(--mo-svc-bordo,var(--mo-border))}
 .mo-t-light .mo-svc-title,.mo-t-alt .mo-svc-title{color:var(--mo-ink)}
 /* Etichette delle schede chiare: il celeste tenue sul grigio chiaro non si vedeva (1.14.0) */
 .mo-block.mo-block .mo-svc-panel:is(.mo-t-light,.mo-t-alt) .mo-chips li{background:color-mix(in srgb,var(--mo-c1) 12%,transparent);color:var(--mo-c1)}
@@ -272,6 +275,7 @@ img,svg{max-width:100%}
 .mo-t-navy{--mo-art:var(--mo-c4);--mo-art-soft:rgba(96,165,250,.14);--mo-bg-panel:var(--mo-navy);background:var(--mo-navy);color:var(--mo-c10)}
 .mo-t-navy .mo-svc-title{color:var(--mo-c7)}
 .mo-t-navy .mo-chips li{background:rgba(255,255,255,.08);color:#e2e8f0}
+.mo-t-notte{--mo-bg-panel:var(--mo-c2);background:var(--mo-c2)}
 .mo-s{fill:none;stroke:var(--mo-art);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .mo-f{fill:var(--mo-art)}
 .mo-soft{fill:var(--mo-art-soft)}
@@ -309,6 +313,9 @@ img,svg{max-width:100%}
 .mo-h-scroll .mo-svc-hud.mo-is-on{opacity:1}
 .mo-hud-count{min-width:3.2em;font-weight:800;color:var(--mo-link)}
 .mo-hud-bar{display:block;width:120px;height:3px;border-radius:2px;background:var(--mo-border);overflow:hidden}
+/* Parte ancora da riempire: bianca quando il riquadro è blu (tema scuro), grigia quando è chiaro */
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .mo-hud-bar{background:var(--mo-c7)} }
+:root[data-theme="dark"] .mo-hud-bar{background:var(--mo-c7)}
 .mo-hud-bar i{display:block;height:100%;background:var(--mo-brand);transform:scaleX(0);transform-origin:left}
 
 /* Pulsanti a segmenti (filtri del carosello e della pagina Progetti) */

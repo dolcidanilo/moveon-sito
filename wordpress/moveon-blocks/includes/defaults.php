@@ -127,6 +127,7 @@ function mo_defaults(): array {
 				array( 'nome' => 'Stampa e allestimenti', 'link' => '/servizi/stampa/', 'beneficio' => 'Fornitori scelti in 25 anni: qualità alta, prezzi giusti e un solo referente.', 'voci' => "Stampa di ogni tipo\nInsegne e affissioni\nStand per le fiere\nDistribuzione di volantini\nMateriali speciali\nSMS ed email promozionali", 'parola_sfondo' => '360°', 'colore' => 'blu', 'illustrazione' => 'rete' ),
 				array( 'nome' => 'Gestionali', 'link' => '/servizi/gestionali/', 'beneficio' => 'Prenotazioni e agenda online per ristoranti e studi dentistici: niente da installare, sempre aggiornati, da provare subito.', 'voci' => "Prenotazioni per ristoranti\nAgenda per studi dentistici\nIn cloud, dal browser\nAccesso ovunque\nBackup automatici\nDemo da provare", 'parola_sfondo' => 'Cloud', 'colore' => 'navy', 'illustrazione' => 'app' ),
 			),
+			'finale'         => 'no', // scheda finale dopo i servizi: tolta su richiesta del cliente (1.15.1), si riaccende dall'elemento
 			'finale_frase'   => 'Hai un’idea? Le do forma io.',
 			'pulsante_testo' => 'Contattami Ora',
 			'pulsante_link'  => '#contatti',

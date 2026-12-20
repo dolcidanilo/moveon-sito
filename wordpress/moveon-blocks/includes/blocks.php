@@ -232,7 +232,7 @@ function mo_blocks(): array {
 	$d     = mo_defaults();
 	$stili = array( 'Navy' => 'navy', 'Blu' => 'blu', 'Blu chiaro' => 'bluchiaro', 'Riempita con foto' => 'foto' );
 	$icone = array( 'Orologio (esperienza)' => 'orologio', 'Bussola (consulenza)' => 'bussola', 'Rete (contatti, partner)' => 'rete', 'Scatola (servizio completo)' => 'scatola', 'Lampadina (idee)' => 'lampadina', 'Stella (qualità)' => 'stella', 'Cuore (passione)' => 'cuore', 'Grafico (risultati)' => 'grafico' );
-	$colori = array( 'Bianco' => 'bianco', 'Grigio chiaro' => 'grigio', 'Blu' => 'blu', 'Navy' => 'navy' );
+	$colori = array( 'Bianco' => 'bianco', 'Grigio chiaro' => 'grigio', 'Blu' => 'blu', 'Navy' => 'navy', 'Blu notte' => 'notte' );
 	$illu  = array( 'Identità (rombo e cerchio)' => 'identita', 'Web (finestra con cursore)' => 'web', 'Social (telefono e cuori)' => 'social', 'App (sito che diventa app)' => 'app', 'Rete (pianeti in orbita)' => 'rete', 'Formazione (livelli)' => 'formazione' );
 	$simboli = array( 'Automatica' => '' );
 	foreach ( mo_simboli_garanzie() as $k => $v ) {
@@ -341,7 +341,8 @@ function mo_blocks(): array {
 			'params' => array(
 				mo_p_text( 'etichetta', 'Etichetta in alto', '', 'Testi', $d['servizi']['etichetta'] ),
 				mo_p_area( 'apertura', 'Frase di apertura', '', 'Testi', $d['servizi']['apertura'] ),
-				mo_p_text( 'finale_frase', 'Frase finale', 'L’ultima scheda, dopo i servizi.', 'Testi', $d['servizi']['finale_frase'] ),
+				mo_p_drop( 'finale', 'Scheda finale', array( 'Nascosta' => 'no', 'Visibile' => 'si' ), $d['servizi']['finale'], 'L’ultima scheda dopo i servizi, con la frase e il pulsante qui sotto.' ),
+				mo_p_text( 'finale_frase', 'Frase finale', 'Il testo della scheda finale (se è visibile).', 'Testi', $d['servizi']['finale_frase'] ),
 				mo_p_text( 'pulsante_testo', 'Pulsante finale: testo', 'Scrivi - (un trattino) per non mostrarlo.', 'Testi', $d['servizi']['pulsante_testo'] ),
 				mo_p_text( 'pulsante_link', 'Pulsante finale: porta a', '', 'Testi', $d['servizi']['pulsante_link'] ),
 				mo_p_group(
@@ -614,7 +615,7 @@ function mo_render_pausa( $atts ): string {
 
 function mo_render_servizi( $atts ): string {
 	$a       = mo_atts( 'servizi', $atts );
-	$toni    = array( 'bianco' => 'mo-t-light', 'grigio' => 'mo-t-alt', 'blu' => 'mo-t-blue', 'navy' => 'mo-t-navy' );
+	$toni    = array( 'bianco' => 'mo-t-light', 'grigio' => 'mo-t-alt', 'blu' => 'mo-t-blue', 'navy' => 'mo-t-navy', 'notte' => 'mo-t-navy mo-t-notte' );
 	$validi  = array( 'identita', 'web', 'social', 'app', 'rete', 'formazione' );
 	$servizi = array();
 	foreach ( mo_group( $a['servizi'] ) as $s ) {
@@ -643,6 +644,7 @@ function mo_render_servizi( $atts ): string {
 			'servizi'      => $servizi,
 			'totale'       => count( $servizi ),
 			'primo_nome'   => $servizi[0]['nome'] ?? '',
+			'finale'       => 'si' === $a['finale'],
 			'finale_frase' => mo_text( $a['finale_frase'] ),
 			'pulsante'     => '' !== $btn ? array( 'testo' => $btn, 'href' => mo_href( $a['pulsante_link'] ) ) : null,
 		)

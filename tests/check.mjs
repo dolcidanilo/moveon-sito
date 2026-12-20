@@ -1023,6 +1023,24 @@ const hzShim = (hz) => `(() => { let q = []; setInterval(() => { const t = perfo
   await page.close();
 }
 
+/* ---------------- 1.15.1: colori delle schede dei Servizi fissi, scheda finale nascosta, barra del riquadro ---------------- */
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'dark' });
+  const page = await ctx.newPage();
+  await page.goto(URL, { waitUntil: 'load' });
+  await page.waitForTimeout(800);
+  const sv = await page.evaluate(() => ({
+    fine: !!document.querySelector('.mo-svc-end'),
+    chiare: [...document.querySelectorAll('.mo-svc-panel.mo-t-light, .mo-svc-panel.mo-t-alt')].map((x) => [getComputedStyle(x).backgroundColor, getComputedStyle(x.querySelector('.mo-svc-title')).color]),
+    navy: getComputedStyle(document.querySelector('.mo-svc-panel.mo-t-navy')).backgroundColor,
+    traccia: getComputedStyle(document.querySelector('.mo-hud-bar')).backgroundColor,
+  }));
+  check('Servizi: la scheda finale «Hai un’idea?» non c’è più (di serie è nascosta)', !sv.fine, JSON.stringify(sv.fine));
+  check('Servizi (tema scuro): «Bianco» e «Grigio chiaro» restano chiari, con titoli blu, e diversi da «Navy»', sv.chiare.length > 1 && sv.chiare.every(([bg, t]) => /^rgb\((244, 245, 247|226, 232, 240)\)$/.test(bg) && t === 'rgb(34, 58, 184)') && sv.chiare.every(([bg]) => bg !== sv.navy), JSON.stringify(sv));
+  check('Servizi (tema scuro): nel riquadro «1 / 5» la parte della barra da riempire è bianca', sv.traccia === 'rgb(244, 245, 247)', sv.traccia);
+  await ctx.close();
+}
+
 /* ---------------- Foto per smartphone (1.13.0) ---------------- */
 {
   const nomi = () => ({

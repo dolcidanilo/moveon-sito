@@ -2,7 +2,7 @@
 Requires at least: 6.2
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.15.0
+Stable tag: 1.15.1
 License: GPLv2 or later
 
 Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e animazioni del prototipo approvato.
@@ -25,6 +25,11 @@ Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e a
 * Montserrat — SIL Open Font License 1.1
 
 == Changelog ==
+
+= 1.15.1 =
+* Servizi: il colore scelto per ogni scheda si vede anche con il tema scuro del telefono o del computer (prima «Bianco» e «Grigio chiaro» diventavano blu come «Navy»). «Grigio chiaro» è un grigio che si distingue dal bianco. Nuovo colore «Blu notte».
+* Servizi: la scheda finale («Hai un'idea?…») è nascosta di serie; si riaccende dall'elemento, scheda Testi → «Scheda finale: Visibile».
+* Servizi: nel riquadro «1 / 5» la parte della barra ancora da riempire è bianca con il tema scuro.
 
 = 1.15.0 =
 * Nuovo servizio «Gestionali»: pagina con i vantaggi del cloud, le demo delle prenotazioni per ristoranti e dell'agenda per studi dentistici, i moduli aggiuntivi e le domande frequenti; scheda nei Servizi (home e pagina Servizi) e voce nel menu a tendina. Strumento «Aggiungi i Gestionali» per il sito già fatto.

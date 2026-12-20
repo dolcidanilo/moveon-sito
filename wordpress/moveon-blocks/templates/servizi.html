@@ -1,4 +1,4 @@
-{{! SERVIZI · anchor etichetta apertura totale primo_nome finale_frase; servizi (nome, beneficio, voci, link, tono, immagine (url, alt, w, h), art_key, art, parola_sfondo); pulsante (testo, href); sfondo = immagine di sfondo (scheda Sfondo) }}
+{{! SERVIZI · anchor etichetta apertura totale primo_nome finale (vero = scheda finale visibile) finale_frase; servizi (nome, beneficio, voci, link, tono, immagine (url, alt, w, h), art_key, art, parola_sfondo); pulsante (testo, href); sfondo = immagine di sfondo (scheda Sfondo) }}
 <section class="mo-block mo-svc" id="{{anchor}}" aria-labelledby="{{anchor}}-titolo" data-mo-block="servizi" data-mo-pin="h">
   {{{sfondo}}}
   <div class="mo-svc-track">
@@ -22,10 +22,12 @@
     </article>
     {{/servizi}}
 
+    {{#finale}}
     <div class="mo-svc-panel mo-t-alt mo-svc-end">
       <p class="mo-statement">{{finale_frase}}</p>
       {{#pulsante}}<a class="mo-btn mo-btn-accent mo-magnetic" href="{{href}}">{{testo}}</a>{{/pulsante}}
     </div>
+    {{/finale}}
   </div>
   <div class="mo-svc-hud" aria-hidden="true"><span class="mo-hud-count">1 / {{totale}}</span><span class="mo-hud-name">{{primo_nome}}</span><span class="mo-hud-bar"><i></i></span></div>
   <div class="mo-svc-dots" aria-hidden="true"></div>
