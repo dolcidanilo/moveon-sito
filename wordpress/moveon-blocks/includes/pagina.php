@@ -302,7 +302,8 @@ add_action(
 
 /**
  * Tema del sito: «auto» segue il telefono o il computer di chi guarda (chiaro o scuro), «chiaro» e «scuro» restano
- * sempre uguali. Anteprima con ?mo_tema=chiaro|scuro|auto. Senza scelta vale la vecchia casella «Tema scuro automatico».
+ * sempre uguali. Anteprima con ?mo_tema=chiaro|scuro|auto. Senza scelta: «scuro» (o «chiaro» se la vecchia casella
+ * «Tema scuro automatico» era stata spenta).
  */
 function mo_tema_sito(): string {
 	$validi    = array( 'auto', 'chiaro', 'scuro' );
@@ -315,7 +316,7 @@ function mo_tema_sito(): string {
 	if ( in_array( $t, $validi, true ) ) {
 		return $t;
 	}
-	return empty( $s['tema_scuro'] ) ? 'chiaro' : 'auto';
+	return empty( $s['tema_scuro'] ) ? 'chiaro' : 'scuro'; // di serie: sempre scuro (la versione che il cliente ha approvato)
 }
 
 /** Attributo data-theme dell'<html>. Le pagine con un marchio proprio (es. la demo del dentista) non diventano mai scure per forza. */

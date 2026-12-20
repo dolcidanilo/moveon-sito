@@ -72,6 +72,8 @@ eval($argv[1]);
 PHP
 php wpcli.php '
 update_option("permalink_structure", "/%postname%/");
+// I controlli provano sia il tema chiaro sia quello scuro: qui il sito segue il browser di prova (di serie è «Sempre scuro»)
+$mo_s = get_option( "moveon_settings", array() ); $mo_s = is_array( $mo_s ) ? $mo_s : array(); $mo_s["tema"] = "auto"; update_option( "moveon_settings", $mo_s );
 if ( ! is_plugin_active("moveon-blocks/moveon-blocks.php") ) { activate_plugin("moveon-blocks/moveon-blocks.php"); }
 flush_rewrite_rules();
 ' 2>/dev/null
@@ -166,6 +168,14 @@ if ( ! get_page_by_path( "prova-servizi-scorre" ) ) {
   $id = wp_insert_post( array( "post_type" => "page", "post_status" => "publish", "post_title" => "Prova servizi scorre", "post_name" => "prova-servizi-scorre", "post_content" => mo_riga( "[mo_carosello]" ) . mo_riga( "[mo_servizi]" ) . mo_riga( "[mo_contatti]" ) ) );
   update_post_meta( $id, "_wp_page_template", "moveon-pagina-intera" );
   echo "· Pagina prova-servizi-scorre creata\n";
+}
+' 2>/dev/null
+# Contatti su sfondo bianco con «Testi scuri» (1.16.1)
+php wpcli.php '
+if ( ! get_page_by_path( "prova-contatti-bianco" ) ) {
+  $id = wp_insert_post( array( "post_type" => "page", "post_status" => "publish", "post_title" => "Prova contatti bianco", "post_name" => "prova-contatti-bianco", "post_content" => mo_riga( "[mo_servizi]" ) . mo_riga( "[mo_contatti sfondo_colore=\"#ffffff\" sfondo_testi=\"scuri\"]" ) ) );
+  update_post_meta( $id, "_wp_page_template", "moveon-pagina-intera" );
+  echo "· Pagina prova-contatti-bianco creata\n";
 }
 ' 2>/dev/null
 # Foto per smartphone (1.13.0): ogni foto ha la sua versione per il telefono

@@ -803,7 +803,7 @@ const hzShim = (hz) => `(() => { let q = []; setInterval(() => { const t = perfo
   check('Non sai da dove partire?: gerarchia (titolo blu notte, virgolette gialle, consigli blu con scritte bianche, pulsante giallo)', [et.chiara, et.scura].every((x) => x.titolo === 'rgb(24, 35, 67)' && x.virg === 'rgb(245, 158, 11)' && x.voce === 'rgb(34, 58, 184)' && x.voceTesto === 'rgb(244, 245, 247)' && x.btn === 'rgb(245, 158, 11)'), JSON.stringify(et));
   const pu = await page.evaluate(() => { const cs = (s) => getComputedStyle(document.querySelector(s)); return { cta: cs('.mo-header-cta').backgroundColor, ctaT: cs('.mo-header-cta').color, invia: cs('.mo-ct-form .mo-btn').backgroundColor, inviaT: cs('.mo-ct-form .mo-btn').color, barra: cs('.mo-progress').backgroundColor }; });
   check('«Richiedi Preventivo» con gli stessi colori di «Invia Richiesta»; barra di avanzamento gialla', pu.cta === pu.invia && pu.ctaT === pu.inviaT && pu.cta === 'rgb(245, 158, 11)' && pu.barra === 'rgb(245, 158, 11)', JSON.stringify(pu));
-  check('Contatti: linea verticale e bordi delle icone chiari, visibili sul blu', /rgba\(244, 245, 247/.test(k.side) && /rgba\(244, 245, 247/.test(k.item), `${k.side} · ${k.item}`);
+  check('Contatti: linea verticale e bordi delle icone chiari, visibili sul blu', [k.side, k.item].every((x) => /rgba\(244, 245, 247, 0\.28\)|color\(srgb 0\.956863 0\.960784 0\.968627 \/ 0\.28\)/.test(x)), `${k.side} · ${k.item}`);
   check('Footer: linea leggera larga quanto i contenuti, non a tutto schermo', k.linea.w === k.linea.contenuto && /rgba\(244, 245, 247, 0\.16\)/.test(k.linea.colore) && k.bordoFooter === '0px', JSON.stringify(k.linea) + ' ' + k.bordoFooter);
   await ctx.close();
 }
@@ -1051,6 +1051,20 @@ const hzShim = (hz) => `(() => { let q = []; setInterval(() => { const t = perfo
   const t3 = await pl.evaluate(() => document.documentElement.dataset.theme || '');
   await ctxL.close();
   check('Tema del sito: «Sempre chiaro» e «Sempre scuro» non dipendono dal telefono o dal computer; la demo del dentista non diventa scura per forza', t1[0] === 'light' && t1[1] === 'rgb(244, 245, 247)' && t2[0] === 'dark' && t2[1] === 'rgb(34, 58, 184)' && t3 === '', JSON.stringify({ t1, t2, t3 }));
+  await ctx.close();
+}
+
+/* ---------------- 1.16.1: Contatti su sfondo chiaro con «Testi scuri» ---------------- */
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'dark' });
+  const page = await ctx.newPage();
+  await page.goto(URL + 'prova-contatti-bianco/?mo_tema=scuro', { waitUntil: 'load' });
+  await page.waitForTimeout(600);
+  const c = await page.evaluate(() => { const g = (s, p = 'color') => getComputedStyle(document.querySelector(s))[p]; return { titolo: g('.mo-ct-big'), etichetta: g('.mo-contact .mo-overline-h2'), lato: g('.mo-ct-side-title'), voce: g('.mo-ct-label'), campo: g('.mo-fld label'), input: g('.mo-fld input', 'backgroundColor') }; });
+  check('Contatti su sfondo bianco con «Testi scuri» (anche col tema scuro): titolo, etichette, pulsanti e modulo scuri e leggibili', c.titolo === 'rgb(34, 58, 184)' && c.etichetta === 'rgb(37, 99, 235)' && c.lato === 'rgb(34, 58, 184)' && c.voce === 'rgb(34, 58, 184)' && c.campo === 'rgb(24, 35, 67)' && c.input === 'rgb(244, 245, 247)', JSON.stringify(c));
+  await page.goto(URL + '?mo_tema=scuro', { waitUntil: 'load' });
+  const d = await page.evaluate(() => [getComputedStyle(document.querySelector('.mo-ct-big')).color, getComputedStyle(document.querySelector('.mo-fld input')).backgroundColor]);
+  check('Contatti di serie: restano blu con i testi chiari', d[0] === 'rgb(244, 245, 247)' && d[1] === 'rgb(24, 35, 67)', JSON.stringify(d));
   await ctx.close();
 }
 

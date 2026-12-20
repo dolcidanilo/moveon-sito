@@ -2,7 +2,7 @@
 Requires at least: 6.2
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.16.0
+Stable tag: 1.16.1
 License: GPLv2 or later
 
 Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e animazioni del prototipo approvato.
@@ -25,6 +25,10 @@ Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e a
 * Montserrat — SIL Open Font License 1.1
 
 == Changelog ==
+
+= 1.16.1 =
+* Contatti: con uno sfondo chiaro e «Testi scuri» diventano scuri anche il titolo, l'etichetta, «Preferisci parlarmi subito?», i pulsanti e il modulo (campi chiari). Valgono anche i colori di titoli, testi ed etichette scelti nella scheda Sfondo.
+* Colori del sito: di serie «Sempre scuro», cioè la versione che si vede con il tema scuro, uguale per tutti. Si cambia in Impostazioni → Opzioni.
 
 = 1.16.0 =
 * Impostazioni → «Colori del sito: chiaro o scuro»: Sempre chiaro, Sempre scuro o Segue il telefono o il computer (come prima). Con «Sempre» tutti vedono gli stessi colori. Anteprima con ?mo_tema=chiaro o ?mo_tema=scuro. Al posto della casella «Tema scuro automatico» (la scelta fatta lì resta).

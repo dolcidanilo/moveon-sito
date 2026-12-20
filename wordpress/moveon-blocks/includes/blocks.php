@@ -95,7 +95,7 @@ function mo_p_sfondo(): array {
 	}
 	return array(
 		mo_p( 'colorpicker', 'sfondo_colore', 'Colore di sfondo (facoltativo)', 'Sostituisce il colore della sezione. I colori del sito, numerati, sono in MoveOn → Colori. Lascia vuoto per il colore originale.', 'Sfondo' ),
-		mo_p_drop( 'sfondo_testi', 'Stile dei testi e delle card', array( 'Automatico (come la sezione)' => '', 'Chiari, per sfondi scuri' => 'chiari', 'Scuri, per sfondi chiari' => 'scuri' ), '', 'Se cambi il colore di sfondo, scegli i testi adatti perché restino leggibili. Funziona sulle sezioni chiare (Nastro, Chi siamo, Servizi, Portfolio, Garanzie); Hero, Pausa e Contatti hanno già testi chiari.', 'Sfondo' ),
+		mo_p_drop( 'sfondo_testi', 'Stile dei testi e delle card', array( 'Automatico (come la sezione)' => '', 'Chiari, per sfondi scuri' => 'chiari', 'Scuri, per sfondi chiari' => 'scuri' ), '', 'Se cambi il colore di sfondo, scegli i testi adatti perché restino leggibili. Funziona su tutte le sezioni tranne Hero e Pausa, che stanno sempre sopra una foto e hanno testi chiari.', 'Sfondo' ),
 		mo_p( 'colorpicker', 'colore_titoli', 'Colore dei titoli (facoltativo)', 'Titoli e frasi grandi della sezione. Lascia vuoto per il colore automatico.', 'Sfondo' ),
 		mo_p( 'colorpicker', 'colore_testi', 'Colore dei testi (facoltativo)', 'Paragrafi, frasi sotto i titoli, note. Lascia vuoto per il colore automatico.', 'Sfondo' ),
 		mo_p( 'colorpicker', 'colore_etichette', 'Colore di etichette e link (facoltativo)', 'Il piccolo titolo in maiuscolo sopra la sezione, i link e i numeri. Lascia vuoto per il blu del sito.', 'Sfondo' ),

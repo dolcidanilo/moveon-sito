@@ -395,8 +395,8 @@ function mo_admin_impostazioni(): void {
 			<tr><th>Richieste del modulo</th><td><label><input type="checkbox" name="mo[salva_richieste]" value="1" <?php checked( ! empty( $s['salva_richieste'] ) ); ?>> Salva una copia di ogni richiesta in «Richieste dal sito» (utile se un’email non arriva)</label></td></tr>
 			<tr><th>Colori del sito: chiaro o scuro</th><td>
 				<?php $mo_tema = mo_tema_sito(); ?>
-				<label><input type="radio" name="mo[tema]" value="chiaro" <?php checked( 'chiaro', $mo_tema ); ?>> <strong>Sempre chiaro</strong>: tutti vedono gli stessi colori, qualunque sia l’impostazione del loro telefono o computer</label><br>
-				<label><input type="radio" name="mo[tema]" value="scuro" <?php checked( 'scuro', $mo_tema ); ?>> <strong>Sempre scuro</strong>: tutti vedono la versione con gli sfondi blu</label><br>
+				<label><input type="radio" name="mo[tema]" value="scuro" <?php checked( 'scuro', $mo_tema ); ?>> <strong>Sempre scuro</strong>: tutti vedono la versione con gli sfondi blu (di serie)</label><br>
+				<label><input type="radio" name="mo[tema]" value="chiaro" <?php checked( 'chiaro', $mo_tema ); ?>> <strong>Sempre chiaro</strong>: tutti vedono gli stessi colori, qualunque sia l’impostazione del loro telefono o computer, con gli sfondi chiari</label><br>
 				<label><input type="radio" name="mo[tema]" value="auto" <?php checked( 'auto', $mo_tema ); ?>> <strong>Segue il telefono o il computer</strong> di chi guarda (chiaro o scuro): due versioni del sito da controllare</label>
 				<p class="description">Per vedere le due versioni prima di scegliere, aggiungi alla fine dell’indirizzo di una pagina <code>?mo_tema=chiaro</code> oppure <code>?mo_tema=scuro</code>. Le pagine con un marchio proprio (come la demo del dentista) non diventano mai scure per forza.</p>
 			</td></tr>

@@ -520,7 +520,7 @@ $prova16 = function ( $tema, $vecchia ) use ( $s16 ) {
 };
 $r16 = array( $prova16( null, 1 ), $prova16( null, 0 ), $prova16( 'scuro', 0 ), $prova16( 'chiaro', 1 ), $prova16( 'auto', 0 ) );
 update_option( 'moveon_settings', $s16 );
-check( 'Tema del sito: senza scelta vale la vecchia casella; «chiaro», «scuro» e «automatico» danno l’attributo giusto', array( 'auto|', 'chiaro| data-theme="light"', 'scuro| data-theme="dark"', 'chiaro| data-theme="light"', 'auto|' ) === $r16, wp_json_encode( $r16 ) );
+check( 'Tema del sito: di serie «Sempre scuro» (chiaro se la vecchia casella era spenta); «chiaro», «scuro» e «automatico» danno l’attributo giusto', array( 'scuro| data-theme="dark"', 'chiaro| data-theme="light"', 'scuro| data-theme="dark"', 'chiaro| data-theme="light"', 'auto|' ) === $r16, wp_json_encode( $r16 ) );
 
 // 1.15.0: Gestionali, card con pulsante, demo del pannello pubblica
 $g15 = mo_pagina_pronta( 'gestionali' );
