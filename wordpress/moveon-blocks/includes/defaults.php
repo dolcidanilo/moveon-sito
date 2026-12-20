@@ -29,6 +29,7 @@ function mo_defaults(): array {
 			'cookie_url'      => 'https://www.iubenda.com/privacy-policy/78862801/cookie-policy',
 			'carica_tema'     => 0,
 			'salva_richieste' => 1,
+			'tema'            => '', // auto | chiaro | scuro; vuoto = come la vecchia casella «Tema scuro automatico» (tema_scuro)
 			'tema_scuro'      => 1,
 			'sfondo_scorre'   => 0,
 			'analytics_id'    => 'G-MBM70CV9SC',

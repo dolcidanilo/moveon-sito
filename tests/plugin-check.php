@@ -508,6 +508,20 @@ check( 'Servizi: scheda finale nascosta di serie, visibile con «Scheda finale: 
 $sv151c = do_shortcode( '[mo_servizi servizi="' . rawurlencode( wp_json_encode( array( array( 'nome' => 'A', 'colore' => 'notte' ) ) ) ) . '"]' );
 check( 'Servizi: colore «Blu notte» per le schede', str_contains( $sv151c, 'mo-t-navy mo-t-notte' ) );
 
+// 1.16.0: tema del sito chiaro, scuro o automatico
+$s16 = get_option( 'moveon_settings', array() );
+$prova16 = function ( $tema, $vecchia ) use ( $s16 ) {
+	$x = $s16;
+	unset( $x['tema'] );
+	if ( null !== $tema ) { $x['tema'] = $tema; }
+	$x['tema_scuro'] = $vecchia;
+	update_option( 'moveon_settings', $x );
+	return mo_tema_sito() . '|' . mo_tema_attributo();
+};
+$r16 = array( $prova16( null, 1 ), $prova16( null, 0 ), $prova16( 'scuro', 0 ), $prova16( 'chiaro', 1 ), $prova16( 'auto', 0 ) );
+update_option( 'moveon_settings', $s16 );
+check( 'Tema del sito: senza scelta vale la vecchia casella; «chiaro», «scuro» e «automatico» danno l’attributo giusto', array( 'auto|', 'chiaro| data-theme="light"', 'scuro| data-theme="dark"', 'chiaro| data-theme="light"', 'auto|' ) === $r16, wp_json_encode( $r16 ) );
+
 // 1.15.0: Gestionali, card con pulsante, demo del pannello pubblica
 $g15 = mo_pagina_pronta( 'gestionali' );
 check( 'Gestionali: pagina sotto Servizi con i vantaggi del cloud, le due demo e i moduli aggiuntivi', $g15 && str_ends_with( (string) get_permalink( $g15 ), '/servizi/gestionali/' ) && str_contains( stripslashes( rawurldecode( $g15->post_content ) ), '/demo/ristorante/' ) && str_contains( stripslashes( rawurldecode( $g15->post_content ) ), '/demo/dentista/' ) && str_contains( rawurldecode( $g15->post_content ), 'Studi associati' ) );

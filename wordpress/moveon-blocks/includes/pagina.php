@@ -300,6 +300,33 @@ add_action(
 	20
 );
 
+/**
+ * Tema del sito: «auto» segue il telefono o il computer di chi guarda (chiaro o scuro), «chiaro» e «scuro» restano
+ * sempre uguali. Anteprima con ?mo_tema=chiaro|scuro|auto. Senza scelta vale la vecchia casella «Tema scuro automatico».
+ */
+function mo_tema_sito(): string {
+	$validi    = array( 'auto', 'chiaro', 'scuro' );
+	$anteprima = isset( $_GET['mo_tema'] ) ? sanitize_key( wp_unslash( $_GET['mo_tema'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	if ( in_array( $anteprima, $validi, true ) ) {
+		return $anteprima;
+	}
+	$s = mo_settings();
+	$t = (string) ( $s['tema'] ?? '' );
+	if ( in_array( $t, $validi, true ) ) {
+		return $t;
+	}
+	return empty( $s['tema_scuro'] ) ? 'chiaro' : 'auto';
+}
+
+/** Attributo data-theme dell'<html>. Le pagine con un marchio proprio (es. la demo del dentista) non diventano mai scure per forza. */
+function mo_tema_attributo(): string {
+	$t = mo_tema_sito();
+	if ( 'scuro' === $t && function_exists( 'mo_marchio_pagina' ) && mo_marchio_pagina() ) {
+		$t = 'auto';
+	}
+	return array( 'chiaro' => ' data-theme="light"', 'scuro' => ' data-theme="dark"' )[ $t ] ?? '';
+}
+
 /** Sfondo che cambia scorrendo: dalle Impostazioni, oppure in anteprima con ?mo_scorre=1 (e ?mo_scorre=0 per spegnerlo). */
 function mo_sfondo_scorre(): bool {
 	$anteprima = isset( $_GET['mo_scorre'] ) ? sanitize_key( wp_unslash( $_GET['mo_scorre'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification

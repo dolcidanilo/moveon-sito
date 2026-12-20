@@ -1038,6 +1038,19 @@ const hzShim = (hz) => `(() => { let q = []; setInterval(() => { const t = perfo
   check('Servizi: la scheda finale «Hai un’idea?» non c’è più (di serie è nascosta)', !sv.fine, JSON.stringify(sv.fine));
   check('Servizi (tema scuro): «Bianco» e «Grigio chiaro» restano chiari, con titoli blu, e diversi da «Navy»', sv.chiare.length > 1 && sv.chiare.every(([bg, t]) => /^rgb\((244, 245, 247|226, 232, 240)\)$/.test(bg) && t === 'rgb(34, 58, 184)') && sv.chiare.every(([bg]) => bg !== sv.navy), JSON.stringify(sv));
   check('Servizi (tema scuro): nel riquadro «1 / 5» la parte della barra da riempire è bianca', sv.traccia === 'rgb(244, 245, 247)', sv.traccia);
+  const giallo = await page.evaluate(() => getComputedStyle(document.querySelector('.mo-hud-bar i')).backgroundColor);
+  check('Servizi: la parte riempita della barra del riquadro è gialla', giallo === 'rgb(245, 158, 11)', giallo);
+  // Tema del sito fisso: con il computer scuro, ?mo_tema=chiaro dà il sito chiaro; con il computer chiaro, ?mo_tema=scuro quello scuro
+  await page.goto(URL + '?mo_tema=chiaro', { waitUntil: 'load' });
+  const t1 = await page.evaluate(() => [document.documentElement.dataset.theme, getComputedStyle(document.body).backgroundColor]);
+  const ctxL = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'light' });
+  const pl = await ctxL.newPage();
+  await pl.goto(URL + '?mo_tema=scuro', { waitUntil: 'load' });
+  const t2 = await pl.evaluate(() => [document.documentElement.dataset.theme, getComputedStyle(document.body).backgroundColor]);
+  await pl.goto(URL + 'demo-studio-dentistico/?mo_tema=scuro', { waitUntil: 'load' });
+  const t3 = await pl.evaluate(() => document.documentElement.dataset.theme || '');
+  await ctxL.close();
+  check('Tema del sito: «Sempre chiaro» e «Sempre scuro» non dipendono dal telefono o dal computer; la demo del dentista non diventa scura per forza', t1[0] === 'light' && t1[1] === 'rgb(244, 245, 247)' && t2[0] === 'dark' && t2[1] === 'rgb(34, 58, 184)' && t3 === '', JSON.stringify({ t1, t2, t3 }));
   await ctx.close();
 }
 

@@ -53,6 +53,8 @@ add_action(
 				$out[ $k ] = absint( $val );
 			} elseif ( in_array( $k, array( 'carica_tema', 'salva_richieste', 'tema_scuro', 'sfondo_scorre' ), true ) ) {
 				$out[ $k ] = empty( $val ) ? 0 : 1;
+			} elseif ( 'tema' === $k ) {
+				$out[ $k ] = in_array( $val, array( 'auto', 'chiaro', 'scuro' ), true ) ? $val : 'auto';
 			} elseif ( in_array( $k, array( 'privacy_url', 'cookie_url' ), true ) ) {
 				$out[ $k ] = esc_url_raw( trim( (string) $val ) );
 			} elseif ( 'email' === $k ) {
@@ -67,6 +69,7 @@ add_action(
 				$out[ $k ] = sanitize_text_field( (string) $val );
 			}
 		}
+		$out['tema_scuro'] = 'chiaro' === $out['tema'] ? 0 : 1; // la vecchia casella, per chi tornasse a una versione precedente
 		update_option( 'moveon_settings', $out );
 		// Sfondi delle pagine dei progetti
 		$sfondi = array();
@@ -390,7 +393,13 @@ function mo_admin_impostazioni(): void {
 				<h2>Opzioni</h2>
 		<table class="form-table" role="presentation">
 			<tr><th>Richieste del modulo</th><td><label><input type="checkbox" name="mo[salva_richieste]" value="1" <?php checked( ! empty( $s['salva_richieste'] ) ); ?>> Salva una copia di ogni richiesta in «Richieste dal sito» (utile se un’email non arriva)</label></td></tr>
-			<tr><th>Tema scuro</th><td><label><input type="checkbox" name="mo[tema_scuro]" value="1" <?php checked( ! empty( $s['tema_scuro'] ) ); ?>> Tema scuro automatico</label><p class="description">Acceso: chi ha il telefono o il computer impostato sul tema scuro vede il sito con sfondi scuri, come nel prototipo. Spento: il sito è sempre chiaro.</p></td></tr>
+			<tr><th>Colori del sito: chiaro o scuro</th><td>
+				<?php $mo_tema = mo_tema_sito(); ?>
+				<label><input type="radio" name="mo[tema]" value="chiaro" <?php checked( 'chiaro', $mo_tema ); ?>> <strong>Sempre chiaro</strong>: tutti vedono gli stessi colori, qualunque sia l’impostazione del loro telefono o computer</label><br>
+				<label><input type="radio" name="mo[tema]" value="scuro" <?php checked( 'scuro', $mo_tema ); ?>> <strong>Sempre scuro</strong>: tutti vedono la versione con gli sfondi blu</label><br>
+				<label><input type="radio" name="mo[tema]" value="auto" <?php checked( 'auto', $mo_tema ); ?>> <strong>Segue il telefono o il computer</strong> di chi guarda (chiaro o scuro): due versioni del sito da controllare</label>
+				<p class="description">Per vedere le due versioni prima di scegliere, aggiungi alla fine dell’indirizzo di una pagina <code>?mo_tema=chiaro</code> oppure <code>?mo_tema=scuro</code>. Le pagine con un marchio proprio (come la demo del dentista) non diventano mai scure per forza.</p>
+			</td></tr>
 			<tr><th>Sfondo che cambia scorrendo</th><td><label><input type="checkbox" name="mo[sfondo_scorre]" value="1" <?php checked( ! empty( $s['sfondo_scorre'] ) ); ?>> Il colore di sfondo della pagina cambia con una dissolvenza quando una sezione arriva a metà schermo</label><p class="description">Ogni sezione porta il suo colore di sfondo e i suoi colori dei testi (quelli di serie o scelti nella scheda Sfondo): scorrendo, tutta la pagina passa da un colore all’altro, come nel prototipo. Foto e video di sfondo restano. Spento: ogni sezione ha il suo colore fisso.</p></td></tr>
 			<tr><th>Tema</th><td><label><input type="checkbox" name="mo[carica_tema]" value="1" <?php checked( ! empty( $s['carica_tema'] ) ); ?>> Carica anche stili e script del tema (Porto) sulle pagine MoveOn</label><p class="description">Di serie sono esclusi, così niente interferisce con il design. Attivalo solo se usi elementi propri di Porto in quelle pagine.</p></td></tr>
 		</table>

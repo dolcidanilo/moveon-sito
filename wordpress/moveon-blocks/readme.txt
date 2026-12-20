@@ -2,7 +2,7 @@
 Requires at least: 6.2
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.15.1
+Stable tag: 1.16.0
 License: GPLv2 or later
 
 Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e animazioni del prototipo approvato.
@@ -25,6 +25,10 @@ Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e a
 * Montserrat — SIL Open Font License 1.1
 
 == Changelog ==
+
+= 1.16.0 =
+* Impostazioni → «Colori del sito: chiaro o scuro»: Sempre chiaro, Sempre scuro o Segue il telefono o il computer (come prima). Con «Sempre» tutti vedono gli stessi colori. Anteprima con ?mo_tema=chiaro o ?mo_tema=scuro. Al posto della casella «Tema scuro automatico» (la scelta fatta lì resta).
+* Servizi: nel riquadro «1 / 5» la parte riempita della barra è gialla.
 
 = 1.15.1 =
 * Servizi: il colore scelto per ogni scheda si vede anche con il tema scuro del telefono o del computer (prima «Bianco» e «Grigio chiaro» diventavano blu come «Navy»). «Grigio chiaro» è un grigio che si distingue dal bianco. Nuovo colore «Blu notte».

@@ -316,7 +316,7 @@ img,svg{max-width:100%}
 /* Parte ancora da riempire: bianca quando il riquadro è blu (tema scuro), grigia quando è chiaro */
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .mo-hud-bar{background:var(--mo-c7)} }
 :root[data-theme="dark"] .mo-hud-bar{background:var(--mo-c7)}
-.mo-hud-bar i{display:block;height:100%;background:var(--mo-brand);transform:scaleX(0);transform-origin:left}
+.mo-hud-bar i{display:block;height:100%;background:var(--mo-accent);transform:scaleX(0);transform-origin:left}
 
 /* Pulsanti a segmenti (filtri del carosello e della pagina Progetti) */
 .mo-seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:var(--mo-surface-alt);box-shadow:inset 0 0 0 1px var(--mo-border)}
