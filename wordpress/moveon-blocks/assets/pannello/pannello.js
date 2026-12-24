@@ -84,7 +84,7 @@
     requestAnimationFrame(() => t.classList.add('mp-vis'));
     setTimeout(() => { t.classList.remove('mp-vis'); setTimeout(() => t.remove(), 400); }, tipo === 'ok' ? 2600 : 4500);
   }
-  function conferma(titolo, testo, si = 'Sì', no = 'Annulla', pericolo = false) {
+  function conferma(titolo, testo, si = 'S\u00ec', no = 'Annulla', pericolo = false) {
     return new Promise((ok) => {
       const d = document.createElement('div');
       d.className = 'mp-dialogo';
@@ -117,7 +117,7 @@
         <nav class="mp-nav" aria-label="Menu">${nav}</nav>
         <div class="mp-side-fondo">
           <a class="mp-esci" href="${esc(ESCI)}">${ico('esci')}<span>Esci</span></a>
-          <p class="mp-firma">Il tuo sito · by <img src="${esc(LOGO_MOVEON)}" alt="MoveOn" width="66" height="14"></p>
+          <p class="mp-firma">Il tuo sito \u00b7 by <img src="${esc(LOGO_MOVEON)}" alt="MoveOn" width="66" height="14"></p>
         </div>
       </aside>
       <div class="mp-corpo">
@@ -133,7 +133,7 @@
   function titolo(t, azioni = '') {
     $('#mp-titolo').innerHTML = t;
     $('#mp-az').innerHTML = azioni;
-    document.title = (S.stato.marchio.nome || 'Il tuo sito') + ' · Il tuo sito · by MoveOn';
+    document.title = (S.stato.marchio.nome || 'Il tuo sito') + ' \u00b7 Il tuo sito \u00b7 by MoveOn';
   }
   function attiva(n) {
     $$('[data-nav]').forEach((a) => a.classList.toggle('mp-attivo', a.dataset.nav === n));
@@ -173,9 +173,9 @@
         <div class="mp-box"><h3>Ultime richieste</h3><div class="mp-ric-lista-mini">${ultime}</div></div>
         <div class="mp-box"><h3>Come funziona</h3>
           <ol class="mp-passi">
-            <li><span>1</span><div><strong>Scegli una sezione</strong><p>Apri «Il tuo sito» e tocca la parte che vuoi cambiare.</p></div></li>
+            <li><span>1</span><div><strong>Scegli una sezione</strong><p>Apri \u00abIl tuo sito\u00bb e tocca la parte che vuoi cambiare.</p></div></li>
             <li><span>2</span><div><strong>Cambia testi e foto</strong><p>Scrivi come in un normale documento, scegli le foto con un tocco.</p></div></li>
-            <li><span>3</span><div><strong>Salva</strong><p>Il sito si aggiorna subito. Hai sbagliato? «Annulla l’ultima modifica» e torna com’era.</p></div></li>
+            <li><span>3</span><div><strong>Salva</strong><p>Il sito si aggiorna subito. Hai sbagliato? \u00abAnnulla l\u2019ultima modifica\u00bb e torna com\u2019era.</p></div></li>
           </ol>
         </div>
       </section>`;
@@ -188,14 +188,14 @@
     const p = S.stato.pagine;
     if (p.length === 1) { location.replace('#/sito/' + p[0].id); return; }
     $('#mp-main').innerHTML = `<section class="mp-intro"><h1>Le pagine del tuo sito</h1><p>Scegli la pagina da modificare.</p></section>
-      <div class="mp-lista">${p.map((x) => `<a class="mp-riga" href="#/sito/${x.id}"><span class="mp-riga-ico">${ico('sito')}</span><div><strong>${esc(x.titolo)}</strong><small>${x.sezioni} sezioni · modificata il ${esc(x.modificata)}</small></div>${ico('destra', 'mp-riga-vai')}</a>`).join('') || '<p class="mp-vuoto">Non ci sono ancora pagine da modificare.</p>'}</div>`;
+      <div class="mp-lista">${p.map((x) => `<a class="mp-riga" href="#/sito/${x.id}"><span class="mp-riga-ico">${ico('sito')}</span><div><strong>${esc(x.titolo)}</strong><small>${x.sezioni} sezioni \u00b7 modificata il ${esc(x.modificata)}</small></div>${ico('destra', 'mp-riga-vai')}</a>`).join('') || '<p class="mp-vuoto">Non ci sono ancora pagine da modificare.</p>'}</div>`;
   }
 
   /* ---------- Editor della pagina ---------- */
   async function vistaPagina(id, indice) {
     attiva('sito');
     if (!S.pagina || S.pagina.id !== id) {
-      $('#mp-main').innerHTML = '<div class="mp-carico"><span></span>Apro la pagina…</div>';
+      $('#mp-main').innerHTML = '<div class="mp-carico"><span></span>Apro la pagina\u2026</div>';
       try { S.pagina = await api('pagina/' + id); } catch (e) { $('#mp-main').innerHTML = `<p class="mp-vuoto">${esc(e.message)}</p>`; return; }
     }
     const pg = S.pagina;
@@ -207,7 +207,7 @@
           <div class="mp-prev-barra">
             <div class="mp-seg" role="group" aria-label="Anteprima"><button data-device="computer" class="mp-on">${ico('computer')}<span>Computer</span></button><button data-device="telefono">${ico('telefono')}<span>Telefono</span></button></div>
             <span class="mp-prev-nota">Anteprima dal vivo</span>
-            <button class="mp-btn mp-btn-icona mp-solo-tel" data-azione="chiudi-anteprima" aria-label="Chiudi l’anteprima">${ico('chiudi')}</button>
+            <button class="mp-btn mp-btn-icona mp-solo-tel" data-azione="chiudi-anteprima" aria-label="Chiudi l\u2019anteprima">${ico('chiudi')}</button>
           </div>
           <div class="mp-prev-area"><div class="mp-prev-cornice" data-device="${S.device}"><iframe id="mp-iframe" title="Anteprima del sito"></iframe><div class="mp-prev-velo"><span></span></div></div></div>
         </div>
@@ -223,7 +223,7 @@
     S.sezione = null; S.bozza = null; S.sporco = false;
     const pg = S.pagina;
     $('#mp-ed-sx').innerHTML = `<div class="mp-ed-testa"><div><h1>${esc(pg.titolo)}</h1><p>Tocca una sezione per modificarla.</p></div>
-        ${pg.annullabile ? `<button class="mp-btn mp-btn-leggero" data-azione="annulla-pagina">${ico('annulla')}<span>Annulla l’ultima modifica</span></button>` : ''}</div>
+        ${pg.annullabile ? `<button class="mp-btn mp-btn-leggero" data-azione="annulla-pagina">${ico('annulla')}<span>Annulla l\u2019ultima modifica</span></button>` : ''}</div>
       <ol class="mp-sezioni">${pg.sezioni.map((s) => `<li><a href="#/sito/${pg.id}/${s.indice}" data-ancora="${esc(s.ancora)}"><span class="mp-sez-ico">${ico(s.tipo)}</span><span class="mp-sez-testo"><em>${esc(s.nome)}</em><strong>${esc(s.etichetta || s.riassunto || s.nome)}</strong>${s.etichetta && s.riassunto && s.riassunto !== s.etichetta ? `<small>${esc(s.riassunto)}</small>` : ''}</span>${ico('destra', 'mp-riga-vai')}</a></li>`).join('')}</ol>`;
     $$('.mp-sezioni a').forEach((a) => a.addEventListener('mouseenter', () => scorriAnteprima(a.dataset.ancora, false)));
   }
@@ -283,7 +283,7 @@
         const voci = (v || []).map((voce, j) => {
           const testa = f.campi.map((c) => voce[c.nome]).find((x) => typeof x === 'string' && x.trim()) || `Voce ${j + 1}`;
           const corpo = f.campi.map((c) => campoHTML(c, voce[c.nome], `${chiave}.${j}.${c.nome}`)).join('');
-          return `<details class="mp-voce"${(v || []).length <= 1 ? ' open' : ''}><summary><span class="mp-voce-n">${j + 1}</span><span class="mp-voce-t">${esc(testa.split('\n')[0])}</span><span class="mp-voce-az"><button type="button" class="mp-btn mp-btn-icona" data-sposta="${esc(chiave)}" data-j="${j}" data-dir="-1" aria-label="Sposta su"${j === 0 ? ' disabled' : ''}>${ico('su')}</button><button type="button" class="mp-btn mp-btn-icona" data-sposta="${esc(chiave)}" data-j="${j}" data-dir="1" aria-label="Sposta giù"${j === v.length - 1 ? ' disabled' : ''}>${ico('giu')}</button><button type="button" class="mp-btn mp-btn-icona mp-btn-rosso" data-elimina="${esc(chiave)}" data-j="${j}" aria-label="Elimina">${ico('cestino')}</button></span></summary><div class="mp-voce-corpo">${corpo}</div></details>`;
+          return `<details class="mp-voce"${(v || []).length <= 1 ? ' open' : ''}><summary><span class="mp-voce-n">${j + 1}</span><span class="mp-voce-t">${esc(testa.split('\n')[0])}</span><span class="mp-voce-az"><button type="button" class="mp-btn mp-btn-icona" data-sposta="${esc(chiave)}" data-j="${j}" data-dir="-1" aria-label="Sposta su"${j === 0 ? ' disabled' : ''}>${ico('su')}</button><button type="button" class="mp-btn mp-btn-icona" data-sposta="${esc(chiave)}" data-j="${j}" data-dir="1" aria-label="Sposta gi\u00f9"${j === v.length - 1 ? ' disabled' : ''}>${ico('giu')}</button><button type="button" class="mp-btn mp-btn-icona mp-btn-rosso" data-elimina="${esc(chiave)}" data-j="${j}" aria-label="Elimina">${ico('cestino')}</button></span></summary><div class="mp-voce-corpo">${corpo}</div></details>`;
         }).join('');
         return `<div class="mp-campo mp-campo-elenco"><span>${esc(f.etichetta)}</span><div class="mp-voci">${voci || '<p class="mp-vuoto-piccolo">Ancora vuoto.</p>'}</div><button type="button" class="mp-btn mp-btn-tratteggio" data-aggiungi="${esc(chiave)}">${ico('piu')}<span>Aggiungi</span></button></div>`;
       }
@@ -328,7 +328,7 @@
       S.sporco = false;
       disegnaCampi();
       $$('[data-azione="salva"],[data-azione="scarta"]').forEach((x) => { x.disabled = true; });
-      toast('Fatto! Il sito è aggiornato.');
+      toast('Fatto! Il sito \u00e8 aggiornato.');
       caricaAnteprima(sezione.ancora);
     } catch (e) {
       toast(e.message, 'errore');
@@ -387,7 +387,7 @@
     return `<div class="mp-griglia">${foto.map((x) => `<button type="button" class="mp-foto" data-foto="${x.id}" ${scegli ? '' : 'tabindex="-1"'}><img src="${esc(x.mini || x.url)}" alt="${esc(x.nome)}" loading="lazy"></button>`).join('')}</div>`;
   }
   function zonaCarica() {
-    return `<label class="mp-carica-zona"><input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden data-carica>${ico('carica')}<strong>Carica una foto</strong><small>Trascinala qui o tocca per sceglierla · JPG o PNG</small></label>`;
+    return `<label class="mp-carica-zona"><input type="file" accept="image/jpeg,image/png,image/webp" multiple hidden data-carica>${ico('carica')}<strong>Carica una foto</strong><small>Trascinala qui o tocca per sceglierla \u00b7 JPG o PNG</small></label>`;
   }
   async function carica(files, dopo) {
     for (const file of files) {
@@ -414,10 +414,10 @@
   async function vistaFoto() {
     attiva('foto');
     titolo('Le tue foto');
-    $('#mp-main').innerHTML = '<div class="mp-carico"><span></span>Carico le foto…</div>';
+    $('#mp-main').innerHTML = '<div class="mp-carico"><span></span>Carico le foto\u2026</div>';
     const foto = await caricaFoto();
     const disegna = () => {
-      $('#mp-main').innerHTML = `<section class="mp-intro"><h1>Le tue foto</h1><p>Qui trovi le foto caricate. Per metterne una nel sito, apri una sezione e tocca «Cambia foto».</p></section>${zonaCarica()}${S.foto.length ? grigliaFoto(S.foto, false) : '<p class="mp-vuoto">Non hai ancora caricato foto.</p>'}`;
+      $('#mp-main').innerHTML = `<section class="mp-intro"><h1>Le tue foto</h1><p>Qui trovi le foto caricate. Per metterne una nel sito, apri una sezione e tocca \u00abCambia foto\u00bb.</p></section>${zonaCarica()}${S.foto.length ? grigliaFoto(S.foto, false) : '<p class="mp-vuoto">Non hai ancora caricato foto.</p>'}`;
       collegaCarica($('#mp-main'), () => { disegna(); toast('Foto caricata.'); });
     };
     S.foto = foto;
@@ -427,7 +427,7 @@
     return new Promise(async (ok) => {
       const d = document.createElement('div');
       d.className = 'mp-dialogo mp-dialogo-foto';
-      d.innerHTML = `<div class="mp-dialogo-box" role="dialog" aria-modal="true" aria-labelledby="mp-sf"><div class="mp-dialogo-testa"><h2 id="mp-sf">Scegli una foto</h2><button class="mp-btn mp-btn-icona" data-chiudi aria-label="Chiudi">${ico('chiudi')}</button></div><div class="mp-dialogo-corpo"><div class="mp-carico"><span></span>Carico le foto…</div></div></div>`;
+      d.innerHTML = `<div class="mp-dialogo-box" role="dialog" aria-modal="true" aria-labelledby="mp-sf"><div class="mp-dialogo-testa"><h2 id="mp-sf">Scegli una foto</h2><button class="mp-btn mp-btn-icona" data-chiudi aria-label="Chiudi">${ico('chiudi')}</button></div><div class="mp-dialogo-corpo"><div class="mp-carico"><span></span>Carico le foto\u2026</div></div></div>`;
       document.body.appendChild(d);
       requestAnimationFrame(() => d.classList.add('mp-vis'));
       const tasto = (e) => { if (e.key === 'Escape') chiudi(null); };
@@ -450,7 +450,7 @@
     attiva('richieste');
     titolo('Richieste');
     if (!S.richieste) {
-      $('#mp-main').innerHTML = '<div class="mp-carico"><span></span>Carico le richieste…</div>';
+      $('#mp-main').innerHTML = '<div class="mp-carico"><span></span>Carico le richieste\u2026</div>';
       S.richieste = (await api('richieste')).richieste;
     }
     const r = S.richieste;
@@ -464,9 +464,9 @@
     const wa = tel ? 'https://wa.me/' + (tel.startsWith('+') ? tel.slice(1) : '39' + tel) : '';
     const dettaglio = sel ? `<article class="mp-ric-det">
         <button class="mp-btn mp-btn-leggero mp-solo-tel" onclick="location.hash='#/richieste'">${ico('sinistra')}<span>Tutte</span></button>
-        <header><div class="mp-avatar">${esc((sel.nome || '?').slice(0, 1).toUpperCase())}</div><div><h2>${esc(sel.nome)}</h2><p>${esc(sel.quando)}${sel.area ? ' · ' + esc(sel.area) : ''}</p></div></header>
+        <header><div class="mp-avatar">${esc((sel.nome || '?').slice(0, 1).toUpperCase())}</div><div><h2>${esc(sel.nome)}</h2><p>${esc(sel.quando)}${sel.area ? ' \u00b7 ' + esc(sel.area) : ''}</p></div></header>
         <div class="mp-ric-az">${sel.email ? `<a class="mp-btn mp-btn-primario" href="mailto:${esc(sel.email)}?subject=${encodeURIComponent('Risposta alla tua richiesta')}">${ico('posta')}<span>Rispondi</span></a>` : ''}${tel ? `<a class="mp-btn" href="tel:${esc(tel)}">${ico('chiama')}<span>Chiama</span></a><a class="mp-btn" href="${esc(wa)}" target="_blank" rel="noopener">${ico('chat')}<span>WhatsApp</span></a>` : ''}</div>
-        <dl><div><dt>Email</dt><dd>${esc(sel.email) || '—'}</dd></div><div><dt>Telefono</dt><dd>${esc(sel.telefono) || '—'}</dd></div></dl>
+        <dl><div><dt>Email</dt><dd>${esc(sel.email) || '\u2014'}</dd></div><div><dt>Telefono</dt><dd>${esc(sel.telefono) || '\u2014'}</dd></div></dl>
         <div class="mp-ric-msg">${esc(sel.messaggio).replace(/\n/g, '<br>')}</div>
       </article>` : '<div class="mp-ric-vuota">' + ico('posta') + '<p>Scegli una richiesta per leggerla.</p></div>';
     $('#mp-main').innerHTML = `<div class="mp-ric-layout${sel ? ' mp-ha-sel' : ''}"><div class="mp-ric-lista">${lista}</div>${dettaglio}</div>`;
@@ -485,15 +485,15 @@
     titolo('Aiuto');
     const a = S.stato.aiuto;
     const domande = [
-      ['Come cambio un testo?', 'Apri «Il tuo sito», tocca la sezione e scrivi nel campo. Quando hai finito premi «Salva le modifiche»: il sito si aggiorna subito.'],
-      ['Come cambio una foto?', 'Nella sezione, scheda «Foto», tocca «Cambia foto». Puoi sceglierne una già caricata o caricarne una nuova dal computer o dal telefono.'],
-      ['Ho sbagliato: come torno indietro?', 'Nella pagina con l’elenco delle sezioni c’è «Annulla l’ultima modifica»: il sito torna com’era prima dell’ultimo salvataggio.'],
-      ['Come aggiungo una domanda, un servizio, una recensione?', 'Negli elenchi c’è il pulsante «Aggiungi». Con le frecce cambi l’ordine, con il cestino togli una voce.'],
-      ['Dove vedo chi mi ha scritto?', 'In «Richieste» trovi tutti i messaggi del modulo, con i pulsanti per rispondere, chiamare o scrivere su WhatsApp. Ti arrivano anche per email.'],
+      ['Come cambio un testo?', 'Apri \u00abIl tuo sito\u00bb, tocca la sezione e scrivi nel campo. Quando hai finito premi \u00abSalva le modifiche\u00bb: il sito si aggiorna subito.'],
+      ['Come cambio una foto?', 'Nella sezione, scheda \u00abFoto\u00bb, tocca \u00abCambia foto\u00bb. Puoi sceglierne una gi\u00e0 caricata o caricarne una nuova dal computer o dal telefono.'],
+      ['Ho sbagliato: come torno indietro?', 'Nella pagina con l\u2019elenco delle sezioni c\u2019\u00e8 \u00abAnnulla l\u2019ultima modifica\u00bb: il sito torna com\u2019era prima dell\u2019ultimo salvataggio.'],
+      ['Come aggiungo una domanda, un servizio, una recensione?', 'Negli elenchi c\u2019\u00e8 il pulsante \u00abAggiungi\u00bb. Con le frecce cambi l\u2019ordine, con il cestino togli una voce.'],
+      ['Dove vedo chi mi ha scritto?', 'In \u00abRichieste\u00bb trovi tutti i messaggi del modulo, con i pulsanti per rispondere, chiamare o scrivere su WhatsApp. Ti arrivano anche per email.'],
     ];
-    $('#mp-main').innerHTML = `<section class="mp-intro"><h1>Come possiamo aiutarti?</h1><p>Le risposte alle domande più comuni. Per tutto il resto, scrivici.</p></section>
+    $('#mp-main').innerHTML = `<section class="mp-intro"><h1>Come possiamo aiutarti?</h1><p>Le risposte alle domande pi\u00f9 comuni. Per tutto il resto, scrivici.</p></section>
       <div class="mp-aiuto-layout"><div class="mp-faq">${domande.map(([d, r]) => `<details><summary>${esc(d)}${ico('giu')}</summary><p>${esc(r)}</p></details>`).join('')}</div>
-      <aside class="mp-box mp-contatto"><img src="${esc(LOGO_MOVEON)}" alt="MoveOn" width="110" height="24"><h3>Serve una mano?</h3><p>Per modifiche più grandi, nuove pagine o un consiglio, scrivi a chi ha realizzato il tuo sito.</p>${a.whatsapp ? `<a class="mp-btn mp-btn-primario mp-btn-largo" href="${esc(a.whatsapp)}" target="_blank" rel="noopener">${ico('chat')}<span>Scrivi su WhatsApp</span></a>` : ''}${a.email ? `<a class="mp-btn mp-btn-largo" href="mailto:${esc(a.email)}">${ico('posta')}<span>Manda un’email</span></a>` : ''}</aside></div>`;
+      <aside class="mp-box mp-contatto"><img src="${esc(LOGO_MOVEON)}" alt="MoveOn" width="110" height="24"><h3>Serve una mano?</h3><p>Per modifiche pi\u00f9 grandi, nuove pagine o un consiglio, scrivi a chi ha realizzato il tuo sito.</p>${a.whatsapp ? `<a class="mp-btn mp-btn-primario mp-btn-largo" href="${esc(a.whatsapp)}" target="_blank" rel="noopener">${ico('chat')}<span>Scrivi su WhatsApp</span></a>` : ''}${a.email ? `<a class="mp-btn mp-btn-largo" href="mailto:${esc(a.email)}">${ico('posta')}<span>Manda un\u2019email</span></a>` : ''}</aside></div>`;
   }
 
   /* ---------- Navigazione ---------- */
@@ -571,7 +571,7 @@
     }
     if (b.dataset.elimina) {
       e.preventDefault();
-      if (!(await conferma('Eliminare questa voce?', 'La voce sparirà dal sito quando salvi.', 'Elimina', 'Annulla', true))) return;
+      if (!(await conferma('Eliminare questa voce?', 'La voce sparir\u00e0 dal sito quando salvi.', 'Elimina', 'Annulla', true))) return;
       const { obj, k } = trova(b.dataset.elimina);
       obj[k].splice(Number(b.dataset.j), 1);
       sporca(); disegnaCampi();
@@ -601,7 +601,7 @@
         $$('[data-azione="salva"],[data-azione="scarta"]').forEach((x) => { x.disabled = true; });
         break;
       case 'annulla-pagina':
-        if (!(await conferma('Annullare l’ultima modifica?', 'Il sito torna com’era prima dell’ultimo salvataggio.', 'Sì, annulla', 'No'))) return;
+        if (!(await conferma('Annullare l\u2019ultima modifica?', 'Il sito torna com\u2019era prima dell\u2019ultimo salvataggio.', 'S\u00ec, annulla', 'No'))) return;
         try { S.pagina = await api(`pagina/${S.pagina.id}/annulla`, { method: 'POST' }); elencoSezioni(); caricaAnteprima(); toast('Ultima modifica annullata.'); } catch (err) { toast(err.message, 'errore'); }
         break;
       case 'anteprima':

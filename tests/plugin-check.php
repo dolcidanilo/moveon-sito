@@ -508,6 +508,16 @@ check( 'Servizi: scheda finale nascosta di serie, visibile con «Scheda finale: 
 $sv151c = do_shortcode( '[mo_servizi servizi="' . rawurlencode( wp_json_encode( array( array( 'nome' => 'A', 'colore' => 'notte' ) ) ) ) . '"]' );
 check( 'Servizi: colore «Blu notte» per le schede', str_contains( $sv151c, 'mo-t-navy mo-t-notte' ) );
 
+// 1.16.2: CSS e JavaScript senza caratteri speciali fuori dai commenti (letti giusti con qualsiasi codifica: virgolette delle Recensioni)
+$ascii162 = array();
+foreach ( array( 'assets/css/moveon.css', 'assets/css/fonts.css', 'assets/js/moveon.js', 'assets/js/admin.js', 'assets/pannello/pannello.js', 'assets/pannello/pannello.css' ) as $f162 ) {
+	$t162 = preg_replace( array( '~/\*.*?\*/~s', '~(^|\s)//[^\n]*~' ), array( '', '$1' ), (string) file_get_contents( MOVEON_DIR . $f162 ) );
+	if ( preg_match( '/[^\x00-\x7F]/', $t162 ) ) {
+		$ascii162[] = $f162;
+	}
+}
+check( 'CSS e JavaScript: nessun carattere speciale fuori dai commenti (niente «â€œ» con codifiche sbagliate)', array() === $ascii162 && str_starts_with( (string) file_get_contents( MOVEON_DIR . 'assets/css/moveon.css' ), '@charset "UTF-8";' ), implode( ', ', $ascii162 ) );
+
 // 1.16.0: tema del sito chiaro, scuro o automatico
 $s16 = get_option( 'moveon_settings', array() );
 $prova16 = function ( $tema, $vecchia ) use ( $s16 ) {

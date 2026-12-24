@@ -1023,7 +1023,7 @@ function initForm(sec, { G, ST, reduce }) {
       if (!ok && !firstBad) firstBad = el;
     });
     if (firstBad) {
-      formMsg.textContent = 'Controlla i campi: servono nome, un’email valida, il messaggio e il consenso privacy.';
+      formMsg.textContent = 'Controlla i campi: servono nome, un\u2019email valida, il messaggio e il consenso privacy.';
       firstBad.focus();
       return;
     }

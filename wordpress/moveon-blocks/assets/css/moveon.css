@@ -1,3 +1,4 @@
+@charset "UTF-8";
 /* =====================================================================
    MoveOn Studio · stile del sito (plugin MoveOn Blocks)
    ---------------------------------------------------------------------
@@ -948,7 +949,7 @@ html.mo-menu-open .mo-prj-cover img,html.mo-menu-open .mo-car-card img{view-tran
 .mo-rc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .mo-block .mo-rc-card{display:flex;flex-direction:column;justify-content:space-between;gap:24px;margin:0;padding:32px;border-radius:16px;background:var(--mo-surface-alt);box-shadow:inset 0 0 0 1px var(--mo-border)}
 .mo-block .mo-rc-card blockquote{position:relative;margin:0;padding:36px 0 0;font:500 18px/1.6 var(--mo-font);color:var(--mo-ink);border:0;quotes:none}
-.mo-rc-card blockquote::before{content:"“";position:absolute;left:-4px;top:-18px;font:800 72px/1 var(--mo-font);color:var(--mo-accent)}
+.mo-rc-card blockquote::before{content:"\201C ";position:absolute;left:-4px;top:-18px;font:800 72px/1 var(--mo-font);color:var(--mo-accent)}
 .mo-rc-card figcaption{display:flex;flex-direction:column;gap:2px;font:400 14px/1.4 var(--mo-font);color:var(--mo-muted)}
 .mo-rc-card figcaption strong{font-weight:700;font-size:16px;color:var(--mo-ink)}
 

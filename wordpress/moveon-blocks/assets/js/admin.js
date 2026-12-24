@@ -6,7 +6,7 @@ jQuery(function ($) {
   $(document).on('click', '.mo-scegli-immagine', function (e) {
     e.preventDefault();
     var target = $(this).data('target');
-    var frame = wp.media({ title: 'Scegli un’immagine', button: { text: 'Usa questa immagine' }, library: { type: 'image' }, multiple: false });
+    var frame = wp.media({ title: 'Scegli un\u2019immagine', button: { text: 'Usa questa immagine' }, library: { type: 'image' }, multiple: false });
     frame.on('select', function () {
       var a = frame.state().get('selection').first().toJSON();
       $('#' + target).val(a.id);
@@ -33,7 +33,7 @@ jQuery(function ($) {
     var target = $(this).data('target');
     $('#' + target).val('');
     $('#' + target + '-anteprima').empty();
-    $('.mo-scegli-immagine[data-target="' + target + '"]').filter(function () { return $(this).text() === 'Sostituisci'; }).text('Scegli l’immagine');
+    $('.mo-scegli-immagine[data-target="' + target + '"]').filter(function () { return $(this).text() === 'Sostituisci'; }).text('Scegli l\u2019immagine');
   });
   // Immagini del progetto: aggiungi, sostituisci, togli, trascina per l'ordine
   function voce(a) {
@@ -41,7 +41,7 @@ jQuery(function ($) {
     return $('<li class="mo-galleria-voce">').attr('data-id', a.id)
       .append($('<img alt="">').attr('src', u))
       .append('<button type="button" class="mo-galleria-sostituisci">Sostituisci</button>')
-      .append('<button type="button" class="mo-galleria-togli" aria-label="Togli questa immagine">×</button>');
+      .append('<button type="button" class="mo-galleria-togli" aria-label="Togli questa immagine">\u00d7</button>');
   }
   function sincronizza($ul) {
     var ids = $ul.children('li').map(function () { return $(this).attr('data-id'); }).get();
@@ -67,7 +67,7 @@ jQuery(function ($) {
   $(document).on('click', '.mo-galleria-sostituisci', function (e) {
     e.preventDefault();
     var $li = $(this).closest('li'), $ul = $li.parent();
-    var frame = wp.media({ title: 'Sostituisci l’immagine', button: { text: 'Usa questa immagine' }, library: { type: 'image' }, multiple: false });
+    var frame = wp.media({ title: 'Sostituisci l\u2019immagine', button: { text: 'Usa questa immagine' }, library: { type: 'image' }, multiple: false });
     frame.on('select', function () {
       $li.replaceWith(voce(frame.state().get('selection').first().toJSON()));
       sincronizza($ul);

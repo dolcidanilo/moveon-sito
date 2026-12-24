@@ -2,7 +2,7 @@
 Requires at least: 6.2
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.16.1
+Stable tag: 1.16.2
 License: GPLv2 or later
 
 Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e animazioni del prototipo approvato.
@@ -25,6 +25,9 @@ Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e a
 * Montserrat — SIL Open Font License 1.1
 
 == Changelog ==
+
+= 1.16.2 =
+* Recensioni: le virgolette gialle comparivano come «â€œ» in alcuni browser. Ora i file di stile e gli script del plugin non contengono caratteri speciali fuori dai commenti: si leggono giusti con qualsiasi codifica.
 
 = 1.16.1 =
 * Contatti: con uno sfondo chiaro e «Testi scuri» diventano scuri anche il titolo, l'etichetta, «Preferisci parlarmi subito?», i pulsanti e il modulo (campi chiari). Valgono anche i colori di titoli, testi ed etichette scelti nella scheda Sfondo.
