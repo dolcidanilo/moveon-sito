@@ -41,9 +41,8 @@ function mo_sezioni_def( array $d ): array {
 		),
 		'intestazione' => array(
 			'name'   => 'MoveOn · Intestazione di pagina',
-			'desc'   => 'La parte alta di una pagina: etichetta, titolo grande, testo e pulsante. Con la scheda Sfondo puoi metterci una foto.',
+			'desc'   => 'La parte alta di una pagina: titolo grande, testo e pulsante. Con la scheda Sfondo puoi metterci una foto.',
 			'params' => array(
-				mo_p_text( 'etichetta', 'Etichetta in alto', $trattino, 'Testi', $d['intestazione']['etichetta'] ),
 				mo_p_area( 'titolo', 'Titolo della pagina', 'È il titolo principale (per Google conta molto): dì cosa offri e dove, es. «Siti web per la tua attività, a Pescara».', 'Testi', $d['intestazione']['titolo'] ),
 				mo_p_area( 'testo', 'Testo', $trattino, 'Testi', $d['intestazione']['testo'] ),
 				mo_p_text( 'pulsante', 'Pulsante: testo', $trattino, 'Testi', $d['intestazione']['pulsante'] ),
@@ -268,6 +267,7 @@ function mo_render_intestazione( $atts ): string {
 		array_merge(
 			mo_testa_sezione( $a, mo_anchor( $a['anchor'], 'inizio' ) ),
 			array(
+				'etichetta' => '', // 1.16.4: l'etichetta sopra il titolo è stata tolta in tutto il sito (anche se resta salvata nella pagina)
 				'righe'     => mo_lines( $a['titolo'] ),
 				'testo'     => mo_facoltativo( $a['testo'] ),
 				'pulsante'  => '' !== $btn ? array( 'testo' => $btn, 'href' => mo_href( $a['link'] ) ) : null,

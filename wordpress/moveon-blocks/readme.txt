@@ -2,7 +2,7 @@
 Requires at least: 6.2
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.16.3
+Stable tag: 1.16.4
 License: GPLv2 or later
 
 Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e animazioni del prototipo approvato.
@@ -25,6 +25,11 @@ Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e a
 * Montserrat — SIL Open Font License 1.1
 
 == Changelog ==
+
+= 1.16.4 =
+* Intestazione di pagina: tolta in tutto il sito l'etichetta sopra il titolo (es. «Servizi»).
+* La barra gialla di avanzamento compare insieme al fondo del menu fisso, non prima.
+* Sottomenu: al passaggio del mouse la voce ha il fondo del colore del testo e il testo chiaro.
 
 = 1.16.3 =
 * Punti di forza: la nota sotto il pulsante va a capo dove si scrive «|» o « · » (es. «Prova il pannello»: nome utente e password su due righe).

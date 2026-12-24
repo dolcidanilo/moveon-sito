@@ -160,7 +160,8 @@ img,svg{max-width:100%}
 .mo-nav a{position:relative;padding:8px 0;color:inherit;text-decoration:none;font:700 12px/16px var(--mo-font);letter-spacing:.12em;text-transform:uppercase}
 .mo-nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--mo-accent);transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.7,0,.3,1)}
 .mo-nav a:hover::after,.mo-nav a.mo-is-active::after{transform:scaleX(1);transform-origin:left}
-.mo-progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--mo-accent);transform:scaleX(0);transform-origin:left}
+.mo-progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--mo-accent);transform:scaleX(0);transform-origin:left;opacity:0;transition:opacity .3s}
+.mo-scrolled .mo-progress{opacity:1} /* la barra compare insieme al fondo del menu fisso */
 .mo-menu-btn{display:none;width:48px;height:48px;margin-left:auto;border:0;border-radius:8px;background:transparent;color:inherit;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer}
 .mo-menu-btn span{display:block;width:24px;height:2px;background:currentColor;transition:transform .3s}
 .mo-menu-open .mo-menu-btn span:first-child{transform:translateY(4px) rotate(45deg)}
@@ -970,7 +971,7 @@ html.mo-menu-open .mo-prj-cover img,html.mo-menu-open .mo-car-card img{view-tran
 .mo-sub{position:absolute;left:-20px;top:100%;z-index:60;display:flex;flex-direction:column;min-width:260px;padding:10px;border-radius:14px;background:var(--mo-surface);box-shadow:0 20px 50px -12px rgba(15,23,42,.35);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s}
 .mo-nav-item:hover .mo-sub,.mo-nav-item:focus-within .mo-sub{opacity:1;visibility:visible;transform:translateY(0)}
 .mo-nav.mo-nav .mo-sub a{padding:10px 14px;border-radius:8px;font:600 15px/1.3 var(--mo-font);letter-spacing:0;text-transform:none;color:var(--mo-ink);white-space:nowrap}
-.mo-nav.mo-nav .mo-sub a:is(:hover,:focus){background:var(--mo-surface-alt);color:var(--mo-ink)}
+.mo-nav.mo-nav .mo-sub a:is(:hover,:focus){background:var(--mo-ink);color:var(--mo-surface)} /* al passaggio: fondo del colore del testo, testo del colore del riquadro */
 .mo-nav .mo-sub a::after{display:none}
 .mo-mm-subs{display:flex;flex-direction:column;gap:6px;margin:-4px 0 8px 4px}
 .mo-mm-sub.mo-mm-sub:is(:link,:visited,:hover,:focus,:active){display:inline-flex;align-items:center;gap:10px;color:var(--mo-c7);text-decoration:none;font:600 20px/1.3 var(--mo-font)}

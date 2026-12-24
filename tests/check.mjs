@@ -1086,6 +1086,32 @@ const hzShim = (hz) => `(() => { let q = []; setInterval(() => { const t = perfo
   await page.close();
 }
 
+/* ---------------- 1.16.4: niente etichetta nelle intestazioni, barra gialla con il menu fisso, sottomenu ---------------- */
+{
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(URL + 'servizi/siti-web/?mo_tema=chiaro', { waitUntil: 'load' });
+  await page.waitForTimeout(800);
+  const badge = await page.evaluate(() => !!document.querySelector('.mo-ph .mo-prj-badge'));
+  check('Intestazione di pagina: niente etichetta sopra il titolo', !badge);
+  const op0 = await page.evaluate(() => getComputedStyle(document.querySelector('.mo-progress')).opacity);
+  await page.mouse.wheel(0, 40); await page.waitForTimeout(600);
+  const op40 = await page.evaluate(() => ({ o: getComputedStyle(document.querySelector('.mo-progress')).opacity, s: document.documentElement.classList.contains('mo-scrolled') }));
+  await page.mouse.wheel(0, 400); await page.waitForTimeout(900);
+  const op1 = await page.evaluate(() => getComputedStyle(document.querySelector('.mo-progress')).opacity);
+  check('Barra gialla di avanzamento: compare solo insieme al fondo del menu fisso', op0 === '0' && (op40.s || op40.o === '0') && op1 === '1', `${op0} · ${JSON.stringify(op40)} · ${op1}`);
+  const voce = page.locator('.mo-nav-item:has(.mo-sub)').first();
+  let sub = null;
+  if (await voce.count()) {
+    await voce.hover(); await page.waitForTimeout(400);
+    const link = page.locator('.mo-nav-item:has(.mo-sub) .mo-sub a').nth(1);
+    const prima = await link.evaluate((a) => getComputedStyle(a).color);
+    await link.hover(); await page.waitForTimeout(400);
+    sub = await link.evaluate((a, prima) => ({ prima, fondo: getComputedStyle(a).backgroundColor, testo: getComputedStyle(a).color, riquadro: getComputedStyle(a.closest('.mo-sub')).backgroundColor }), prima);
+  }
+  check('Sottomenu: al passaggio fondo del colore del testo e testo chiaro', sub && sub.fondo === sub.prima && sub.testo === sub.riquadro, JSON.stringify(sub));
+  await page.close();
+}
+
 /* ---------------- Foto per smartphone (1.13.0) ---------------- */
 {
   const nomi = () => ({
