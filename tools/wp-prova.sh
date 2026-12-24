@@ -178,6 +178,16 @@ if ( ! get_page_by_path( "prova-contatti-bianco" ) ) {
   echo "· Pagina prova-contatti-bianco creata\n";
 }
 ' 2>/dev/null
+# Come lavoro con la foto a sinistra e i passi su due file (1.16.5), dopo i Punti di forza su sfondo blu
+php wpcli.php '
+if ( ! get_page_by_path( "prova-passi-foto" ) ) {
+  $f = mo_importa_immagine( "contatti-lettore.jpg", "Foto di prova per Chi sono" );
+  $c = mo_riga( "[mo_punti sfondo_colore=\"#223ab8\" sfondo_testi=\"chiari\"]" ) . mo_riga( "[mo_passi immagine=\"$f\"]" ) . mo_riga( "[mo_passi anchor=\"senza-foto\"]" );
+  $id = wp_insert_post( array( "post_type" => "page", "post_status" => "publish", "post_title" => "Prova passi foto", "post_name" => "prova-passi-foto", "post_content" => $c ) );
+  update_post_meta( $id, "_wp_page_template", "moveon-pagina-intera" );
+  echo "· Pagina prova-passi-foto creata\n";
+}
+' 2>/dev/null
 # Foto per smartphone (1.13.0): ogni foto ha la sua versione per il telefono
 php wpcli.php '
 if ( ! get_page_by_path( "prova-foto-telefono" ) ) {

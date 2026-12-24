@@ -67,6 +67,8 @@ function mo_misure_foto(): array {
 		'contatti'     => '1000 × 1250 px (verticale 4:5)',
 		'servizi'      => '1000 × 1000 px (quadrata)',
 		'punti'        => '1200 × 750 px (orizzontale 16:10)',
+		'passi'        => '1200 × 900 px (orizzontale 4:3)',
+		'passi_tel'    => '1000 × 750 px (orizzontale 4:3)',
 		'nastro'       => '1600 × 600 px',
 		'numero'       => '1600 × 600 px',
 		'idea'         => '1000 × 900 px',

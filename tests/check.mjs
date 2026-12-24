@@ -1112,6 +1112,37 @@ const hzShim = (hz) => `(() => { let q = []; setInterval(() => { const t = perfo
   await page.close();
 }
 
+/* ---------------- 1.16.5: Punti di forza senza bordo sul blu, Come lavoro con la foto ---------------- */
+{
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(URL + 'prova-passi-foto/?mo_tema=chiaro', { waitUntil: 'load' });
+  await page.waitForTimeout(1200);
+  const r = await page.evaluate(() => {
+    const ombra = getComputedStyle(document.querySelector('.mo-pt .mo-pt-card')).boxShadow;
+    const sec = document.querySelector('.mo-ps--foto'); if (!sec) return { ombra };
+    sec.querySelectorAll('.mo-stagger > *').forEach((x) => { x.style.opacity = 1; x.style.transform = 'none'; });
+    const b = (el) => el.getBoundingClientRect();
+    const foto = b(sec.querySelector('.mo-ps-foto')), lista = b(sec.querySelector('.mo-ps-list')), testa = b(sec.querySelector('.mo-sec-head'));
+    const it = [...sec.querySelectorAll('.mo-ps-item')].map((x) => Math.round(b(x).top));
+    const senza = document.querySelector('#senza-foto .mo-ps-item:nth-child(4)');
+    return { ombra, fotoSinistra: foto.right < lista.left, titoliSopra: testa.bottom <= foto.top, stessaAltezza: Math.abs(foto.height - lista.height) < 2,
+      dueFile: it[0] === it[1] && it[2] === it[3] && it[2] > it[0], riquadro: getComputedStyle(sec.querySelector('.mo-ps-grid'), '::before').content !== 'none',
+      senzaFotoInRiga: senza && Math.round(b(senza).top) === Math.round(b(document.querySelector('#senza-foto .mo-ps-item')).top) };
+  });
+  check('Punti di forza su sfondo blu: card senza bordo scuro', /^none$|rgba\(0, 0, 0, 0\)/.test(r.ombra), r.ombra);
+  check('Come lavoro con la foto: titoli sopra, foto a sinistra alta quanto i passi, passi su due file e riquadro a righe', r.fotoSinistra && r.titoliSopra && r.stessaAltezza && r.dueFile && r.riquadro, JSON.stringify(r));
+  check('Come lavoro senza foto: i passi restano in una riga', r.senzaFotoInRiga, JSON.stringify(r));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(500);
+  const t = await page.evaluate(() => {
+    const sec = document.querySelector('.mo-ps--foto'); const b = (el) => el.getBoundingClientRect();
+    const it = [...sec.querySelectorAll('.mo-ps-item')].map((x) => Math.round(b(x).top));
+    return { fotoSopra: b(sec.querySelector('.mo-ps-foto')).bottom <= b(sec.querySelector('.mo-ps-list')).top, unaColonna: it[1] > it[0], largo: document.documentElement.scrollWidth <= 390 };
+  });
+  check('Come lavoro con la foto sul telefono: foto sopra, passi in colonna, niente scorrimento di lato', t.fotoSopra && t.unaColonna && t.largo, JSON.stringify(t));
+  await page.close();
+}
+
 /* ---------------- Foto per smartphone (1.13.0) ---------------- */
 {
   const nomi = () => ({

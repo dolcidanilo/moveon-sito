@@ -557,5 +557,10 @@ $ult15 = get_posts( array( 'post_type' => MO_RICHIESTE, 'post_status' => 'any', 
 check( 'Modulo nella pagina della demo: nessuna email, la richiesta resta come esempio', 200 === $res15->get_status() && 0 === $mail15 && $ult15 && '1' === get_post_meta( $ult15[0]->ID, '_mo_demo', true ) );
 mo_demo_crea( true );
 
+// 1.16.5: Come lavoro con la foto
+$f165 = get_posts( array( 'post_type' => 'attachment', 'numberposts' => 1, 'post_mime_type' => 'image/jpeg', 'fields' => 'ids' ) );
+$p165 = do_shortcode( '[mo_passi immagine="' . ( $f165[0] ?? 0 ) . '"]' );
+check( 'Come lavoro: con la foto impaginazione foto + passi su due file e riquadro; senza foto come prima', $f165 && str_contains( $p165, 'mo-ps--foto' ) && str_contains( $p165, 'mo-ps-riquadro' ) && str_contains( $p165, 'class="mo-ps-foto"' ) && ! str_contains( do_shortcode( '[mo_passi]' ), 'mo-ps--foto' ) && ! str_contains( do_shortcode( '[mo_passi riquadro="no" immagine="' . ( $f165[0] ?? 0 ) . '"]' ), 'mo-ps-riquadro' ) );
+
 echo "\n{$ok}/" . ( $ok + $fail ) . " controlli superati\n";
 exit( $fail ? 1 : 0 );

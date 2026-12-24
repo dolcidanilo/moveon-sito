@@ -1,11 +1,21 @@
-{{! COME LAVORO · anchor sfondo etichetta titolo; passi (num, titolo, testo); quanti }}
-<section class="mo-block mo-sec mo-ps" id="{{anchor}}" data-mo-block="passi">
+{{! COME LAVORO · anchor sfondo etichetta titolo; passi (num, titolo, testo); quanti; con_foto, foto (url, alt, w, h, pos, tel), riquadro }}
+<section class="mo-block mo-sec mo-ps{{#con_foto}} mo-ps--foto{{/con_foto}}" id="{{anchor}}" data-mo-block="passi">
   {{{sfondo}}}
   <div class="mo-wrap mo-sec-head">
     {{#etichetta}}<p class="mo-overline-h2">{{etichetta}}</p>{{/etichetta}}
     {{#titolo}}<h2 class="mo-sec-title">{{titolo}}</h2>{{/titolo}}
   </div>
+  {{#con_foto}}
+  <div class="mo-wrap mo-ps-grid{{#riquadro}} mo-ps-riquadro{{/riquadro}}">
+    {{#foto}}<div class="mo-ps-foto"><picture class="mo-pic">{{#tel}}<source media="(max-width: 767px)" srcset="{{url}}"{{#w}} width="{{w}}" height="{{h}}"{{/w}}>{{/tel}}<img src="{{url}}" alt="{{alt}}"{{#w}} width="{{w}}" height="{{h}}"{{/w}} style="object-position:{{pos}}" loading="lazy" decoding="async"></picture></div>{{/foto}}
+    <ol class="mo-ps-list mo-stagger">
+      {{#passi}}<li class="mo-ps-item"><span class="mo-ps-num">{{num}}</span><h3>{{titolo}}</h3><p>{{testo}}</p></li>{{/passi}}
+    </ol>
+  </div>
+  {{/con_foto}}
+  {{^con_foto}}
   <ol class="mo-wrap mo-ps-list mo-stagger" style="--mo-quanti:{{quanti}}">
     {{#passi}}<li class="mo-ps-item"><span class="mo-ps-num">{{num}}</span><h3>{{titolo}}</h3><p>{{testo}}</p></li>{{/passi}}
   </ol>
+  {{/con_foto}}
 </section>

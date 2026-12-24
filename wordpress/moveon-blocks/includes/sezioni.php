@@ -93,6 +93,10 @@ function mo_sezioni_def( array $d ): array {
 				mo_p_text( 'etichetta', 'Etichetta in alto', $trattino, 'Testi', $d['passi']['etichetta'] ),
 				mo_p_area( 'titolo', 'Titolo', $trattino, 'Testi', $d['passi']['titolo'] ),
 				mo_p_group( 'passi', 'Passi', array( mo_p_text( 'titolo', 'Titolo', '', '' ), mo_p_area( 'testo', 'Testo', '', '' ) ), $d['passi']['passi'], 'Di solito 3 o 4.' ),
+				mo_p_img( 'immagine', 'Foto · computer (facoltativa)', 'Con la foto, sotto i titoli: foto a sinistra e passi a destra su due file (01 02 / 03 04). La foto è alta quanto i passi e può tagliarsi un po’. Senza foto i passi stanno tutti in una riga.', 'Immagini', mo_misure_foto()['passi'] ),
+				mo_p_img_tel( 'immagine_tel', 'Foto · smartphone', mo_misure_foto()['passi_tel'] ),
+				mo_p_text( 'immagine_pos', 'Punto focale della foto', 'Il punto da tenere sempre visibile, in percentuale orizzontale e verticale: «50% 50%» = centro, «50% 30%» = un po’ più in alto.', 'Immagini', $d['passi']['immagine_pos'] ),
+				mo_p_drop( 'riquadro', 'Riquadro a righe dietro i testi', array( 'Sì' => 'si', 'No' => 'no' ), $d['passi']['riquadro'], 'Solo con la foto: un riquadro a righe sottili che parte da dietro la foto e arriva al bordo destro.', 'Immagini' ),
 				mo_p_anchor( $d['passi']['anchor'] ),
 				...mo_p_sfondo(),
 			),
@@ -323,7 +327,24 @@ function mo_render_passi( $atts ): string {
 	foreach ( mo_group( $a['passi'] ) as $i => $p ) {
 		$passi[] = array( 'num' => sprintf( '%02d', $i + 1 ), 'titolo' => mo_text( $p['titolo'] ?? '' ), 'testo' => mo_text( $p['testo'] ?? '' ) );
 	}
-	return MO_Tpl::render( 'passi', array_merge( mo_testa_sezione( $a, mo_anchor( $a['anchor'], 'come-lavoro' ) ), array( 'passi' => $passi, 'quanti' => max( 1, count( $passi ) ) ) ) );
+	$img = mo_image( $a['immagine'] ?? '', '', 'large' );
+	if ( $img ) {
+		$img['pos'] = implode( '% ', mo_focus( $a['immagine_pos'] ?? '50% 50%' ) ) . '%';
+		$img['tel'] = mo_image_tel( $a['immagine_tel'] ?? 0 );
+	}
+	return MO_Tpl::render(
+		'passi',
+		array_merge(
+			mo_testa_sezione( $a, mo_anchor( $a['anchor'], 'come-lavoro' ) ),
+			array(
+				'passi'    => $passi,
+				'quanti'   => max( 1, count( $passi ) ),
+				'con_foto' => (bool) $img,
+				'foto'     => $img,
+				'riquadro' => $img && 'no' !== ( $a['riquadro'] ?? 'si' ),
+			)
+		)
+	);
 }
 
 function mo_render_elenco( $atts ): string {

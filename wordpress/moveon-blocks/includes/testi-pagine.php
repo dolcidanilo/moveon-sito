@@ -62,6 +62,8 @@ function mo_defaults_sezioni(): array {
 			'anchor'    => 'come-lavoro',
 			'etichetta' => 'Come lavoro',
 			'titolo'    => 'Quattro passi, nessuna sorpresa.',
+			'immagine_pos' => '50% 50%',
+			'riquadro'  => 'si',
 			'passi'     => array(
 				array( 'titolo' => 'Ascolto', 'testo' => 'Mi racconti la tua attività e cosa vuoi ottenere.' ),
 				array( 'titolo' => 'Proposta', 'testo' => 'Ti mando idea, tempi e costi, chiari e per iscritto.' ),
