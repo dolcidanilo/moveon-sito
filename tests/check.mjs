@@ -981,8 +981,8 @@ const hzShim = (hz) => `(() => { let q = []; setInterval(() => { const t = perfo
   await Promise.all([page.waitForNavigation(), page.click('#mo-demo-bar a')]);
   check('Demo: nascosta a Google, «Torna al sito» porta alla pagina Gestionali', /noindex/.test(robots) && /\/servizi\/gestionali\/$/.test(page.url()), robots + ' ' + page.url());
   await page.goto(URL + 'servizi/siti-web/', { waitUntil: 'load' });
-  const p = await page.evaluate(() => ({ nota: document.querySelector('#pannello .mo-pt-nota')?.textContent || '', href: document.querySelector('#pannello .mo-pt-btn')?.getAttribute('href') || '' }));
-  check('Siti web: riquadro «Prova il pannello» con nome utente e password della demo', /dentista-demo/.test(p.nota) && /Password: \S+/.test(p.nota) && /gestione\/\?per=dentista-demo/.test(p.href) && !err.length, JSON.stringify(p) + err.join('|'));
+  const p = await page.evaluate(() => ({ nota: [...document.querySelectorAll('#pannello .mo-pt-nota')].map((x) => x.textContent).join(' | '), righe: document.querySelectorAll('#pannello .mo-pt-nota').length, href: document.querySelector('#pannello .mo-pt-btn')?.getAttribute('href') || '' }));
+  check('Siti web: riquadro «Prova il pannello» con nome utente e password della demo, su due righe', /^Nome utente: dentista-demo \| Password: \S+$/.test(p.nota) && p.righe === 2 && /gestione\/\?per=dentista-demo/.test(p.href) && !err.length, JSON.stringify(p) + err.join('|'));
   await page.close();
 }
 
@@ -1066,6 +1066,24 @@ const hzShim = (hz) => `(() => { let q = []; setInterval(() => { const t = perfo
   const d = await page.evaluate(() => [getComputedStyle(document.querySelector('.mo-ct-big')).color, getComputedStyle(document.querySelector('.mo-fld input')).backgroundColor]);
   check('Contatti di serie: restano blu con i testi chiari', d[0] === 'rgb(244, 245, 247)' && d[1] === 'rgb(24, 35, 67)', JSON.stringify(d));
   await ctx.close();
+}
+
+/* ---------------- 1.16.3: righe delle Domande frequenti chiare con «Testi chiari» ---------------- */
+{
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(URL + 'servizi/siti-web/?mo_tema=chiaro', { waitUntil: 'load' });
+  const fq = await page.evaluate(() => {
+    const sec = document.querySelector('.mo-fq'); if (!sec) return null;
+    const bg = sec.querySelector(':scope > .mo-bg--colore') || document.createElement('div');
+    const prima = getComputedStyle(sec.querySelector('.mo-fq-item')).borderBottomColor;
+    bg.className = 'mo-bg mo-bg--colore'; bg.setAttribute('data-testi', 'chiari'); bg.style.backgroundColor = '#2563eb';
+    if (!bg.parentNode) sec.prepend(bg);
+    const dopo = getComputedStyle(sec.querySelector('.mo-fq-item')).borderBottomColor;
+    return { prima, dopo };
+  });
+  const chiara = (c) => { const n = (c.match(/[\d.]+/g) || []).map(Number); const v = /srgb/.test(c) ? n.slice(0, 3).map((x) => x * 255) : n.slice(0, 3); return v.every((x) => x > 200); };
+  check('Domande frequenti: con «Testi chiari» le righe tra le domande sono chiare, sul fondo chiaro scure', fq && chiara(fq.dopo) && !chiara(fq.prima), JSON.stringify(fq));
+  await page.close();
 }
 
 /* ---------------- Foto per smartphone (1.13.0) ---------------- */

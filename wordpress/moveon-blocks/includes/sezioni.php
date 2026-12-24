@@ -78,7 +78,7 @@ function mo_sezioni_def( array $d ): array {
 						mo_p_img( 'immagine', 'Foto (facoltativa)', 'JPG o PNG. Stessa forma su computer e telefono.', '', mo_misure_foto()['punti'] ),
 						mo_p_text( 'pulsante', 'Pulsante (facoltativo)', 'Es. «Prova la demo». Vuoto = niente pulsante.', '' ),
 						mo_p_text( 'link', 'Pulsante: porta a', 'Es. /demo/ristorante/ (si apre in una nuova scheda) oppure /contatti/.', '' ),
-						mo_p_text( 'nota', 'Nota sotto il pulsante (facoltativa)', 'Riga piccola. {utente-demo} e {password-demo} diventano i dati della demo del pannello.', '' ),
+						mo_p_text( 'nota', 'Nota sotto il pulsante (facoltativa)', 'Scritta piccola. Va a capo dove scrivi | oppure · (punto in mezzo). {utente-demo} e {password-demo} diventano i dati della demo del pannello.', '' ),
 					),
 					$d['punti']['punti'],
 					'Trascinale per cambiare l’ordine.'
@@ -310,7 +310,8 @@ function mo_render_punti( $atts ): string {
 			$href             = mo_href( $link );
 			$card['pulsante'] = array( 'testo' => $testo, 'href' => $href, 'nuova' => ! str_starts_with( $link, '#' ) && ! str_starts_with( $link, '/contatti' ) );
 		}
-		$card['nota'] = '-' === $nota ? '' : $nota;
+		// Nota su più righe: va a capo al posto di « · » e di «|» (es. nome utente e password uno sotto l'altro)
+		$card['nota'] = '-' === $nota ? array() : array_values( array_filter( array_map( 'trim', preg_split( '/\s+·\s+|\s*\|\s*/u', $nota ) ), 'strlen' ) );
 		$punti[]      = $card;
 	}
 	return MO_Tpl::render( 'punti', array_merge( mo_testa_sezione( $a, mo_anchor( $a['anchor'], 'punti-di-forza' ) ), array( 'punti' => $punti ) ) );

@@ -539,7 +539,7 @@ $siti15 = mo_pagina_pronta( 'siti-web' );
 check( 'Aggiungi i Gestionali: riquadro «Prova il pannello» nella pagina Siti web, prima delle domande; seconda volta niente da fare', $siti15 && 1 === substr_count( (string) $siti15->post_content, 'dentista-demo' ) && strpos( $siti15->post_content, 'dentista-demo' ) < strpos( $siti15->post_content, '[mo_faq' ) && array() === mo_aggiungi_gestionali()['fatto'] );
 $card15 = do_shortcode( '[mo_punti punti="' . rawurlencode( wp_json_encode( array( array( 'titolo' => 'A', 'testo' => 'B', 'pulsante' => 'Prova', 'link' => '/demo/ristorante/', 'nota' => 'Utente {utente-demo} · {password-demo}' ) ) ) ) . '"]' );
 $demo15 = mo_demo_dati_pubblici();
-check( 'Punti di forza: pulsante in una nuova scheda e nota con i dati veri della demo', str_contains( $card15, 'href="' . home_url( '/demo/ristorante/' ) . '" target="_blank"' ) && $demo15 && str_contains( $card15, 'Utente dentista-demo · ' . esc_html( $demo15['password'] ) ) );
+check( 'Punti di forza: pulsante in una nuova scheda e nota con i dati veri della demo', str_contains( $card15, 'href="' . home_url( '/demo/ristorante/' ) . '" target="_blank"' ) && $demo15 && str_contains( $card15, '<small class="mo-pt-nota">Utente dentista-demo</small><small class="mo-pt-nota">' . esc_html( $demo15['password'] ) . '</small>' ) );
 check( 'Demo del pannello: ripristino ogni notte programmato', (bool) wp_next_scheduled( 'mo_demo_notte' ) );
 $u15 = get_user_by( 'login', MO_DEMO_UTENTE );
 $att15 = wp_insert_attachment( array( 'post_title' => 'caricata da un visitatore', 'post_mime_type' => 'image/jpeg', 'post_status' => 'inherit', 'post_author' => $u15->ID ) );

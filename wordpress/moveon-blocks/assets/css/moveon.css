@@ -901,6 +901,7 @@ html.mo-menu-open .mo-prj-cover img,html.mo-menu-open .mo-car-card img{view-tran
 .mo-block .mo-pt-btn{align-self:flex-start;margin-top:auto}
 .mo-pt-card:has(.mo-pt-btn) p{margin-bottom:24px}
 .mo-pt-nota{display:block;margin-top:12px;font-size:13px;line-height:1.5;color:var(--mo-muted)}
+.mo-pt-nota + .mo-pt-nota{margin-top:2px}
 
 /* Come lavoro */
 .mo-ps{background:var(--mo-surface-alt)}
@@ -936,7 +937,7 @@ html.mo-menu-open .mo-prj-cover img,html.mo-menu-open .mo-car-card img{view-tran
 
 /* Domande frequenti */
 .mo-fq-list > *{max-width:900px}
-.mo-fq-item{border-bottom:1px solid var(--mo-border)}
+.mo-fq-item{border-bottom:1px solid var(--mo-fq-linea,color-mix(in srgb,var(--mo-ink) 22%,transparent))} /* le righe seguono il colore dei titoli: chiare sugli sfondi scuri */
 .mo-block .mo-fq-item summary{position:relative;display:block;padding:24px 48px 24px 0;font:700 19px/1.4 var(--mo-font);color:var(--mo-ink);cursor:pointer;list-style:none}
 .mo-fq-item summary::-webkit-details-marker{display:none}
 .mo-fq-ico{position:absolute;right:8px;top:50%;width:16px;height:16px;margin-top:-8px}
