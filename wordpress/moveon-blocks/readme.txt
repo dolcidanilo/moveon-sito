@@ -2,7 +2,7 @@
 Requires at least: 6.2
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.16.6
+Stable tag: 1.16.7
 License: GPLv2 or later
 
 Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e animazioni del prototipo approvato.
@@ -25,6 +25,9 @@ Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e a
 * Montserrat — SIL Open Font License 1.1
 
 == Changelog ==
+
+= 1.16.7 =
+* Punti di forza: sopra la sezione compariva la scritta «)) }}» (errore nella nota interna del modello HTML, dalla 1.16.3). Corretto, e un controllo verifica che nessuna sezione lasci resti del modello.
 
 = 1.16.6 =
 * Come lavoro: la foto non si vedeva su iPhone (Safari) sotto i 1024 px. Ora sul telefono la foto ha una sua altezza (4:3).

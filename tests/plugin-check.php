@@ -562,5 +562,17 @@ $f165 = get_posts( array( 'post_type' => 'attachment', 'numberposts' => 1, 'post
 $p165 = do_shortcode( '[mo_passi immagine="' . ( $f165[0] ?? 0 ) . '"]' );
 check( 'Come lavoro: con la foto impaginazione foto + passi su due file e riquadro; senza foto come prima', $f165 && str_contains( $p165, 'mo-ps--foto' ) && str_contains( $p165, 'mo-ps-riquadro' ) && str_contains( $p165, 'class="mo-ps-foto"' ) && ! str_contains( do_shortcode( '[mo_passi]' ), 'mo-ps--foto' ) && ! str_contains( do_shortcode( '[mo_passi riquadro="no" immagine="' . ( $f165[0] ?? 0 ) . '"]' ), 'mo-ps-riquadro' ) );
 
+// 1.16.7: nessun resto della sintassi dei modelli ({{ o }}) nella pagina, per nessun elemento (bug «)) }}» della 1.16.3)
+$resti = array();
+foreach ( array_keys( mo_blocks() ) as $k17 ) {
+	if ( ! shortcode_exists( 'mo_' . $k17 ) ) { continue; }
+	$h17 = do_shortcode( '[mo_' . $k17 . ']' );
+	if ( str_contains( $h17, '}}' ) || str_contains( $h17, '{{' ) ) { $resti[] = $k17; }
+}
+foreach ( glob( WP_PLUGIN_DIR . '/moveon-blocks/templates/*.html' ) as $t17 ) {
+	if ( preg_match( '/\{\{![^}]*\{\{/', file_get_contents( $t17 ) ) ) { $resti[] = basename( $t17 ); }
+}
+check( 'Nessun resto di {{ }} nelle sezioni e nessun {{ dentro le note dei modelli', ! $resti, implode( ', ', $resti ) );
+
 echo "\n{$ok}/" . ( $ok + $fail ) . " controlli superati\n";
 exit( $fail ? 1 : 0 );
