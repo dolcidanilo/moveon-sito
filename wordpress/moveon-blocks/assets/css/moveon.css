@@ -112,7 +112,7 @@ img,svg{max-width:100%}
 .mo-shield .mo-px i{border-radius:3px;transition:box-shadow .6s}
 .mo-gar-art.mo-is-done .mo-px-ck i{box-shadow:0 0 14px 2px rgba(245,158,11,.75)}
 .mo-gar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none}
-.mo-gar-card{position:relative;padding:32px 28px 28px;border-radius:12px;background:var(--mo-carta,var(--mo-c7));box-shadow:var(--mo-shadow-card)}
+.mo-gar-card{position:relative;padding:32px 28px 28px;border-radius:12px;background:var(--mo-carta,var(--mo-c7));box-shadow:inset 0 0 0 1px var(--mo-carta-bordo,color-mix(in srgb,var(--mo-c3) 30%,transparent)),var(--mo-shadow-card)} /* bordo leggero colorato: le card si distinguono dal fondo anche sul telefono */
 .mo-gar-stamp{display:block;width:76px;height:76px;margin-bottom:24px;color:var(--mo-link)}
 .mo-gar-stamp svg{display:block;width:100%;height:100%;overflow:visible}
 .mo-gar-card h3{margin:0 0 8px;font:700 20px/28px var(--mo-font);color:var(--mo-ink)}
@@ -929,7 +929,7 @@ html.mo-menu-open .mo-prj-cover img,html.mo-menu-open .mo-car-card img{view-tran
 /* Non sai da dove partire? */
 .mo-si{background:var(--mo-surface-alt)}
 .mo-si-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.mo-si-card{display:flex;flex-direction:column;padding:32px;border-radius:16px;background:var(--mo-carta,var(--mo-c7));box-shadow:var(--mo-shadow-card)}
+.mo-si-card{display:flex;flex-direction:column;padding:32px;border-radius:16px;background:var(--mo-carta,var(--mo-c7));box-shadow:inset 0 0 0 1px var(--mo-carta-bordo,color-mix(in srgb,var(--mo-c3) 30%,transparent)),var(--mo-shadow-card)}
 /* Card a scacchiera: chiare (titolo blu notte, consigli blu) e blu notte (titolo chiaro, consigli blu acceso);
    virgolette gialle, «Ti consiglio» piccolo e grigio, «Chiedimi un consiglio» pulsante giallo come «Invia Richiesta». */
 .mo-si-card{--mo-si-titolo:var(--mo-c2);--mo-si-label:#64748b;--mo-si-etichetta:var(--mo-c1);--mo-si-etichetta-testo:var(--mo-c7)}
@@ -993,9 +993,11 @@ html.mo-menu-open .mo-prj-cover img,html.mo-menu-open .mo-car-card img{view-tran
 @media (max-width:1023px){
   .mo-pt-grid,.mo-si-grid,.mo-rc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mo-block .mo-ps-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .mo-ps-grid{grid-template-columns:1fr;gap:40px;padding-block:0 40px}
+  .mo-ps-grid{grid-template-columns:1fr;gap:40px;padding-block:0 40px;align-items:start}
   .mo-ps-riquadro::before{top:120px;left:40px}
-  .mo-ps-foto{min-height:0;aspect-ratio:4/3}
+  /* Sul telefono la foto non e posizionata: ha la sua altezza (4:3). Safari su iPhone dava altezza zero alla cella vuota e non caricava la foto */
+  .mo-ps-foto{min-height:0}
+  .mo-ps-foto img{position:static;height:auto;aspect-ratio:4/3}
   .mo-cb-grid{grid-template-columns:1fr;gap:32px}
   .mo-cb-num{align-self:auto}
 }

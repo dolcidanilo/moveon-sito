@@ -2,7 +2,7 @@
 Requires at least: 6.2
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.16.5
+Stable tag: 1.16.6
 License: GPLv2 or later
 
 Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e animazioni del prototipo approvato.
@@ -25,6 +25,10 @@ Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e a
 * Montserrat — SIL Open Font License 1.1
 
 == Changelog ==
+
+= 1.16.6 =
+* Come lavoro: la foto non si vedeva su iPhone (Safari) sotto i 1024 px. Ora sul telefono la foto ha una sua altezza (4:3).
+* Garanzie e «Non sai da dove partire?»: card con un leggero bordo colorato (blu al 30%), si distinguono dal fondo anche sul telefono. Si cambia con la variabile --mo-carta-bordo.
 
 = 1.16.5 =
 * Punti di forza: sulle sezioni blu (testi chiari o tema scuro) le card non hanno più il bordo scuro.

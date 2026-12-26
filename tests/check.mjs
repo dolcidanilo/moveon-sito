@@ -788,12 +788,12 @@ const hzShim = (hz) => `(() => { let q = []; setInterval(() => { const t = perfo
     const cr = ct.getBoundingClientRect();
     return {
       chiare: [bg('.mo-cb'), bg('.mo-si'), bg('.mo-gar')], blu: [bg('.mo-hero'), bg('.mo-car'), bg('.mo-contact')], titolo: getComputedStyle(document.querySelector('.mo-gar .mo-statement')).color,
-      cardBordo: /inset/.test(card), side, item,
+      cardBordo: card, side, item,
       linea: { w: Math.round(parseFloat(linea.width)), contenuto: Math.round(cr.width - 2 * pad), colore: linea.backgroundColor }, bordoFooter: getComputedStyle(document.querySelector('.mo-foot')).borderTopWidth,
     };
   });
   check('Tema scuro: Chi sono, Non sai da dove partire? e Garanzie restano bianche, le altre blu', k.chiare.every((c) => c === 'rgb(244, 245, 247)' || c === 'rgb(248, 250, 252)') && k.blu.every((c) => c === 'rgb(34, 58, 184)') && k.titolo === 'rgb(34, 58, 184)', JSON.stringify({ chiare: k.chiare, blu: k.blu, titolo: k.titolo }));
-  check('Garanzie: card senza bordo', !k.cardBordo);
+  check('Garanzie: card con il leggero bordo colorato (1.16.6), niente bordo grigio', /inset/.test(k.cardBordo) && /0\.145098 0\.388235 0\.921569|37, 99, 235/.test(k.cardBordo), k.cardBordo);
   const et = await page.evaluate(() => {
     const c = [...document.querySelectorAll('.mo-si-card')], cs = (el, p) => getComputedStyle(el)[p];
     const info = (card) => ({ fondo: cs(card, 'backgroundColor'), titolo: cs(card.querySelector('.mo-si-q'), 'color'), virg: cs(card.querySelector('.mo-si-virg'), 'color'), voce: cs(card.querySelector('.mo-si-voci li'), 'backgroundColor'), voceTesto: cs(card.querySelector('.mo-si-voci li'), 'color'), btn: cs(card.querySelector('.mo-si-btn'), 'backgroundColor') });
@@ -1137,9 +1137,14 @@ const hzShim = (hz) => `(() => { let q = []; setInterval(() => { const t = perfo
   const t = await page.evaluate(() => {
     const sec = document.querySelector('.mo-ps--foto'); const b = (el) => el.getBoundingClientRect();
     const it = [...sec.querySelectorAll('.mo-ps-item')].map((x) => Math.round(b(x).top));
-    return { fotoSopra: b(sec.querySelector('.mo-ps-foto')).bottom <= b(sec.querySelector('.mo-ps-list')).top, unaColonna: it[1] > it[0], largo: document.documentElement.scrollWidth <= 390 };
+    const im = sec.querySelector('.mo-ps-foto img');
+    return { img: Math.round(b(im).height), statica: getComputedStyle(im).position === 'static', fotoSopra: b(sec.querySelector('.mo-ps-foto')).bottom <= b(sec.querySelector('.mo-ps-list')).top, unaColonna: it[1] > it[0], largo: document.documentElement.scrollWidth <= 390 };
   });
   check('Come lavoro con la foto sul telefono: foto sopra, passi in colonna, niente scorrimento di lato', t.fotoSopra && t.unaColonna && t.largo, JSON.stringify(t));
+  check('Come lavoro sul telefono: la foto ha una sua altezza (non posizionata, così si vede anche su iPhone)', t.statica && t.img > 200, JSON.stringify(t));
+  await page.goto(URL + '?mo_tema=chiaro', { waitUntil: 'load' });
+  const bordi = await page.evaluate(() => ['.mo-gar-card', '.mo-si-card'].map((s) => getComputedStyle(document.querySelector(s)).boxShadow));
+  check('Garanzie e «Non sai da dove partire?»: card con un leggero bordo colorato', bordi.every((x) => /inset/.test(x) && /0\.145098 0\.388235 0\.921569|37, 99, 235/.test(x)), bordi.join(' | '));
   await page.close();
 }
 
