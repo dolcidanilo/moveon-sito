@@ -2,7 +2,7 @@
 Requires at least: 6.2
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.16.9
+Stable tag: 1.16.10
 License: GPLv2 or later
 
 Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e animazioni del prototipo approvato.
@@ -25,6 +25,9 @@ Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e a
 * Montserrat — SIL Open Font License 1.1
 
 == Changelog ==
+
+= 1.16.10 =
+* Contatti: «(facoltativo)» dello stesso colore dell'etichetta «Telefono». Con «Testi scuri» (fondi chiari) i riquadri Chiamami / Chatta / Scrivimi hanno il fondo bianco al 60% (variabili --mo-ct-box e --mo-ct-box-hover); sui fondi scuri restano trasparenti.
 
 = 1.16.9 =
 * Cosa realizzo con la foto: foto alta 550 px su computer (larga 640, stessa forma; variabile --mo-el-foto-h), testi a destra centrati in verticale; sotto 1200 px la foto si rimpicciolisce in proporzione e i testi restano larghi almeno 420 px.

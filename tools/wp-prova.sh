@@ -178,6 +178,14 @@ if ( ! get_page_by_path( "prova-contatti-bianco" ) ) {
   echo "· Pagina prova-contatti-bianco creata\n";
 }
 ' 2>/dev/null
+# Contatti su fondo azzurro con «Testi scuri», come la pagina Contatti del cliente (1.16.10)
+php wpcli.php '
+if ( ! get_page_by_path( "prova-contatti-azzurro" ) ) {
+  $id = wp_insert_post( array( "post_type" => "page", "post_status" => "publish", "post_title" => "Prova contatti azzurro", "post_name" => "prova-contatti-azzurro", "post_content" => mo_riga( "[mo_contatti sfondo_colore=\"#60a5fa\" sfondo_testi=\"scuri\"]" ) . mo_riga( "[mo_contatti anchor=\"contatti-scuri\"]" ) ) );
+  update_post_meta( $id, "_wp_page_template", "moveon-pagina-intera" );
+  echo "· Pagina prova-contatti-azzurro creata\n";
+}
+' 2>/dev/null
 # Cosa realizzo con la foto a maschera e il riquadro (1.16.8)
 php wpcli.php '
 if ( ! get_page_by_path( "prova-elenco-foto" ) ) {

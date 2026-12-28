@@ -1148,6 +1148,15 @@ const hzShim = (hz) => `(() => { let q = []; setInterval(() => { const t = perfo
   await page.close();
 }
 
+/* ---------------- 1.16.10: Contatti, «facoltativo» come l'etichetta e riquadri bianchi al 60% sui fondi chiari ---------------- */
+{
+  const page = await browser.newPage({ viewport: { width: 1200, height: 880 } });
+  await page.goto(URL + 'prova-contatti-azzurro/?mo_tema=chiaro', { waitUntil: 'load' });
+  const r = await page.evaluate(() => [...document.querySelectorAll('.mo-contact')].map(c => ({ opt: getComputedStyle(c.querySelector('.mo-opt')).color, lab: getComputedStyle(c.querySelector('.mo-fld label')).color, box: getComputedStyle(c.querySelector('.mo-ct-item')).backgroundColor })));
+  check('Contatti: «(facoltativo)» dello stesso colore di «Telefono», riquadri dei contatti bianchi al 60% con «Testi scuri», trasparenti sul fondo scuro', r.every(x => x.opt === x.lab) && r[0].box === 'rgba(255, 255, 255, 0.6)' && r[1].box === 'rgba(0, 0, 0, 0)', JSON.stringify(r));
+  await page.close();
+}
+
 /* ---------------- 1.16.8: Cosa realizzo con la foto a maschera e il riquadro ---------------- */
 {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });

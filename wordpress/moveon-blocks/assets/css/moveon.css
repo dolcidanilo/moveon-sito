@@ -361,7 +361,7 @@ img,svg{max-width:100%}
 .mo-fld-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .mo-fld{display:flex;flex-direction:column;gap:8px}
 .mo-fld label{font:600 14px/20px var(--mo-font);color:#e2e8f0}
-.mo-fld .mo-opt{font-weight:500;color:#94a3b8}
+.mo-fld .mo-opt{font-weight:500;color:inherit} /* «(facoltativo)» dello stesso colore dell etichetta (1.16.10) */
 .mo-fld input,.mo-fld select,.mo-fld textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid #475569;border-radius:8px;background:var(--mo-c2);color:var(--mo-c7);font:400 16px/24px var(--mo-font)}
 .mo-fld textarea{resize:vertical;min-height:140px}
 .mo-fld input:focus-visible,.mo-fld select:focus-visible,.mo-fld textarea:focus-visible{outline:3px solid var(--mo-c5);outline-offset:1px;border-color:var(--mo-c5)}
@@ -381,7 +381,8 @@ img,svg{max-width:100%}
 /* Contatti con «Testi scuri» (sfondo chiaro): campi del modulo chiari, testi e conferma scuri */
 .mo-contact:has(> .mo-bg[data-testi="scuri"]) .mo-ct-form{color-scheme:light}
 .mo-contact:has(> .mo-bg[data-testi="scuri"]) .mo-fld label{color:var(--mo-c2)}
-.mo-contact:has(> .mo-bg[data-testi="scuri"]) .mo-fld .mo-opt{color:#64748b}
+.mo-contact:has(> .mo-bg[data-testi="scuri"]) .mo-ct-item{background:var(--mo-ct-box,rgb(255 255 255 / .6))} /* riquadri Chiamami / Chatta / Scrivimi: bianco al 60% sui fondi chiari (1.16.10) */
+.mo-contact:has(> .mo-bg[data-testi="scuri"]) .mo-ct-item:hover{background:var(--mo-ct-box-hover,rgb(255 255 255 / .85))}
 .mo-block.mo-contact:has(> .mo-bg[data-testi="scuri"]) .mo-ct-form .mo-fld :is(input,select,textarea),.mo-block.mo-contact:has(> .mo-bg[data-testi="scuri"]) .mo-ct-form .mo-fld :is(input,select,textarea):focus{border-color:var(--mo-c10);background:var(--mo-c7);color:var(--mo-c2)}
 .mo-block.mo-contact:has(> .mo-bg[data-testi="scuri"]) .mo-ct-form .mo-fld :is(input,select,textarea):focus-visible{outline-color:var(--mo-c3);border-color:var(--mo-c3)}
 .mo-block.mo-contact:has(> .mo-bg[data-testi="scuri"]) .mo-ct-form .mo-fld :is(input,textarea):-webkit-autofill{-webkit-box-shadow:0 0 0 1000px var(--mo-c7) inset;-webkit-text-fill-color:var(--mo-c2);caret-color:var(--mo-c2)}
