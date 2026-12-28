@@ -1167,6 +1167,8 @@ const hzShim = (hz) => `(() => { let q = []; setInterval(() => { const t = perfo
   const r = await misura();
   check('Cosa realizzo con la foto: foto a sinistra con la maschera e la rientranza, riquadro blu con testo chiaro in basso a sinistra', r.maschera && r.rientranza && r.img > 300 && r.riquadroInBasso && r.fondo === 'rgb(34, 58, 184)' && r.testo === 'rgb(244, 245, 247)' && r.titolo === '100%' && r.destra, JSON.stringify(r));
   check('Cosa realizzo: senza testi del riquadro la foto prende tutto lo spazio; senza foto la sezione resta come prima', r.senzaRiquadro && r.senzaFoto, JSON.stringify(r));
+  const alt = await page.evaluate(() => { const s = document.querySelector('#cosa-realizzo'); const m = s.querySelector('.mo-el-media').getBoundingClientRect(), d = s.querySelector('.mo-el-destra').getBoundingClientRect(); return { h: Math.round(m.height), centri: Math.abs((m.top + m.height / 2) - (d.top + d.height / 2)) }; });
+  check('Cosa realizzo: foto alta 550 px su computer, testi centrati in verticale rispetto alla foto (1.16.9)', alt.h === 550 && alt.centri < 2, JSON.stringify(alt));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(500);
   const t = await misura();
