@@ -73,6 +73,9 @@ function mo_defaults_sezioni(): array {
 		),
 		'elenco'      => array(
 			'anchor'    => 'cosa-realizzo',
+			'immagine_pos' => '50% 50%',
+			'riquadro_titolo' => '100%',
+			'riquadro_testo'  => 'Progetti su misura',
 			'etichetta' => 'Cosa posso realizzare',
 			'titolo'    => 'Qualche idea per la tua attività.',
 			'gruppi'    => array(

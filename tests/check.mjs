@@ -1148,6 +1148,32 @@ const hzShim = (hz) => `(() => { let q = []; setInterval(() => { const t = perfo
   await page.close();
 }
 
+/* ---------------- 1.16.8: Cosa realizzo con la foto a maschera e il riquadro ---------------- */
+{
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(URL + 'prova-elenco-foto/?mo_tema=chiaro', { waitUntil: 'load' });
+  await page.waitForTimeout(1000);
+  const misura = () => page.evaluate(() => {
+    const sec = document.querySelector('#cosa-realizzo'); const b = (el) => el.getBoundingClientRect();
+    const media = sec.querySelector('.mo-el-media'), foto = sec.querySelector('.mo-el-foto'), riq = sec.querySelector('.mo-el-riquadro'), destra = sec.querySelector('.mo-el-destra');
+    const cs = getComputedStyle(foto), rs = getComputedStyle(riq);
+    const senza = document.querySelector('#senza-riquadro');
+    return { maschera: /svg/.test(cs.webkitMaskImage || cs.maskImage), rientranza: /316(%20| )832V607/.test(cs.webkitMaskImage || cs.maskImage), img: Math.round(b(foto.querySelector('img')).height),
+      riquadroInBasso: Math.abs(b(riq).bottom - b(media).bottom) < 1 && Math.abs(b(riq).left - b(media).left) < 1, fondo: rs.backgroundColor, testo: rs.color, titolo: riq.querySelector('strong')?.textContent,
+      destra: b(destra).left >= b(media).right, sotto: b(destra).top >= b(media).bottom - 1,
+      senzaRiquadro: !senza.querySelector('.mo-el-riquadro') && !/316(%20| )832V607/.test(getComputedStyle(senza.querySelector('.mo-el-foto')).webkitMaskImage || ''),
+      senzaFoto: !document.querySelector('#senza-foto .mo-el-media') && !!document.querySelector('#senza-foto .mo-el-voci'), largo: document.documentElement.scrollWidth <= innerWidth };
+  });
+  const r = await misura();
+  check('Cosa realizzo con la foto: foto a sinistra con la maschera e la rientranza, riquadro blu con testo chiaro in basso a sinistra', r.maschera && r.rientranza && r.img > 300 && r.riquadroInBasso && r.fondo === 'rgb(34, 58, 184)' && r.testo === 'rgb(244, 245, 247)' && r.titolo === '100%' && r.destra, JSON.stringify(r));
+  check('Cosa realizzo: senza testi del riquadro la foto prende tutto lo spazio; senza foto la sezione resta come prima', r.senzaRiquadro && r.senzaFoto, JSON.stringify(r));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(500);
+  const t = await misura();
+  check('Cosa realizzo con la foto sul telefono: foto sopra i testi, niente scorrimento di lato', t.sotto && t.img > 200 && t.largo && t.riquadroInBasso, JSON.stringify(t));
+  await page.close();
+}
+
 /* ---------------- Foto per smartphone (1.13.0) ---------------- */
 {
   const nomi = () => ({

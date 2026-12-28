@@ -108,6 +108,10 @@ function mo_sezioni_def( array $d ): array {
 				mo_p_text( 'etichetta', 'Etichetta in alto', $trattino, 'Testi', $d['elenco']['etichetta'] ),
 				mo_p_area( 'titolo', 'Titolo', $trattino, 'Testi', $d['elenco']['titolo'] ),
 				mo_p_group( 'gruppi', 'Gruppi', array( mo_p_text( 'titolo', 'Titolo del gruppo', 'Es. «Grafica». ' . $trattino, '' ), mo_p_area( 'voci', 'Voci', 'Una per riga.', '' ) ), $d['elenco']['gruppi'], 'Con un solo gruppo puoi togliere il titolo del gruppo.' ),
+				mo_p_img( 'immagine', 'Foto (facoltativa)', 'Con la foto: foto a sinistra divisa in due parti con gli angoli arrotondati, riquadro blu in basso a sinistra, titoli ed etichette a destra. Senza foto la sezione resta su tutta la larghezza.', 'Immagini', mo_misure_foto()['elenco'] ),
+				mo_p_text( 'immagine_pos', 'Punto focale della foto', 'Il punto da tenere sempre visibile, in percentuale orizzontale e verticale: «50% 50%» = centro, «50% 30%» = un po’ più in alto.', 'Immagini', $d['elenco']['immagine_pos'] ),
+				mo_p_text( 'riquadro_titolo', 'Riquadro sulla foto: testo grande', 'Es. «100%» o «+50». Se scrivi - (un trattino) qui e sotto, il riquadro sparisce e la foto prende tutto lo spazio.', 'Immagini', $d['elenco']['riquadro_titolo'] ),
+				mo_p_area( 'riquadro_testo', 'Riquadro sulla foto: testo piccolo', 'Una o due righe (vai a capo con Invio). ' . $trattino, 'Immagini', $d['elenco']['riquadro_testo'] ),
 				mo_p_anchor( $d['elenco']['anchor'] ),
 				...mo_p_sfondo(),
 			),
@@ -356,7 +360,25 @@ function mo_render_elenco( $atts ): string {
 			$gruppi[] = array( 'titolo' => mo_facoltativo( $g['titolo'] ?? '' ), 'voci' => $voci );
 		}
 	}
-	return MO_Tpl::render( 'elenco', array_merge( mo_testa_sezione( $a, mo_anchor( $a['anchor'], 'cosa-realizzo' ) ), array( 'gruppi' => $gruppi ) ) );
+	$img = mo_image( $a['immagine'] ?? '', '', 'large' );
+	if ( $img ) {
+		$img['pos'] = implode( '% ', mo_focus( $a['immagine_pos'] ?? '50% 50%' ) ) . '%';
+	}
+	$rt       = mo_facoltativo( $a['riquadro_titolo'] ?? '' );
+	$rr       = mo_lines( mo_facoltativo( $a['riquadro_testo'] ?? '' ) );
+	$riquadro = $img && ( '' !== $rt || $rr ) ? array( 'titolo' => $rt, 'righe' => $rr ) : null;
+	return MO_Tpl::render(
+		'elenco',
+		array_merge(
+			mo_testa_sezione( $a, mo_anchor( $a['anchor'], 'cosa-realizzo' ) ),
+			array(
+				'gruppi'   => $gruppi,
+				'con_foto' => (bool) $img,
+				'foto'     => $img,
+				'riquadro' => $riquadro,
+			)
+		)
+	);
 }
 
 function mo_render_situazioni( $atts ): string {

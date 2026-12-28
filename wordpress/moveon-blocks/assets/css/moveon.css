@@ -923,6 +923,18 @@ html.mo-menu-open .mo-prj-cover img,html.mo-menu-open .mo-car-card img{view-tran
 
 /* Cosa realizzo */
 .mo-el-gruppi{display:grid;gap:40px}
+/* Cosa realizzo con la foto: foto a sinistra tagliata da una maschera (colonna larga + striscia stretta, angoli arrotondati,
+   rientranza in basso a sinistra per il riquadro), titoli ed etichette a destra. La forma ha proporzioni fisse (1000 x 860),
+   cosi la maschera non si deforma e gli angoli restano tondi. */
+.mo-el-griglia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
+.mo-el-media{position:relative;container-type:inline-size;aspect-ratio:1000/860}
+.mo-el-foto{position:absolute;inset:0;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201000%20860'%20preserveAspectRatio='none'%3E%3Crect%20width='650'%20height='860'%20rx='28'/%3E%3Crect%20x='690'%20width='310'%20height='860'%20rx='28'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201000%20860'%20preserveAspectRatio='none'%3E%3Crect%20width='650'%20height='860'%20rx='28'/%3E%3Crect%20x='690'%20width='310'%20height='860'%20rx='28'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.mo-el-media--riquadro .mo-el-foto{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201000%20860'%20preserveAspectRatio='none'%3E%3Cpath%20d='M28%200H622A28%2028%200%200%201%20650%2028V832A28%2028%200%200%201%20622%20860H344A28%2028%200%200%201%20316%20832V607A28%2028%200%200%200%20288%20579H28A28%2028%200%200%201%200%20551V28A28%2028%200%200%201%2028%200Z'/%3E%3Crect%20x='690'%20width='310'%20height='860'%20rx='28'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201000%20860'%20preserveAspectRatio='none'%3E%3Cpath%20d='M28%200H622A28%2028%200%200%201%20650%2028V832A28%2028%200%200%201%20622%20860H344A28%2028%200%200%201%20316%20832V607A28%2028%200%200%200%20288%20579H28A28%2028%200%200%201%200%20551V28A28%2028%200%200%201%2028%200Z'/%3E%3Crect%20x='690'%20width='310'%20height='860'%20rx='28'/%3E%3C/svg%3E")}
+.mo-el-foto img{display:block;width:100%;height:100%;object-fit:cover}
+.mo-el-riquadro{position:absolute;left:0;bottom:0;width:30%;height:30.93%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4cqw;padding:2cqw;border-radius:2.8cqw;background:var(--mo-el-riquadro,var(--mo-c1));color:var(--mo-el-riquadro-testo,var(--mo-c7));text-align:center}
+.mo-block .mo-el-riquadro strong{font:800 clamp(26px,8.5cqw,64px)/1 var(--mo-font);letter-spacing:-.03em;color:inherit}
+.mo-el-riquadro span{font:500 max(11px,2.7cqw)/1.3 var(--mo-font);color:inherit}
+.mo-el--foto .mo-el-gruppi{gap:28px}
 .mo-block .mo-el-voci{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
 .mo-block .mo-el-voci li{margin:0;padding:12px 20px;border-radius:999px;background:color-mix(in srgb,var(--mo-chip-ink) 13%,transparent);color:var(--mo-chip-ink);font:600 16px/1.3 var(--mo-font)} /* fondo che si vede su chiaro e su scuro (1.15.0) */
 
@@ -994,6 +1006,7 @@ html.mo-menu-open .mo-prj-cover img,html.mo-menu-open .mo-car-card img{view-tran
   .mo-pt-grid,.mo-si-grid,.mo-rc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mo-block .mo-ps-list{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mo-ps-grid{grid-template-columns:1fr;gap:40px;padding-block:0 40px;align-items:start}
+  .mo-el-griglia{grid-template-columns:1fr;gap:40px}
   .mo-ps-riquadro::before{top:120px;left:40px}
   /* Sul telefono la foto non e posizionata: ha la sua altezza (4:3). Safari su iPhone dava altezza zero alla cella vuota e non caricava la foto */
   .mo-ps-foto{min-height:0}

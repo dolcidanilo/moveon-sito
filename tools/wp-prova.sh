@@ -178,6 +178,16 @@ if ( ! get_page_by_path( "prova-contatti-bianco" ) ) {
   echo "· Pagina prova-contatti-bianco creata\n";
 }
 ' 2>/dev/null
+# Cosa realizzo con la foto a maschera e il riquadro (1.16.8)
+php wpcli.php '
+if ( ! get_page_by_path( "prova-elenco-foto" ) ) {
+  $f = mo_importa_immagine( "pausa-cuffie.jpg", "Foto di prova per lo sfondo" );
+  $c = mo_riga( "[mo_elenco immagine=\"$f\" titolo=\"Dal sito vetrina al negozio online.\"]" ) . mo_riga( "[mo_elenco immagine=\"$f\" riquadro_titolo=\"-\" riquadro_testo=\"-\" anchor=\"senza-riquadro\"]" ) . mo_riga( "[mo_elenco anchor=\"senza-foto\"]" );
+  $id = wp_insert_post( array( "post_type" => "page", "post_status" => "publish", "post_title" => "Prova elenco foto", "post_name" => "prova-elenco-foto", "post_content" => $c ) );
+  update_post_meta( $id, "_wp_page_template", "moveon-pagina-intera" );
+  echo "· Pagina prova-elenco-foto creata\n";
+}
+' 2>/dev/null
 # Come lavoro con la foto a sinistra e i passi su due file (1.16.5), dopo i Punti di forza su sfondo blu
 php wpcli.php '
 if ( ! get_page_by_path( "prova-passi-foto" ) ) {

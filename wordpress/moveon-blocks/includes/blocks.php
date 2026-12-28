@@ -69,6 +69,7 @@ function mo_misure_foto(): array {
 		'punti'        => '1200 × 750 px (orizzontale 16:10)',
 		'passi'        => '1200 × 900 px (orizzontale 4:3)',
 		'passi_tel'    => '1000 × 750 px (orizzontale 4:3)',
+		'elenco'       => '1200 × 1030 px (stessa forma su computer e telefono)',
 		'nastro'       => '1600 × 600 px',
 		'numero'       => '1600 × 600 px',
 		'idea'         => '1000 × 900 px',
