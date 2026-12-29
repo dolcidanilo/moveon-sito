@@ -128,7 +128,7 @@ function mo_defaults_sezioni(): array {
 		'invito'      => array(
 			'anchor'   => 'parliamone',
 			'titolo'   => 'Hai un progetto in mente? Parliamone.',
-			'testo'    => 'Raccontami la tua idea: ti dico come darle forma, con tempi e costi chiari.',
+			'testo'    => "Raccontami la tua idea: ti dico come darle forma,\ncon tempi e costi chiari.",
 			'pulsante' => 'Contattami',
 			'link'     => '/contatti/',
 		),
@@ -146,7 +146,7 @@ function mo_pagine_pronte(): array {
 			'titolo'  => 'Chi sono',
 			'madre'   => '',
 			'sezioni' => array(
-				array( 'intestazione', array( 'etichetta' => 'Chi sono', 'titolo' => '25 anni di comunicazione. Un solo referente.', 'testo' => 'Sono un freelance: aiuto aziende e professionisti di Pescara e provincia a farsi conoscere e a trovare nuovi clienti, con grafica, siti, social e stampa.' ) ),
+				array( 'intestazione', array( 'etichetta' => 'Chi sono', 'titolo' => "25 anni di comunicazione,\nun solo referente.", 'testo' => 'Sono un freelance: aiuto aziende e professionisti di Pescara e provincia a farsi conoscere e a trovare nuovi clienti, con grafica, siti, social e stampa.' ) ),
 				array( 'numeri', array() ),
 				array( 'punti', array( 'etichetta' => 'Perché scegliermi' ) ),
 				array( 'passi', array() ),

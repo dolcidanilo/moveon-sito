@@ -64,7 +64,7 @@ function mo_misure_foto(): array {
 		'cb_tel'       => '1000 × 750 px (4:3)',
 		'sfondo'       => '1920 × 1200 px',
 		'sfondo_tel'   => '1080 × 1920 px (verticale)',
-		'contatti'     => '1000 × 1250 px (verticale 4:5)',
+		'contatti'     => '1000 × 1000 px (su computer è alta quanto titolo e testo: tieni il soggetto al centro)',
 		'servizi'      => '1000 × 1000 px (quadrata)',
 		'punti'        => '1200 × 750 px (orizzontale 16:10)',
 		'passi'        => '1200 × 900 px (orizzontale 4:3)',
@@ -400,7 +400,7 @@ function mo_blocks(): array {
 			'params' => array(
 				mo_p_text( 'etichetta', 'Etichetta in alto', '', 'Testi', $d['contatti']['etichetta'] ),
 				mo_p_area( 'titolo', 'Titolo', 'Va a capo dove premi Invio (oppure con |).', 'Testi', $d['contatti']['titolo'] ),
-				mo_p_area( 'testo', 'Testo', '', 'Testi', $d['contatti']['testo'] ),
+				mo_p_area( 'testo', 'Testo', 'Va a capo dove premi Invio.', 'Testi', $d['contatti']['testo'] ),
 				mo_p_text( 'bollino', 'Scritta del bollino rotante', 'Massimo 24 caratteri.', 'Testi', $d['contatti']['bollino'] ),
 				mo_p_area( 'opzioni', 'Voci di «Di cosa hai bisogno?»', 'Una per riga.', 'Testi', $d['contatti']['opzioni'] ),
 				mo_p_text( 'titolo_pulsanti', 'Titolo dei pulsanti', '', 'Testi', $d['contatti']['titolo_pulsanti'] ),
@@ -738,7 +738,7 @@ function mo_render_contatti( $atts ): string {
 			'anchor'          => mo_anchor( $a['anchor'], 'contatti' ),
 			'sfondo'          => mo_sfondo_html( $a ),
 			'etichetta'       => mo_text( $a['etichetta'] ),
-			'righe_titolo'    => mo_lines( $a['titolo'] ),
+			'righe_titolo'    => mo_lines( "Parliamo del\ntuo progetto." === mo_text( $a['titolo'] ) ? "Parliamo\ndel tuo\nprogetto." : $a['titolo'] ), // 1.16.11: il vecchio titolo di serie andava a capo parola per parola
 			'testo'           => mo_text( $a['testo'] ),
 			'foto'            => $img,
 			'bollino'         => mo_ring_text( mo_text( $a['bollino'] ) ),

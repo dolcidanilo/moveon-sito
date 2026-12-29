@@ -159,9 +159,12 @@ if ( $forno ) {
 	delete_post_meta( $forno->ID, '_mo_carosello_img' );
 	// Pagina del progetto
 	$html = mo_progetto_pagina_html( $forno );
-	check( 'Pagina progetto: titolo, testi, racconto, 3 immagini, precedente e successivo', str_contains( $html, '<h1 class="mo-prj-title">Forno Aurora</h1>' ) && 3 === substr_count( $html, 'mo-prj-block mo-reveal' ) && str_contains( $html, 'come è nato' ) && 3 === substr_count( $html, 'class="mo-prj-img' ) && str_contains( $html, 'mo-prj-near--prec' ) && str_contains( $html, 'mo-prj-near--succ' ) );
+	check( 'Pagina progetto: titolo, testi, racconto, 3 immagini, precedente e successivo', str_contains( $html, '<h1 class="mo-prj-title">Forno Aurora</h1>' ) && 3 === substr_count( $html, 'class="mo-prj-block"' ) && strpos( $html, 'mo-prj-blocks' ) < strpos( $html, 'mo-prj-body' ) && ! str_contains( $html, 'mo-prj-badge' ) && ! str_contains( $html, 'mo-prj-tipo' ) && str_contains( $html, 'come è nato' ) && 3 === substr_count( $html, 'class="mo-prj-img' ) && str_contains( $html, 'mo-prj-near--prec' ) && str_contains( $html, 'mo-prj-near--succ' ) );
 	$html = mo_progetti_archivio_html();
-	check( 'Pagina Progetti: tutte le card e i filtri', $n === substr_count( $html, 'class="mo-prjs-card"' ) && str_contains( $html, 'mo-prjs-filter' ) );
+	$senza = ! str_contains( $html, 'mo-prjs-filter' );
+	update_option( 'moveon_settings', array_merge( (array) get_option( 'moveon_settings', array() ), array( 'filtri_progetti' => 1 ) ) );
+	$html = mo_progetti_archivio_html();
+	check( 'Pagina Progetti: tutte le card; filtri spenti di serie, accesi con l impostazione (1.16.11)', $senza && $n === substr_count( $html, 'class="mo-prjs-card"' ) && str_contains( $html, 'mo-prjs-filter' ) );
 	// Riquadro nel pannello: immagine del carosello e immagini del progetto con Sostituisci e ×
 	ob_start();
 	mo_progetto_metabox( $forno );
@@ -263,7 +266,8 @@ if ( $forno ) {
 }
 $html = mo_progetti_archivio_html();
 check( 'Sfumatura: 160 px sotto il contenuto per la parte alta della pagina Progetti', str_contains( $html, 'mo-prj-head mo-prjs-head mo-sfuma' ) && str_contains( $html, 'style="--mo-sfumatura:160px"' ) );
-check( 'Pagina Progetti: i filtri stanno sopra le card, non nella parte alta', strpos( $html, 'mo-prjs-filter' ) > strpos( $html, 'mo-prjs-body' ) && strpos( $html, 'mo-prjs-filter' ) < strpos( $html, 'mo-prjs-grid' ) );
+check( 'Pagina Progetti: i filtri (se accesi) stanno sopra le card, non nella parte alta', strpos( $html, 'mo-prjs-filter' ) > strpos( $html, 'mo-prjs-body' ) && strpos( $html, 'mo-prjs-filter' ) < strpos( $html, 'mo-prjs-grid' ) );
+$o = (array) get_option( 'moveon_settings', array() ); unset( $o['filtri_progetti'] ); update_option( 'moveon_settings', $o );
 check( 'Sfumatura: senza valore nessuna sfumatura', $forno && ! str_contains( mo_progetto_pagina_html( $forno ), 'mo-sfuma' ) );
 check( 'Sfondi: pagina Progetti, immagine «intera» in alto e colore dell’elenco', str_contains( $html, 'background-size:contain' ) && str_contains( $html, 'background-position:50% 0%' ) && str_contains( $html, 'opacity:0.4' ) && str_contains( $html, 'background-color:#fef3c7' ) );
 $pagina = $forno ? (string) @file_get_contents( get_permalink( $forno ) ) : ''; // phpcs:ignore

@@ -1,12 +1,15 @@
-{{! PAGINA DI UN PROGETTO · sfondo_testa e sfondo_corpo = sfondi scelti in MoveOn → Impostazioni; stile_testa = sfumatura in basso della parte alta; nome area_nome tipo; copertina (url, alt, w, h); blocchi (titolo, testo), ha_blocchi; racconto = testo dell'editor (HTML); galleria (url, alt, width, height), ha_galleria; prec e succ (url, nome, immagine (url, alt)); archivio = pagina Progetti; cta (testo, href) }}
+{{! PAGINA DI UN PROGETTO (1.16.11: niente etichetta dell area e sottotitolo; La richiesta, Il mio lavoro, Il risultato in schede sotto il titolo) · sfondo_testa e sfondo_corpo = sfondi scelti in MoveOn → Impostazioni; stile_testa = sfumatura in basso della parte alta; nome area_nome tipo; copertina (url, alt, w, h); blocchi (titolo, testo), ha_blocchi; racconto = testo dell'editor (HTML); galleria (url, alt, width, height), ha_galleria; prec e succ (url, nome, immagine (url, alt)); archivio = pagina Progetti; cta (testo, href) }}
 <article class="mo-prj" data-mo-block="progetto">
   <div class="mo-block mo-prj-head{{#stile_testa}} mo-sfuma{{/stile_testa}}" data-dark{{#stile_testa}} style="{{stile_testa}}"{{/stile_testa}}>
     {{{sfondo_testa}}}
     <div class="mo-wrap">
       <a class="mo-prj-back" href="{{archivio}}">{{> icona-prec}}<span>Tutti i progetti</span></a>
-      <span class="mo-prj-badge">{{area_nome}}</span>
       <h1 class="mo-prj-title">{{nome}}</h1>
-      {{#tipo}}<p class="mo-prj-tipo">{{tipo}}</p>{{/tipo}}
+      {{#ha_blocchi}}
+      <div class="mo-prj-blocks">
+        {{#blocchi}}<div class="mo-prj-block"><h2>{{titolo}}</h2><p>{{testo}}</p></div>{{/blocchi}}
+      </div>
+      {{/ha_blocchi}}
     </div>
   </div>
   <div class="mo-block mo-prj-body">
@@ -15,11 +18,6 @@
     <figure class="mo-prj-cover"><img src="{{url}}" alt="{{alt}}"{{#w}} width="{{w}}" height="{{h}}"{{/w}} fetchpriority="high" decoding="async"></figure>
     {{/copertina}}
     <div class="mo-wrap">
-      {{#ha_blocchi}}
-      <div class="mo-prj-blocks">
-        {{#blocchi}}<div class="mo-prj-block mo-reveal"><h2>{{titolo}}</h2><p>{{testo}}</p></div>{{/blocchi}}
-      </div>
-      {{/ha_blocchi}}
       {{#racconto}}<div class="mo-prj-text mo-reveal">{{{racconto}}}</div>{{/racconto}}
       {{#ha_galleria}}
       <div class="mo-prj-gallery">

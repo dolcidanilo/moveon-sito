@@ -2,7 +2,7 @@
 Requires at least: 6.2
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.16.10
+Stable tag: 1.16.11
 License: GPLv2 or later
 
 Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e animazioni del prototipo approvato.
@@ -25,6 +25,13 @@ Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e a
 * Montserrat — SIL Open Font License 1.1
 
 == Changelog ==
+
+= 1.16.11 =
+* Pagina del progetto: «Tutti i progetti» diventa un pulsante bianco con scritta blu; tolte l'etichetta dell'area e la riga sotto il titolo; La richiesta / Il mio lavoro / Il risultato in tre schede bianche con scritte blu sotto il titolo, poi le immagini.
+* Pagina Progetti: filtri spenti di serie (si riaccendono da MoveOn → Impostazioni). Testo di serie in prima persona («che ho realizzato»).
+* Contatti: titolo di serie «Parliamo / del tuo / progetto.»; su computer la foto è alta quanto titolo e testo.
+* A capo: nel titolo dell'Intestazione ogni riga va a capo; nei testi di Intestazione, Invito finale e Contatti si va a capo dove si preme Invio (non sul telefono). Testi di serie di Chi sono aggiornati.
+* Come lavoro: foto con gli angoli arrotondati (18 px, come Cosa realizzo).
 
 = 1.16.10 =
 * Contatti: «(facoltativo)» dello stesso colore dell'etichetta «Telefono». Con «Testi scuri» (fondi chiari) i riquadri Chiamami / Chatta / Scrivimi hanno il fondo bianco al 60% (variabili --mo-ct-box e --mo-ct-box-hover); sui fondi scuri restano trasparenti.

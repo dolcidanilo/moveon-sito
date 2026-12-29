@@ -32,10 +32,11 @@ function mo_defaults(): array {
 			'tema'            => '', // auto | chiaro | scuro; vuoto = scuro (chiaro se la vecchia casella tema_scuro era spenta)
 			'tema_scuro'      => 1,
 			'sfondo_scorre'   => 0,
+			'filtri_progetti' => 0,
 			'analytics_id'    => 'G-MBM70CV9SC',
 			'zona'            => "Pescara\nMontesilvano\nSpoltore\nCittà Sant'Angelo\nCappelle sul Tavo\nMoscufo\nCollecorvino\nPianella\nCepagatti\nRosciano\nLoreto Aprutino\nManoppello\nPenne\nChieti\nFrancavilla al Mare\nSan Giovanni Teatino\nOrtona\nTollo\nMiglianico\nRipa Teatina\nSilvi\nPineto\nAtri",
 			'progetti_titolo' => 'Progetti',
-			'progetti_testo'  => 'Identità visive, siti, social e stampa: una selezione dei lavori che abbiamo realizzato. Apri un progetto per vedere com’è nato.',
+			'progetti_testo'  => 'Identità visive, siti, social e stampa: una selezione dei lavori che ho realizzato. Apri un progetto per vedere com’è nato.',
 		),
 		'hero'      => array(
 			'anchor'          => 'top',
@@ -159,8 +160,8 @@ function mo_defaults(): array {
 		'contatti'  => array(
 			'anchor'          => 'contatti',
 			'etichetta'       => 'Contatti',
-			'titolo'          => "Parliamo del\ntuo progetto.",
-			'testo'           => 'Raccontami la tua idea: ti dico come darle forma, con tempi e costi chiari.',
+			'titolo'          => "Parliamo\ndel tuo\nprogetto.",
+			'testo'           => "Raccontami la tua idea: ti dico come darle forma,\ncon tempi e costi chiari.",
 			'foto_pos'        => '50% 50%',
 			'bollino'         => 'Raccontami la tua idea',
 			'opzioni'         => "Social e pubblicità online\nSito web o negozio online\nGrafica e immagine\nStampa e allestimenti\nFormazione\nNon lo so ancora, consigliami",

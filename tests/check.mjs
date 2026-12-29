@@ -500,18 +500,17 @@ const hzShim = (hz) => `(() => { let q = []; setInterval(() => { const t = perfo
   check('Pagina progetto: menu verso le pagine, logo verso la home, pulsante verso Contatti', pg.menu.length > 0 && pg.menu.every((h) => /^https?:\/\//.test(h)) && /\/nuovo\/$/.test(pg.logo) && /\/nuovo\/contatti\/$/.test(pg.cta) && /\/progetti\/$/.test(pg.back), JSON.stringify({ menu: pg.menu[0], logo: pg.logo, cta: pg.cta }));
   check('Pagina progetto: niente schermata di caricamento', !pg.loader);
   const bordo = await page.evaluate(() => { const n = document.querySelector('.mo-prj-near'); const t = document.querySelector('.mo-prj-block h2'); return n && t ? { b: getComputedStyle(n).borderTopColor, w: getComputedStyle(n).borderTopWidth, t: getComputedStyle(t).color } : null; });
-  check('Pagina progetto: box precedente/successivo con bordo di 1px come «La richiesta»', bordo && bordo.w === '1px' && bordo.b === bordo.t, JSON.stringify(bordo));
+  check('Pagina progetto: box precedente/successivo con bordo di 1px colore etichette', bordo && bordo.w === '1px' && bordo.b === 'rgb(37, 99, 235)', JSON.stringify(bordo));
   const fascia = await page.evaluate(() => { const n = document.querySelector('.mo-prj-nav'); const c = document.querySelector('.mo-prj-cta'); return { bg: getComputedStyle(n).backgroundColor, stacco: Math.round(c.getBoundingClientRect().top - n.getBoundingClientRect().bottom) }; });
   check('Pagina progetto: fascia nera al 20% dietro i progetti vicini, attaccata all’invito finale', fascia.bg === 'rgba(0, 0, 0, 0.2)' && fascia.stacco === 0, JSON.stringify(fascia));
   // Pagina Progetti: filtri e link
   await page.goto(URL + 'progetti/', { waitUntil: 'load' }); await page.waitForTimeout(1500);
   const tutte = await page.locator('.mo-prjs-card').count();
-  await page.click('.mo-prjs-filter [data-filter="branding"]'); await page.waitForTimeout(800);
-  const br = await page.evaluate(() => [...document.querySelectorAll('.mo-prjs-card')].filter((c) => getComputedStyle(c).display !== 'none').map((c) => c.dataset.cat));
-  check('Pagina Progetti: tutti i lavori e filtro «Branding»', tutte === 8 && br.length > 0 && br.every((c) => c === 'branding'), `${tutte} · ${br.join(',')}`);
+  const filtri = await page.locator('.mo-prjs-filter').count();
+  check('Pagina Progetti: tutti i lavori, senza filtri (1.16.11, si riaccendono da Impostazioni)', tutte === 8 && filtri === 0, `${tutte} · ${filtri}`);
   // Sfumatura della parte alta: prosegue sotto il contenuto e il contenuto non si sposta
   const sf = await page.evaluate(async () => {
-    const h = document.querySelector('.mo-prjs-head'); const f = document.querySelector('.mo-prjs-filter');
+    const h = document.querySelector('.mo-prjs-head'); const f = document.querySelector('.mo-prjs-grid');
     const y0 = f.getBoundingClientRect().top + scrollY; const b0 = h.getBoundingClientRect().bottom + scrollY;
     h.classList.add('mo-sfuma'); h.style.setProperty('--mo-sfumatura', '200px');
     await new Promise((r) => requestAnimationFrame(r));
@@ -703,7 +702,7 @@ const hzShim = (hz) => `(() => { let q = []; setInterval(() => { const t = perfo
   const col = await page.evaluate(() => {
     const cs = getComputedStyle(document.documentElement);
     const sheet = [...document.styleSheets].find((x) => /moveon\.css/.test(x.href || ''));
-    const testo = (sheet ? [...sheet.cssRules].map((r) => r.cssText).join(' ') : '').replace(/--mo-(carta|svc-bordo|svc-pallino):\s*(#ffffff|rgb\(255, 255, 255\))/gi, '');
+    const testo = (sheet ? [...sheet.cssRules].map((r) => r.cssText).join(' ') : '').replace(/--mo-(carta|svc-bordo|svc-pallino|bianco):\s*(#ffffff|rgb\(255, 255, 255\))/gi, '');
     return { navy: cs.getPropertyValue('--mo-navy').trim(), bianco: cs.getPropertyValue('--mo-surface').trim(), vecchi: (testo.match(/rgb\(15, 23, 42\)|#0f172a|rgb\(255, 255, 255\)[^,]|#fff\b|#ffffff/gi) || []).length };
   });
   check('Colori: #0f172a diventa #223ab8, #ffffff diventa #f4f5f7', col.navy === '#223ab8' && col.bianco === '#f4f5f7' && col.vecchi === 0, JSON.stringify(col));
@@ -1145,6 +1144,29 @@ const hzShim = (hz) => `(() => { let q = []; setInterval(() => { const t = perfo
   await page.goto(URL + '?mo_tema=chiaro', { waitUntil: 'load' });
   const bordi = await page.evaluate(() => ['.mo-gar-card', '.mo-si-card'].map((s) => getComputedStyle(document.querySelector(s)).boxShadow));
   check('Garanzie e «Non sai da dove partire?»: card con un leggero bordo colorato', bordi.every((x) => /inset/.test(x) && /0\.145098 0\.388235 0\.921569|37, 99, 235/.test(x)), bordi.join(' | '));
+  await page.close();
+}
+
+/* ---------------- 1.16.11: pagina del progetto, Progetti senza filtri, Contatti, a capo, angoli di Come lavoro ---------------- */
+{
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(URL + 'progetti/hotel-belvedere/?mo_tema=chiaro', { waitUntil: 'load' });
+  const p = await page.evaluate(() => { const h = document.querySelector('.mo-prj-head'), back = h.querySelector('.mo-prj-back'), bs = getComputedStyle(back), schede = [...h.querySelectorAll('.mo-prj-block')];
+    return { badge: !!h.querySelector('.mo-prj-badge'), tipo: !!h.querySelector('.mo-prj-tipo'), backFondo: bs.backgroundColor, backTesto: bs.color, backRaggio: parseFloat(bs.borderTopLeftRadius), schede: schede.length,
+      fondi: schede.map((s) => getComputedStyle(s).backgroundColor), testi: schede.map((s) => getComputedStyle(s.querySelector('p')).color), sottoTitolo: schede.length && schede[0].getBoundingClientRect().top > h.querySelector('.mo-prj-title').getBoundingClientRect().bottom,
+      prima: !!document.querySelector('.mo-prj-cover') && schede.length && schede[0].getBoundingClientRect().top < document.querySelector('.mo-prj-cover').getBoundingClientRect().top, inCorpo: !!document.querySelector('.mo-prj-body .mo-prj-blocks') }; });
+  check('Pagina del progetto: pulsante «Tutti i progetti» bianco con scritta blu, niente etichetta e sottotitolo, 3 schede bianche sotto il titolo e prima delle immagini', !p.badge && !p.tipo && p.backFondo === 'rgb(255, 255, 255)' && p.backTesto === 'rgb(34, 58, 184)' && p.backRaggio >= 6 && p.schede === 3 && p.fondi.every((f) => f === 'rgb(255, 255, 255)') && p.testi.every((t) => t === 'rgb(34, 58, 184)') && p.sottoTitolo && p.prima && !p.inCorpo, JSON.stringify(p));
+  await page.goto(URL + 'progetti/?mo_tema=chiaro', { waitUntil: 'load' });
+  check('Pagina Progetti: niente filtri di serie', await page.evaluate(() => !document.querySelector('.mo-prjs-filter') && document.querySelectorAll('.mo-prjs-grid > *, .mo-prjs-card, [data-area]').length > 0));
+  await page.goto(URL + 'contatti/?mo_tema=chiaro', { waitUntil: 'load' });
+  const c = await page.evaluate(() => { const righe = [...document.querySelectorAll('.mo-ct-line-in')].map((r) => r.textContent); const f = document.querySelector('.mo-ct-img-wrap').getBoundingClientRect(), h = document.querySelector('.mo-ct-head').getBoundingClientRect(); const t = document.querySelector('.mo-ct-text'); return { righe, fotoH: Math.round(f.height), testiH: Math.round(h.height), righeTesto: Math.round(t.getBoundingClientRect().height / parseFloat(getComputedStyle(t).lineHeight)) }; });
+  check('Contatti: titolo «Parliamo / del tuo / progetto.» su 3 righe, foto alta quanto titolo e testo, testo a capo dopo la virgola', c.righe.join('|') === 'Parliamo|del tuo|progetto.' && Math.abs(c.fotoH - c.testiH) < 4 && c.righeTesto === 2, JSON.stringify(c));
+  await page.goto(URL + 'chi-sono/?mo_tema=chiaro', { waitUntil: 'load' });
+  const t = await page.evaluate(() => [...document.querySelectorAll('.mo-ph-riga')].map((r) => Math.round(r.getBoundingClientRect().top)));
+  check('Intestazione: ogni riga del titolo (Invio) va a capo', t.length === 2 && t[1] > t[0], JSON.stringify(t));
+  await page.goto(URL + 'prova-passi-foto/?mo_tema=chiaro', { waitUntil: 'load' });
+  const r = await page.evaluate(() => getComputedStyle(document.querySelector('.mo-ps-foto')).borderTopLeftRadius);
+  check('Come lavoro: foto con gli angoli arrotondati (18 px come Cosa realizzo)', r === '18px', r);
   await page.close();
 }
 

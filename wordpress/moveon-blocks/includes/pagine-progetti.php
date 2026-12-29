@@ -179,7 +179,7 @@ function mo_progetti_archivio_html(): string {
 			'titolo'   => mo_text( $s['progetti_titolo'] ),
 			'testo'    => mo_text( $s['progetti_testo'] ),
 			'filtri'    => $filtri,
-			'ha_filtri' => count( $filtri ) > 1,
+			'ha_filtri' => ! empty( mo_settings()['filtri_progetti'] ) && count( $filtri ) > 1, // 1.16.11: di serie senza filtri
 			'progetti' => $progetti,
 			'vuoto'    => ! $progetti,
 			'cta'      => array( 'testo' => 'Parliamo del tuo progetto', 'href' => mo_link_sezione( mo_href( $s['cta_link'] ) ) ),

@@ -51,7 +51,7 @@ add_action(
 			$val = $in[ $k ] ?? '';
 			if ( in_array( $k, array( 'logo_chiaro_id', 'logo_scuro_id' ), true ) ) {
 				$out[ $k ] = absint( $val );
-			} elseif ( in_array( $k, array( 'carica_tema', 'salva_richieste', 'tema_scuro', 'sfondo_scorre' ), true ) ) {
+			} elseif ( in_array( $k, array( 'carica_tema', 'salva_richieste', 'tema_scuro', 'sfondo_scorre', 'filtri_progetti' ), true ) ) {
 				$out[ $k ] = empty( $val ) ? 0 : 1;
 			} elseif ( 'tema' === $k ) {
 				$out[ $k ] = in_array( $val, array( 'auto', 'chiaro', 'scuro' ), true ) ? $val : 'auto';
@@ -400,6 +400,7 @@ function mo_admin_impostazioni(): void {
 				<label><input type="radio" name="mo[tema]" value="auto" <?php checked( 'auto', $mo_tema ); ?>> <strong>Segue il telefono o il computer</strong> di chi guarda (chiaro o scuro): due versioni del sito da controllare</label>
 				<p class="description">Per vedere le due versioni prima di scegliere, aggiungi alla fine dell’indirizzo di una pagina <code>?mo_tema=chiaro</code> oppure <code>?mo_tema=scuro</code>. Le pagine con un marchio proprio (come la demo del dentista) non diventano mai scure per forza.</p>
 			</td></tr>
+			<tr><th>Filtri nella pagina Progetti</th><td><label><input type="checkbox" name="mo[filtri_progetti]" value="1" <?php checked( ! empty( $s['filtri_progetti'] ) ); ?>> Mostra i pulsanti «Tutti», «Branding»… sopra i progetti</label><p class="description">Di serie spenti: servono quando i progetti sono tanti e di aree diverse.</p></td></tr>
 			<tr><th>Sfondo che cambia scorrendo</th><td><label><input type="checkbox" name="mo[sfondo_scorre]" value="1" <?php checked( ! empty( $s['sfondo_scorre'] ) ); ?>> Il colore di sfondo della pagina cambia con una dissolvenza quando una sezione arriva a metà schermo</label><p class="description">Ogni sezione porta il suo colore di sfondo e i suoi colori dei testi (quelli di serie o scelti nella scheda Sfondo): scorrendo, tutta la pagina passa da un colore all’altro, come nel prototipo. Foto e video di sfondo restano. Spento: ogni sezione ha il suo colore fisso.</p></td></tr>
 			<tr><th>Tema</th><td><label><input type="checkbox" name="mo[carica_tema]" value="1" <?php checked( ! empty( $s['carica_tema'] ) ); ?>> Carica anche stili e script del tema (Porto) sulle pagine MoveOn</label><p class="description">Di serie sono esclusi, così niente interferisce con il design. Attivalo solo se usi elementi propri di Porto in quelle pagine.</p></td></tr>
 		</table>
