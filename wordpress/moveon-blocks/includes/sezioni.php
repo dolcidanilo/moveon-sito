@@ -277,6 +277,12 @@ function mo_simbolo_intestazione( $v ): string {
 	return in_array( $v, $tutti, true ) ? $v : '';
 }
 
+/** Il vecchio titolo di serie di Chi sono (su una riga) diventa quello nuovo su due righe (1.17.1). */
+function mo_titolo_chi_sono( $v ): string {
+	$t = mo_text( $v );
+	return preg_match( '/^25 anni di comunicazione[.,]\s*un solo referente\.?$/iu', $t ) ? "25 anni di comunicazione,\nun solo referente." : $t;
+}
+
 function mo_render_intestazione( $atts ): string {
 	$a   = mo_atts( 'intestazione', $atts );
 	$btn = mo_facoltativo( $a['pulsante'] );
@@ -287,7 +293,7 @@ function mo_render_intestazione( $atts ): string {
 			mo_testa_sezione( $a, mo_anchor( $a['anchor'], 'inizio' ) ),
 			array(
 				'etichetta' => '', // 1.16.4: l'etichetta sopra il titolo è stata tolta in tutto il sito (anche se resta salvata nella pagina)
-				'righe'     => mo_lines( $a['titolo'] ),
+				'righe'     => mo_lines( mo_titolo_chi_sono( $a['titolo'] ) ),
 				'testo'     => mo_facoltativo( $a['testo'] ),
 				'pulsante'  => '' !== $btn ? array( 'testo' => $btn, 'href' => mo_href( $a['link'] ) ) : null,
 				'sfumatura' => in_array( $sf, array( 120, 200, 300 ), true ) ? '--mo-sfumatura:' . $sf . 'px' : '',

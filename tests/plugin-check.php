@@ -578,6 +578,10 @@ foreach ( glob( WP_PLUGIN_DIR . '/moveon-blocks/templates/*.html' ) as $t17 ) {
 }
 check( 'Nessun resto di {{ }} nelle sezioni e nessun {{ dentro le note dei modelli', ! $resti, implode( ', ', $resti ) );
 
+// 1.17.1: un Invio salvato da WPBakery (<br /> + a capo) è un solo a capo; vecchio titolo di Chi sono su due righe
+check( 'A capo: «<br />» seguito dall\u2019a capo diventa un solo a capo', "forma,\ncon tempi" === mo_text( "forma,<br />\ncon tempi" ) && "a\nb" === mo_text( "a\r\n\r\nb" ) );
+check( 'Chi sono: il vecchio titolo su una riga viene mostrato su due', array( '25 anni di comunicazione,', 'un solo referente.' ) === mo_lines( mo_titolo_chi_sono( '25 anni di comunicazione. Un solo referente.' ) ) && 'Altro titolo' === mo_titolo_chi_sono( 'Altro titolo' ) );
+
 // 1.17.0: effetti nelle pagine
 $serv = get_posts( array( 'post_type' => 'page', 'meta_key' => '_moveon_pagina', 'meta_value' => 'stampa', 'numberposts' => 1 ) ); // phpcs:ignore
 $serv_html = $serv ? (string) @file_get_contents( get_permalink( $serv[0] ) ) : ''; // phpcs:ignore

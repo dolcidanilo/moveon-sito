@@ -1233,6 +1233,19 @@ const hzShim = (hz) => `(() => { let q = []; setInterval(() => { const t = perfo
   check('Foto per smartphone: senza versione per smartphone resta la foto per computer', !!b.garanzie && !tel(b.garanzie) && b.garanzie === a.garanzie, JSON.stringify([a.garanzie, b.garanzie]));
 }
 
+/* ---------------- 1.17.1: un Invio = un a capo, vecchio titolo di Chi sono su due righe, copertina del progetto senza ombra ---------------- */
+{
+  const page = await browser.newPage({ viewport: { width: 1366, height: 800 } });
+  await page.goto(URL + 'prova-a-capo/?mo_tema=chiaro&mo_effetti=0', { waitUntil: 'load' });
+  const a = await page.evaluate(() => { const t = document.querySelector('.mo-iv-testo'), cs = getComputedStyle(t);
+    return { righeTitolo: [...document.querySelectorAll('.mo-ph .mo-ph-riga')].map((x) => x.textContent), altezza: Math.round(t.getBoundingClientRect().height), riga: parseFloat(cs.lineHeight) }; });
+  check('A capo: il vecchio titolo di Chi sono va su due righe; nel testo dell\u2019invito un Invio fa una sola riga in più', a.righeTitolo.join('|') === '25 anni di comunicazione,|un solo referente.' && Math.round(a.altezza / a.riga) === 2, JSON.stringify(a));
+  await page.goto(URL + 'progetti/hotel-belvedere/?mo_tema=chiaro', { waitUntil: 'load' });
+  const ombra = await page.evaluate(() => getComputedStyle(document.querySelector('.mo-prj-cover img')).boxShadow);
+  check('Pagina del progetto: la prima foto (copertina) non ha l\u2019ombra', ombra === 'none', ombra);
+  await page.close();
+}
+
 /* ---------------- 1.17.0: effetti nelle pagine (titoli a fuoco, foto a sipario, numeri che contano, simboli a puntini) ---------------- */
 {
   const page = await browser.newPage({ viewport: { width: 1366, height: 800 } });

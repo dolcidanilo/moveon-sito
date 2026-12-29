@@ -74,6 +74,8 @@ function mo_text( $v ): string {
 	$v = (string) $v;
 	$v = str_replace( array( '`{`', '`}`', '``' ), array( '[', ']', '"' ), $v );
 	$v = preg_replace( '#<br\s*/?>#i', "\n", $v );
+	// Un Invio = un solo a capo (1.17.1): WPBakery salva l'Invio come <br /> seguito dall'a capo, che diventava doppio.
+	$v = preg_replace( '/[ \t]*\R\s*/u', "\n", $v );
 	return trim( html_entity_decode( $v, ENT_QUOTES, 'UTF-8' ) );
 }
 

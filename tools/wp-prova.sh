@@ -186,6 +186,14 @@ if ( ! get_page_by_path( "prova-contatti-azzurro" ) ) {
   echo "· Pagina prova-contatti-azzurro creata\n";
 }
 ' 2>/dev/null
+# A capo come li salva WPBakery (Invio = <br /> + a capo) e vecchio titolo di Chi sono (1.17.1)
+php wpcli.php '
+if ( ! get_page_by_path( "prova-a-capo" ) ) {
+  $id = wp_insert_post( array( "post_type" => "page", "post_status" => "publish", "post_title" => "Prova a capo", "post_name" => "prova-a-capo", "post_content" => mo_riga( "[mo_intestazione titolo=\"25 anni di comunicazione. Un solo referente.\" testo=\"Prova\"]" ) . mo_riga( "[mo_invito testo=\"Raccontami la tua idea: ti dico come darle forma,<br />\ncon tempi e costi chiari.\"]" ) ) );
+  update_post_meta( $id, "_wp_page_template", "moveon-pagina-intera" );
+  echo "· Pagina prova-a-capo creata\n";
+}
+' 2>/dev/null
 # Cosa realizzo con la foto a maschera e il riquadro (1.16.8)
 php wpcli.php '
 if ( ! get_page_by_path( "prova-elenco-foto" ) ) {

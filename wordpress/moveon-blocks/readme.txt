@@ -2,7 +2,7 @@
 Requires at least: 6.2
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.17.0
+Stable tag: 1.17.1
 License: GPLv2 or later
 
 Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e animazioni del prototipo approvato.
@@ -25,6 +25,11 @@ Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e a
 * Montserrat — SIL Open Font License 1.1
 
 == Changelog ==
+
+= 1.17.1 =
+* A capo: un Invio nei campi di testo fa sempre una sola riga in più (WPBakery salva l'Invio come «<br />» più l'a capo, che diventava una riga vuota: interlinea esagerata nell'Invito finale).
+* Chi sono: il vecchio titolo «25 anni di comunicazione. Un solo referente.» viene mostrato su due righe («25 anni di comunicazione, / un solo referente.») anche senza modificarlo.
+* Pagina del progetto: tolta l'ombra sotto la prima foto (si riattiva con la variabile --mo-prj-cover-ombra).
 
 = 1.17.0 =
 * Effetti nelle pagine (Chi sono, Servizi, Contatti, Progetti…): i titoli grandi passano dallo sfocato al nitido scorrendo; il titolo dell'Intestazione arriva riga dopo riga; le foto (Come lavoro, Cosa realizzo, Contatti, progetti) si aprono dal centro verso i lati, con un leggero parallax; i numeri (25+, 100+) contano da zero quando arrivano nello schermo.

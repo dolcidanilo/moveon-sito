@@ -702,7 +702,7 @@ img,svg{max-width:100%}
 .mo-prjs-filter{margin:0 0 40px}
 /* La copertina sta nel contenuto (così lo sfondo del contenuto le passa dietro) e risale sulla parte alta */
 .mo-block .mo-prj-cover{position:relative;z-index:1;max-width:1200px;margin:calc(-10vw - 160px) auto 96px;padding:0 var(--mo-margin)}
-.mo-prj-cover img{display:block;width:100%;height:auto;max-height:82vh;object-fit:cover;border-radius:18px;background:var(--mo-surface-alt);box-shadow:0 50px 90px -40px rgba(2,6,23,.55);view-transition-name:mo-progetto-img}
+.mo-prj-cover img{display:block;width:100%;height:auto;max-height:82vh;object-fit:cover;border-radius:18px;background:var(--mo-surface-alt);box-shadow:var(--mo-prj-cover-ombra,none);view-transition-name:mo-progetto-img}
 .mo-prj-body{padding:96px 0 112px;background:var(--mo-surface);color:var(--mo-body)}
 .mo-prj-blocks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin:0 0 80px}
 /* 1.16.11: La richiesta / Il mio lavoro / Il risultato in schede bianche sotto il titolo */
