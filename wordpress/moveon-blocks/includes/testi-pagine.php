@@ -35,6 +35,7 @@ function mo_defaults_sezioni(): array {
 			'pulsante'  => '-',
 			'link'      => '#contatti',
 			'sfumatura' => '0',
+			'simbolo'   => '',
 		),
 		'numeri'      => array(
 			'anchor'    => 'numeri',

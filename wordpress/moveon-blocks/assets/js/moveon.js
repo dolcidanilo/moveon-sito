@@ -154,6 +154,7 @@ function initSite() {
   sezioniAperte();
   sfondoScorre(ST, editor);
   videoSfondi(reduce);
+  if (d.classList.contains('mo-effetti')) initEffetti(env);
   initGeneric(env);
   initPointer(env);
 
@@ -903,7 +904,9 @@ function riempiConsiglio(form) {
 /* =================== PAGINE DEI PROGETTI =================== */
 function entrataTesta(sec, G) {
   const els = $$('.mo-prj-head .mo-wrap > *', sec);
-  if (els.length) G.from(els, { y: 30, opacity: 0, duration: 0.8, stagger: 0.07, ease: 'power3.out', clearProps: 'opacity,transform' });
+  // Con gli effetti accesi (1.17.0) i testi della parte alta arrivano anche dallo sfocato al nitido
+  const sfoca = document.documentElement.classList.contains('mo-effetti') ? { filter: 'blur(12px)' } : {};
+  if (els.length) G.from(els, { y: 30, opacity: 0, ...sfoca, duration: 0.8, stagger: 0.07, ease: 'power3.out', clearProps: 'opacity,transform,filter' });
 }
 function initProgetto(sec, { G, reduce }) {
   if (!reduce) entrataTesta(sec, G);
@@ -1382,6 +1385,134 @@ function initPointer({ G, fine, reduce, d }) {
     });
     el.addEventListener('mouseleave', () => G.to(el, { x: 0, y: 0, duration: 0.8, ease: 'elastic.out(1,.35)' }));
   });
+}
+
+/* =================== EFFETTI NELLE PAGINE (1.17.0) ===================
+   Attivi con la classe mo-effetti sull'html (MoveOn -> Impostazioni -> Effetti nelle pagine, anteprima ?mo_effetti=0).
+   1. titoli che passano dallo sfocato al nitido  2. foto che si aprono come un sipario, con un leggero parallax
+   3. numeri che contano  5. simbolo a puntini nell'Intestazione delle pagine dei servizi.
+   (Il 4, lo sfondo che cambia scorrendo, e l'impostazione che c'era gia.) Con riduci movimento: tutto fermo. */
+function initEffetti({ G, reduce, fine }) {
+  $$('.mo-ph-simbolo').forEach((cv) => simboloPuntini(cv, { reduce, fine }));
+  if (reduce) return;
+  const giaVisibile = (el) => el.getBoundingClientRect().top < window.innerHeight * 0.88;
+
+  // 1a. Titolo dell'Intestazione, all'apertura della pagina: riga dopo riga, dallo sfocato al nitido
+  $$('.mo-ph').forEach((sec) => {
+    const righe = $$('.mo-ph-riga', sec);
+    const resto = $$('.mo-prjs-sub, .mo-ph-btn', sec);
+    if (righe.length) G.from(righe, { opacity: 0, y: 36, filter: 'blur(16px)', duration: 1.1, stagger: 0.12, ease: 'power3.out', clearProps: 'filter,opacity,transform' });
+    if (resto.length) G.from(resto, { opacity: 0, y: 24, filter: 'blur(8px)', duration: 0.9, delay: 0.35, stagger: 0.1, ease: 'power3.out', clearProps: 'filter,opacity,transform' });
+  });
+
+  // 1b. Titoli delle sezioni: si mettono a fuoco mentre salgono nello schermo (segue lo scorrimento)
+  $$('.mo-sec-title, .mo-prj-cta .mo-statement').forEach((el) => {
+    if (el.classList.contains('mo-reveal') || el.closest('[data-mo-block="chi-breve"], .mo-ph')) return;
+    G.fromTo(el, { opacity: 0.15, y: 24, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', ease: 'power1.out', scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 78%', scrub: 0.4 } });
+  });
+
+  // 2. Foto: si aprono dal centro verso i lati (come la foto del Chi sono in home); dentro scorrono un po' piu lente
+  $$('.mo-ps-foto, .mo-el-media, .mo-ct-img-wrap, .mo-prj-cover, .mo-prj-img').forEach((box) => {
+    box.classList.remove('mo-reveal');
+    const chiuso = { clipPath: 'inset(0% 50% 0% 50%)' }, aperto = { clipPath: 'inset(0% 0% 0% 0%)' };
+    if (giaVisibile(box)) G.fromTo(box, chiuso, { ...aperto, duration: 1.3, delay: 0.15, ease: 'power3.inOut', clearProps: 'clipPath' });
+    else G.fromTo(box, chiuso, { ...aperto, ease: 'none', scrollTrigger: { trigger: box, start: 'top 92%', end: 'top 55%', scrub: 0.6 } });
+    const img = box.querySelector('img');
+    // (la foto di Cosa realizzo ha la maschera: niente parallax, la forma resterebbe deformata)
+    if (img && box.matches('.mo-ps-foto, .mo-ct-img-wrap')) {
+      G.fromTo(img, { yPercent: -5, scale: 1.12 }, { yPercent: 5, scale: 1.12, ease: 'none', scrollTrigger: { trigger: box, start: 'top bottom', end: 'bottom top', scrub: true } });
+    }
+  });
+
+  // 3. Numeri (es. 25+, 100+): contano da zero quando arrivano nello schermo
+  $$('.mo-num-n').forEach((el) => {
+    const testo = el.textContent.trim();
+    const m = /^(\D*)(\d[\d.]*)(.*)$/.exec(testo);
+    if (!m) return;
+    const migliaia = m[2].includes('.'), arrivo = parseInt(m[2].replace(/\./g, ''), 10);
+    if (!(arrivo > 1)) return;
+    el.setAttribute('aria-label', testo);
+    const o = { n: 0 };
+    const scrivi = () => { const v = Math.round(o.n); el.textContent = m[1] + (migliaia ? v.toLocaleString('it-IT') : v) + m[3]; };
+    scrivi();
+    G.to(o, { n: arrivo, duration: 1.6, ease: 'power2.out', onUpdate: scrivi, scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+  });
+}
+
+/* 5. Simboli a puntini: ogni simbolo si disegna su una griglia 20 x 20, poi ogni casella piena diventa un puntino.
+   I puntini arrivano da punti a caso e compongono il simbolo, si scostano dal mouse e si disperdono scorrendo. */
+const MO_SIMBOLI = {
+  'siti-web': (c) => { c.lineWidth = 1.8; c.beginPath(); c.roundRect(1.5, 2.5, 17, 11.5, 1.5); c.stroke(); c.fillRect(1.5, 5.2, 17, 1.8); c.fillRect(4, 9, 5, 2); c.fillRect(11, 8.5, 5, 3.5); c.fillRect(8, 14, 4, 2.6); c.fillRect(5, 16.4, 10, 1.8); },
+  grafica: (c) => { c.save(); c.translate(10, 10); c.rotate(-Math.PI / 4); c.lineWidth = 1.7; c.strokeRect(-6, -2.6, 11, 5.2); c.fillRect(5, -2.6, 3, 5.2); c.beginPath(); c.moveTo(-6, -2.6); c.lineTo(-10.5, 0); c.lineTo(-6, 2.6); c.closePath(); c.fill(); c.restore(); c.lineWidth = 1.5; c.beginPath(); c.moveTo(2, 18.5); c.bezierCurveTo(6, 15, 9, 19.5, 13, 17.5); c.stroke(); },
+  social: (c) => { c.lineWidth = 1.8; c.beginPath(); c.roundRect(1.5, 2, 17, 12.5, 2.5); c.stroke(); c.beginPath(); c.moveTo(4.5, 13); c.lineTo(4.5, 18.8); c.lineTo(9.8, 13); c.closePath(); c.fill(); c.beginPath(); c.arc(7.7, 7.3, 2.5, 0, 7); c.arc(12.3, 7.3, 2.5, 0, 7); c.fill(); c.beginPath(); c.moveTo(5.3, 8.2); c.lineTo(14.7, 8.2); c.lineTo(10, 12.4); c.closePath(); c.fill(); },
+  stampa: (c) => { c.lineWidth = 1.7; c.strokeRect(5.6, 1.6, 8.8, 5); c.beginPath(); c.roundRect(1.5, 7, 17, 7.5, 1.5); c.stroke(); c.fillRect(15, 9.2, 2, 1.8); c.clearRect(4.6, 11, 10.8, 9); c.strokeRect(5.6, 11.6, 8.8, 7); c.fillRect(7.4, 14, 5.2, 1.2); c.fillRect(7.4, 16.2, 5.2, 1.2); },
+  gestionali: (c) => { const nuvola = () => { c.beginPath(); c.arc(6.5, 11.5, 4, 0, 7); c.arc(11, 8.5, 5.2, 0, 7); c.arc(15, 12, 3.6, 0, 7); c.fill(); c.fillRect(6.5, 8.5, 8.5, 7); }; nuvola(); c.globalCompositeOperation = 'destination-out'; c.save(); c.translate(10.8, 11.5); c.scale(0.7, 0.62); c.translate(-10.8, -11.5); nuvola(); c.restore(); c.globalCompositeOperation = 'source-over'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(8, 11.8); c.lineTo(10, 13.8); c.lineTo(13.6, 9.8); c.stroke(); },
+  formazione: (c) => { c.beginPath(); c.moveTo(10, 3); c.lineTo(19.5, 7.5); c.lineTo(10, 12); c.lineTo(0.5, 7.5); c.closePath(); c.fill(); c.lineWidth = 1.8; c.beginPath(); c.moveTo(5, 10); c.lineTo(5, 14.5); c.quadraticCurveTo(10, 18, 15, 14.5); c.lineTo(15, 10); c.stroke(); c.fillRect(17.4, 7.5, 1.4, 7.5); c.fillRect(16.8, 14.6, 2.6, 2.2); },
+};
+function moCelle(nome, n) {
+  const k = 4, cv = document.createElement('canvas');
+  cv.width = cv.height = n * k;
+  const c = cv.getContext('2d');
+  if (!c.roundRect) c.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
+  c.scale((n * k) / 20, (n * k) / 20);
+  c.fillStyle = c.strokeStyle = '#000';
+  MO_SIMBOLI[nome](c);
+  const px = c.getImageData(0, 0, n * k, n * k).data, celle = [];
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    let a = 0;
+    for (let j = 0; j < k; j++) for (let i = 0; i < k; i++) a += px[((y * k + j) * n * k + x * k + i) * 4 + 3];
+    if (a / (k * k) > 110) celle.push([x, y]);
+  }
+  return celle;
+}
+function simboloPuntini(cv, { reduce, fine }) {
+  const nome = cv.getAttribute('data-simbolo');
+  if (!MO_SIMBOLI[nome]) return;
+  const N = 20, celle = moCelle(nome, N), piene = new Set(celle.map(([x, y]) => x + ',' + y));
+  const c = cv.getContext('2d');
+  const cs = getComputedStyle(cv);
+  const colore = cs.color, accento = cs.getPropertyValue('--mo-accent').trim() || '#f59e0b';
+  const testa = cv.closest('.mo-ph') || cv.parentElement;
+  const punti = celle.map(([x, y]) => { const a = Math.random() * Math.PI * 2, r = 0.5 + Math.random() * 0.7; return { x, y, sx: Math.cos(a) * r, sy: Math.sin(a) * r, d: Math.random() * 0.5, f: Math.random() * 6.28, acc: Math.random() < 0.09, ox: 0, oy: 0 }; });
+  let W = 0, s = 0, dpr = 1, t0 = 0, mx = -1e4, my = -1e4, vivo = false, raf = 0;
+  const misura = () => { dpr = Math.min(2, window.devicePixelRatio || 1); W = cv.clientWidth; s = W / N; cv.width = cv.height = Math.round(W * dpr); };
+  const disegna = (t) => {
+    if (!W) return;
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, W, W);
+    const p = reduce ? 1 : Math.min(1, (t - t0) / 1600);
+    const via = reduce ? 0 : Math.min(1, Math.max(0, (window.scrollY || 0) / Math.max(1, testa.offsetHeight * 0.85)));
+    const q = Math.max(2, s * 0.12);
+    c.fillStyle = colore;
+    c.globalAlpha = 0.14 * (1 - via);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!piene.has(x + ',' + y)) c.fillRect(x * s + (s - q) / 2, y * s + (s - q) / 2, q, q);
+    const R = s * 4, g = s * 0.72;
+    punti.forEach((o) => {
+      const k = Math.min(1, Math.max(0, (p - o.d) / 0.5)), e = 1 - Math.pow(1 - k, 3);
+      const lontano = 1 - e + via * 0.8;
+      let px = o.x * s + o.sx * W * lontano, py = o.y * s + o.sy * W * lontano;
+      const dx = px + s / 2 - mx, dy = py + s / 2 - my, dist = Math.hypot(dx, dy);
+      let tx = 0, ty = 0;
+      if (dist < R && dist > 0.1) { const f = Math.pow(1 - dist / R, 2) * s * 1.4; tx = (dx / dist) * f; ty = (dy / dist) * f; }
+      o.ox += (tx - o.ox) * 0.14; o.oy += (ty - o.oy) * 0.14;
+      px += o.ox; py += o.oy;
+      c.globalAlpha = e * (1 - via * 0.9) * (reduce ? 1 : 0.82 + 0.18 * Math.sin(t / 900 + o.f));
+      c.fillStyle = o.acc ? accento : colore;
+      c.beginPath();
+      if (c.roundRect) c.roundRect(px + s * 0.14, py + s * 0.14, g, g, s * 0.12); else c.rect(px + s * 0.14, py + s * 0.14, g, g);
+      c.fill();
+    });
+    c.globalAlpha = 1;
+  };
+  const giro = (t) => { if (!t0) t0 = t; disegna(t); if (vivo) raf = requestAnimationFrame(giro); };
+  misura();
+  window.addEventListener('resize', () => { misura(); if (!vivo) disegna(performance.now()); });
+  if (reduce) { disegna(0); return; }
+  if (fine) window.addEventListener('mousemove', (e) => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }, { passive: true });
+  new IntersectionObserver((en) => {
+    const v = en[0].isIntersecting;
+    if (v && !vivo) { vivo = true; raf = requestAnimationFrame(giro); } else if (!v && vivo) { vivo = false; cancelAnimationFrame(raf); }
+  }).observe(cv);
 }
 
 /* Avvio: lo script è caricato in fondo alla pagina */

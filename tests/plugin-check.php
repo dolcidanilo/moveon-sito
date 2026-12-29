@@ -271,7 +271,7 @@ $o = (array) get_option( 'moveon_settings', array() ); unset( $o['filtri_progett
 check( 'Sfumatura: senza valore nessuna sfumatura', $forno && ! str_contains( mo_progetto_pagina_html( $forno ), 'mo-sfuma' ) );
 check( 'Sfondi: pagina Progetti, immagine «intera» in alto e colore dell’elenco', str_contains( $html, 'background-size:contain' ) && str_contains( $html, 'background-position:50% 0%' ) && str_contains( $html, 'opacity:0.4' ) && str_contains( $html, 'background-color:#fef3c7' ) );
 $pagina = $forno ? (string) @file_get_contents( get_permalink( $forno ) ) : ''; // phpcs:ignore
-check( 'Sfondi: parte alta chiara → header con logo e testi scuri', str_contains( $pagina, 'class="mo-testa-chiara"' ) );
+check( 'Sfondi: parte alta chiara → header con logo e testi scuri', (bool) preg_match( '/<html[^>]*class="[^"]*\bmo-testa-chiara\b/', $pagina ) );
 $arch = (string) @file_get_contents( mo_progetti_url() ); // phpcs:ignore
 check( 'Sfondi: parte alta scura → header come sempre', ! str_contains( $arch, 'mo-testa-chiara' ) && str_contains( $arch, 'mo-bg--foto' ) );
 delete_option( 'moveon_sfondi' );
@@ -577,6 +577,16 @@ foreach ( glob( WP_PLUGIN_DIR . '/moveon-blocks/templates/*.html' ) as $t17 ) {
 	if ( preg_match( '/\{\{![^}]*\{\{/', file_get_contents( $t17 ) ) ) { $resti[] = basename( $t17 ); }
 }
 check( 'Nessun resto di {{ }} nelle sezioni e nessun {{ dentro le note dei modelli', ! $resti, implode( ', ', $resti ) );
+
+// 1.17.0: effetti nelle pagine
+$serv = get_posts( array( 'post_type' => 'page', 'meta_key' => '_moveon_pagina', 'meta_value' => 'stampa', 'numberposts' => 1 ) ); // phpcs:ignore
+$serv_html = $serv ? (string) @file_get_contents( get_permalink( $serv[0] ) ) : ''; // phpcs:ignore
+$chi_html  = (string) @file_get_contents( home_url( '/chi-sono/' ) ); // phpcs:ignore
+check( 'Effetti: di serie accesi (classe mo-effetti), simbolo automatico solo nelle pagine dei servizi', ! empty( mo_defaults()['settings']['effetti_pagine'] ) && (bool) preg_match( '/<html[^>]*class="[^"]*\bmo-effetti\b/', $serv_html ) && str_contains( $serv_html, 'data-simbolo="stampa"' ) && ! str_contains( $chi_html, 'mo-ph-simbolo' ) );
+check( 'Effetti: simbolo scelto a mano o tolto con «Nessuno»', str_contains( do_shortcode( '[mo_intestazione titolo="Prova" simbolo="grafica"]' ), 'data-simbolo="grafica"' ) && ! str_contains( do_shortcode( '[mo_intestazione titolo="Prova" simbolo="no"]' ), 'mo-ph-simbolo' ) );
+$o = (array) get_option( 'moveon_settings', array() ); $o['effetti_pagine'] = 0; update_option( 'moveon_settings', $o );
+check( 'Effetti: spenti dalle Impostazioni → niente classe mo-effetti', ! mo_effetti_pagine() );
+$o['effetti_pagine'] = 1; update_option( 'moveon_settings', $o );
 
 echo "\n{$ok}/" . ( $ok + $fail ) . " controlli superati\n";
 exit( $fail ? 1 : 0 );

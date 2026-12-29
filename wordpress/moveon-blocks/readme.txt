@@ -2,7 +2,7 @@
 Requires at least: 6.2
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.16.11
+Stable tag: 1.17.0
 License: GPLv2 or later
 
 Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e animazioni del prototipo approvato.
@@ -25,6 +25,12 @@ Le sezioni del sito MoveOn Studio come elementi WPBakery, con header, footer e a
 * Montserrat — SIL Open Font License 1.1
 
 == Changelog ==
+
+= 1.17.0 =
+* Effetti nelle pagine (Chi sono, Servizi, Contatti, Progetti…): i titoli grandi passano dallo sfocato al nitido scorrendo; il titolo dell'Intestazione arriva riga dopo riga; le foto (Come lavoro, Cosa realizzo, Contatti, progetti) si aprono dal centro verso i lati, con un leggero parallax; i numeri (25+, 100+) contano da zero quando arrivano nello schermo.
+* Pagine dei servizi: simbolo fatto di puntini a destra del titolo (schermo, matita, fumetto con cuore, stampante, nuvola, tocco), che si compone all'apertura, si scosta dal mouse e si disperde scorrendo. Automatico; nell'Intestazione si può scegliere un altro simbolo o «Nessuno». Non c'è sul telefono.
+* MoveOn → Impostazioni → «Effetti nelle pagine» (di serie acceso) per spegnerli tutti; anteprima senza salvare con ?mo_effetti=0. Con «riduci movimento» e nell'editor di WPBakery tutto resta fermo.
+* Lo sfondo che cambia scorrendo (già nelle Impostazioni) vale in tutte le pagine.
 
 = 1.16.11 =
 * Pagina del progetto: «Tutti i progetti» diventa un pulsante bianco con scritta blu; tolte l'etichetta dell'area e la riga sotto il titolo; La richiesta / Il mio lavoro / Il risultato in tre schede bianche con scritte blu sotto il titolo, poi le immagini.

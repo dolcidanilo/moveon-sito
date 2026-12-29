@@ -1233,6 +1233,75 @@ const hzShim = (hz) => `(() => { let q = []; setInterval(() => { const t = perfo
   check('Foto per smartphone: senza versione per smartphone resta la foto per computer', !!b.garanzie && !tel(b.garanzie) && b.garanzie === a.garanzie, JSON.stringify([a.garanzie, b.garanzie]));
 }
 
+/* ---------------- 1.17.0: effetti nelle pagine (titoli a fuoco, foto a sipario, numeri che contano, simboli a puntini) ---------------- */
+{
+  const page = await browser.newPage({ viewport: { width: 1366, height: 800 } });
+  const errori = [];
+  page.on('pageerror', (e) => errori.push(e.message));
+  await page.goto(URL + 'servizi/siti-web/?mo_tema=chiaro', { waitUntil: 'load' });
+  await page.waitForTimeout(2600);
+  const s = await page.evaluate(() => { const cv = document.querySelector('.mo-ph-simbolo'), t = document.querySelector('.mo-ph .mo-prj-title');
+    if (!cv) return { cv: false };
+    const r = cv.getBoundingClientRect(), tr = t.getBoundingClientRect(), d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data;
+    let pieni = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 150) pieni++;
+    return { cv: true, effetti: document.documentElement.classList.contains('mo-effetti'), nome: cv.dataset.simbolo, largo: Math.round(r.width), aDestra: r.left > tr.right, pieni, titoloNitido: getComputedStyle(t.querySelector('.mo-ph-riga')).filter }; });
+  check('Effetti: nelle pagine dei servizi il simbolo a puntini si compone a destra del titolo', s.cv && s.effetti && s.nome === 'siti-web' && s.largo > 200 && s.aDestra && s.pieni > 2000 && (s.titoloNitido === 'none' || s.titoloNitido === 'blur(0px)'), JSON.stringify(s));
+  const tutti = {};
+  for (const nome of ['social', 'grafica', 'stampa', 'gestionali', 'formazione']) {
+    await page.goto(URL + 'servizi/' + nome + '/?mo_tema=chiaro', { waitUntil: 'load' });
+    tutti[nome] = await page.evaluate(() => document.querySelector('.mo-ph-simbolo')?.dataset.simbolo || '');
+  }
+  check('Effetti: ogni servizio ha il suo simbolo (automatico), le altre pagine no', Object.entries(tutti).every(([k, v]) => k === v) && await (async () => { await page.goto(URL + 'chi-sono/?mo_tema=chiaro', { waitUntil: 'load' }); return page.evaluate(() => !document.querySelector('.mo-ph-simbolo')); })(), JSON.stringify(tutti));
+  // Numeri: partono da zero e arrivano al valore scritto
+  const n0 = await page.evaluate(() => [...document.querySelectorAll('.mo-num-n')].map((x) => x.textContent));
+  await page.evaluate(() => document.querySelector('.mo-num').scrollIntoView({ block: 'center' }));
+  await page.waitForTimeout(2600);
+  const n1 = await page.evaluate(() => [...document.querySelectorAll('.mo-num-n')].map((x) => x.textContent + '|' + x.getAttribute('aria-label')));
+  check('Effetti: i numeri contano da zero fino al valore scritto (25+, 100+)', n0[0] !== '25+' && n0[1] !== '100+' && n1.includes('25+|25+') && n1.includes('100+|100+'), JSON.stringify({ n0, n1 }));
+  // Titoli delle sezioni: sfocati prima di entrare, nitidi una volta dentro lo schermo
+  const t = await page.evaluate(async () => { const el = [...document.querySelectorAll('.mo-sec-title')].find((x) => x.getBoundingClientRect().top > innerHeight * 1.3);
+    const prima = getComputedStyle(el).filter;
+    el.scrollIntoView({ block: 'center' }); await new Promise((r) => setTimeout(r, 1500));
+    return { prima, dopo: getComputedStyle(el).filter }; });
+  check('Effetti: i titoli passano dallo sfocato al nitido scorrendo', /blur\((\d|1\d)/.test(t.prima) && !/blur\(([1-9])/.test(t.dopo), JSON.stringify(t));
+  // Foto: si apre a sipario
+  await page.goto(URL + 'prova-passi-foto/?mo_tema=chiaro', { waitUntil: 'load' });
+  await page.waitForTimeout(600);
+  const f = await page.evaluate(async () => { const box = document.querySelector('.mo-ps-foto'); const prima = getComputedStyle(box).clipPath;
+    box.scrollIntoView({ block: 'center' }); await new Promise((r) => setTimeout(r, 1800));
+    const b = box.getBoundingClientRect(); return { prima, dopo: getComputedStyle(box).clipPath, h: Math.round(b.height) }; });
+  check('Effetti: la foto di Come lavoro si apre dal centro verso i lati e poi resta intera', /inset\(0%? 50%/.test(f.prima) && /^(none|inset\(0(px|%)?\))$/.test(f.dopo.replace(/ 0(px|%)?/g, '')) && f.h > 300, JSON.stringify(f));
+  // Spenti: ?mo_effetti=0 (come togliere la spunta in Impostazioni)
+  await page.goto(URL + 'servizi/siti-web/?mo_tema=chiaro&mo_effetti=0', { waitUntil: 'load' });
+  await page.waitForTimeout(400);
+  const off = await page.evaluate(() => ({ cl: document.documentElement.classList.contains('mo-effetti'), simbolo: getComputedStyle(document.querySelector('.mo-ph-simbolo')).display }));
+  await page.goto(URL + 'chi-sono/?mo_tema=chiaro&mo_effetti=0', { waitUntil: 'load' });
+  await page.waitForTimeout(400);
+  off.num = await page.evaluate(() => [...document.querySelectorAll('.mo-num-n')].map((x) => x.textContent));
+  check('Effetti: si spengono con l\u2019impostazione (niente simbolo, numeri fermi)', !off.cl && off.simbolo === 'none' && off.num.includes('25+'), JSON.stringify(off));
+  check('Effetti: nessun errore nella pagina', errori.length === 0, errori.join(' | '));
+  await page.close();
+  // Riduci movimento: simbolo disegnato fermo, numeri gia scritti, niente sfocature
+  const ctx = await browser.newContext({ viewport: { width: 1366, height: 800 }, reducedMotion: 'reduce' });
+  const pr = await ctx.newPage();
+  await pr.goto(URL + 'servizi/siti-web/?mo_tema=chiaro', { waitUntil: 'load' });
+  await pr.waitForTimeout(500);
+  const r = await pr.evaluate(() => { const cv = document.querySelector('.mo-ph-simbolo'), d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let pieni = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 150) pieni++;
+    const tit = [...document.querySelectorAll('.mo-sec-title')].pop(); return { pieni, filtro: getComputedStyle(tit).filter }; });
+  await pr.goto(URL + 'chi-sono/?mo_tema=chiaro', { waitUntil: 'load' });
+  await pr.waitForTimeout(400);
+  r.num = await pr.evaluate(() => [...document.querySelectorAll('.mo-num-n')].map((x) => x.textContent));
+  check('Effetti con «riduci movimento»: simbolo fermo e completo, numeri e titoli subito leggibili', r.pieni > 2000 && r.num.includes('25+') && r.filtro === 'none', JSON.stringify(r));
+  await ctx.close();
+  // Telefono: niente simbolo, niente scorrimento di lato
+  const tel = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await tel.goto(URL + 'servizi/siti-web/?mo_tema=chiaro', { waitUntil: 'load' });
+  await tel.waitForTimeout(1500);
+  const m = await tel.evaluate(() => ({ simbolo: getComputedStyle(document.querySelector('.mo-ph-simbolo')).display, largo: document.documentElement.scrollWidth <= innerWidth, titolo: Math.round(document.querySelector('.mo-ph .mo-prj-title').getBoundingClientRect().width) }));
+  check('Effetti sul telefono: niente simbolo, titolo largo come lo schermo, niente scorrimento di lato', m.simbolo === 'none' && m.largo && m.titolo > 300, JSON.stringify(m));
+  await tel.close();
+}
+
 /* ---------------- Pannello clienti «Il tuo sito» (1.12.0) ---------------- */
 {
   const P = URL + 'gestione/';

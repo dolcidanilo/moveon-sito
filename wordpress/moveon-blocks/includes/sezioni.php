@@ -47,6 +47,7 @@ function mo_sezioni_def( array $d ): array {
 				mo_p_area( 'testo', 'Testo', $trattino, 'Testi', $d['intestazione']['testo'] ),
 				mo_p_text( 'pulsante', 'Pulsante: testo', $trattino, 'Testi', $d['intestazione']['pulsante'] ),
 				mo_p_text( 'link', 'Pulsante: porta a', 'Es. /contatti/ oppure #contatti.', 'Testi', $d['intestazione']['link'] ),
+				mo_p_drop( 'simbolo', 'Simbolo a puntini', array( 'Automatico (nelle pagine dei servizi)' => '', 'Nessuno' => 'no', 'Social' => 'social', 'Siti web' => 'siti-web', 'Grafica' => 'grafica', 'Stampa' => 'stampa', 'Gestionali' => 'gestionali', 'Formazione' => 'formazione' ), '', 'Un simbolo fatto di puntini che si compone a destra del titolo e si sposta col mouse (solo su computer e tablet). «Automatico» lo mette da solo nelle pagine dei servizi.', 'Testi' ),
 				mo_p_drop( 'sfumatura', 'Sfumatura in basso', array( 'Nessuna' => '0', '120 px' => '120', '200 px' => '200', '300 px' => '300' ), $d['intestazione']['sfumatura'], 'La foto di sfondo prosegue sotto la sezione successiva, svanendo.', 'Sfondo' ),
 				mo_p_anchor( $d['intestazione']['anchor'] ),
 				...mo_p_sfondo(),
@@ -266,6 +267,16 @@ function mo_render_chi_breve( $atts ): string {
 	);
 }
 
+/** Simbolo a puntini dell'intestazione (1.17.0): scelto nel campo, oppure automatico nelle pagine dei servizi. */
+function mo_simbolo_intestazione( $v ): string {
+	$tutti = array( 'social', 'siti-web', 'grafica', 'stampa', 'gestionali', 'formazione' );
+	$v     = sanitize_key( mo_text( $v ) );
+	if ( '' === $v ) {
+		$v = (string) get_post_meta( (int) get_the_ID(), '_moveon_pagina', true );
+	}
+	return in_array( $v, $tutti, true ) ? $v : '';
+}
+
 function mo_render_intestazione( $atts ): string {
 	$a   = mo_atts( 'intestazione', $atts );
 	$btn = mo_facoltativo( $a['pulsante'] );
@@ -280,6 +291,7 @@ function mo_render_intestazione( $atts ): string {
 				'testo'     => mo_facoltativo( $a['testo'] ),
 				'pulsante'  => '' !== $btn ? array( 'testo' => $btn, 'href' => mo_href( $a['link'] ) ) : null,
 				'sfumatura' => in_array( $sf, array( 120, 200, 300 ), true ) ? '--mo-sfumatura:' . $sf . 'px' : '',
+				'simbolo'   => mo_simbolo_intestazione( $a['simbolo'] ?? '' ),
 			)
 		)
 	);

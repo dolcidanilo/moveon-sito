@@ -328,6 +328,15 @@ function mo_tema_attributo(): string {
 	return array( 'chiaro' => ' data-theme="light"', 'scuro' => ' data-theme="dark"' )[ $t ] ?? '';
 }
 
+/** Effetti nelle pagine (1.17.0): dalle Impostazioni, oppure in anteprima con ?mo_effetti=0 / ?mo_effetti=1. */
+function mo_effetti_pagine(): bool {
+	$anteprima = isset( $_GET['mo_effetti'] ) ? sanitize_key( wp_unslash( $_GET['mo_effetti'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	if ( '' !== $anteprima ) {
+		return '1' === $anteprima;
+	}
+	return ! empty( mo_settings()['effetti_pagine'] );
+}
+
 /** Sfondo che cambia scorrendo: dalle Impostazioni, oppure in anteprima con ?mo_scorre=1 (e ?mo_scorre=0 per spegnerlo). */
 function mo_sfondo_scorre(): bool {
 	$anteprima = isset( $_GET['mo_scorre'] ) ? sanitize_key( wp_unslash( $_GET['mo_scorre'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification

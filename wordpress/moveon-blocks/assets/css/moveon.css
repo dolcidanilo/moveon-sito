@@ -1061,3 +1061,14 @@ html.mo-scorre-attivo .mo-content :is(.vc_row,.vc_column_container,.vc_column-in
 html.mo-scorre-attivo .mo-content .mo-block.mo-sc{--mo-surface:var(--mo-sc-surface);--mo-surface-alt:var(--mo-sc-surface-alt);--mo-ink:var(--mo-sc-ink);--mo-body:var(--mo-sc-body);--mo-muted:var(--mo-sc-muted);--mo-link:var(--mo-sc-link);--mo-chip-ink:var(--mo-sc-chip-ink);--mo-border:var(--mo-sc-border);--mo-brand-tint:var(--mo-sc-brand-tint);background:transparent;color:var(--mo-sc-colore)}
 html.mo-scorre-attivo .mo-content .mo-block.mo-sc > .mo-bg--colore,html.mo-scorre-attivo .mo-content .mo-block.mo-sc.mo-aperta::before{display:none}
 @media (prefers-reduced-motion:reduce){html.mo-scorre-attivo{transition:none}}
+
+/* =====================================================================
+   EFFETTI NELLE PAGINE (1.17.0, MoveOn -> Impostazioni -> Effetti nelle pagine)
+   Simbolo a puntini a destra del titolo dell'Intestazione (pagine dei servizi): il disegno lo fa moveon.js.
+   I testi lasciano libero lo spazio del simbolo; sul telefono il simbolo non c'e.
+   ===================================================================== */
+.mo-ph--simbolo > .mo-wrap{position:relative;padding-right:calc(var(--mo-margin) + var(--mo-simbolo-l,min(30vw,400px)) + 48px)}
+.mo-ph-simbolo{position:absolute;z-index:0;top:50%;right:var(--mo-margin);width:var(--mo-simbolo-l,min(30vw,400px));height:auto;aspect-ratio:1;transform:translateY(-50%);color:var(--mo-ph-simbolo,var(--mo-link));pointer-events:none}
+html:not(.mo-effetti) .mo-ph-simbolo{display:none}
+html:not(.mo-effetti) .mo-ph--simbolo > .mo-wrap{padding-right:var(--mo-margin)}
+@media (max-width:767px){.mo-ph-simbolo{display:none}.mo-ph--simbolo > .mo-wrap{padding-right:var(--mo-margin)}}

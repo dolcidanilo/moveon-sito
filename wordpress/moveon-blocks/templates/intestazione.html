@@ -1,7 +1,8 @@
-{{! INTESTAZIONE DI PAGINA · anchor sfondo etichetta; righe (titolo, a capo); testo; pulsante (testo, href); sfumatura (stile) }}
-<section class="mo-block mo-prj-head mo-ph{{#sfumatura}} mo-sfuma{{/sfumatura}}" id="{{anchor}}" data-dark data-mo-block="intestazione"{{#sfumatura}} style="{{sfumatura}}"{{/sfumatura}}>
+{{! INTESTAZIONE DI PAGINA · anchor sfondo etichetta; righe (titolo, a capo); testo; pulsante (testo, href); sfumatura (stile); simbolo (nome del simbolo a puntini) }}
+<section class="mo-block mo-prj-head mo-ph{{#sfumatura}} mo-sfuma{{/sfumatura}}{{#simbolo}} mo-ph--simbolo{{/simbolo}}" id="{{anchor}}" data-dark data-mo-block="intestazione"{{#sfumatura}} style="{{sfumatura}}"{{/sfumatura}}>
   {{{sfondo}}}
   <div class="mo-wrap">
+    {{#simbolo}}<canvas class="mo-ph-simbolo" data-simbolo="{{simbolo}}" aria-hidden="true"></canvas>{{/simbolo}}
     {{#etichetta}}<span class="mo-prj-badge">{{etichetta}}</span>{{/etichetta}}
     <h1 class="mo-prj-title">{{#righe}}<span class="mo-ph-riga">{{.}}</span> {{/righe}}</h1>
     {{#testo}}<p class="mo-prjs-sub">{{testo}}</p>{{/testo}}

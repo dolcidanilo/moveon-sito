@@ -33,6 +33,7 @@ function mo_defaults(): array {
 			'tema_scuro'      => 1,
 			'sfondo_scorre'   => 0,
 			'filtri_progetti' => 0,
+			'effetti_pagine'  => 1,
 			'analytics_id'    => 'G-MBM70CV9SC',
 			'zona'            => "Pescara\nMontesilvano\nSpoltore\nCittà Sant'Angelo\nCappelle sul Tavo\nMoscufo\nCollecorvino\nPianella\nCepagatti\nRosciano\nLoreto Aprutino\nManoppello\nPenne\nChieti\nFrancavilla al Mare\nSan Giovanni Teatino\nOrtona\nTollo\nMiglianico\nRipa Teatina\nSilvi\nPineto\nAtri",
 			'progetti_titolo' => 'Progetti',
